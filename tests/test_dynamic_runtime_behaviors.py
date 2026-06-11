@@ -495,6 +495,9 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
             'DYNAMIC_ISAAC_PEOPLE_IGNORE_SPAWN_TIME="${DYNAMIC_ISAAC_PEOPLE_IGNORE_SPAWN_TIME:-true}"',
             text,
         )
+        self.assertIn("assets/blocks/0/all.usdc", text)
+        self.assertIn("configs/demo_agents/generated/all", text)
+        self.assertIn('DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"', text)
         self.assertIn("DYNAMIC_ROUTES_JSON", text)
         self.assertNotIn("--demo-people-config", text)
         self.assertNotIn("/home/sstormw/LeapsCora/LC_PROTO/configs/demo_people", text)
@@ -526,17 +529,28 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
         wrapper = ROOT / "scripts/run_demo_tencent_dynamic_agents.sh"
         text = wrapper.read_text()
 
-        self.assertIn("demo_tencent_test_simplified.usdc", text)
-        self.assertIn('DYNAMIC_MAX_VEHICLE_ACTORS="${DYNAMIC_MAX_VEHICLE_ACTORS:-6}"', text)
-        self.assertIn('DYNAMIC_VEHICLES_PER_LINE="${DYNAMIC_VEHICLES_PER_LINE:-3}"', text)
-        self.assertIn('DYNAMIC_VEHICLE_SPEED_MPS="${DYNAMIC_VEHICLE_SPEED_MPS:-9.0}"', text)
+        self.assertIn("assets/blocks/0/all.usdc", text)
+        self.assertIn('WEATHER="${WEATHER:-sunny}"', text)
+        self.assertIn('DAYTIME="${DAYTIME:-day}"', text)
+        self.assertIn('ENABLE_ROBOT="${ENABLE_ROBOT:-true}"', text)
+        self.assertIn('ROBOT_NAME="${ROBOT_NAME:-${ROBOT_TYPE}_demo}"', text)
+        self.assertIn("configs/demo_agents/generated/all", text)
+        self.assertIn('DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"', text)
+        self.assertIn("default_vehicle_actors=4", text)
+        self.assertIn("default_vehicles_per_line=2", text)
+        self.assertIn("default_vehicle_spawn_interval_s=5.5", text)
+        self.assertIn('DYNAMIC_MAX_VEHICLE_ACTORS="${DYNAMIC_MAX_VEHICLE_ACTORS:-${default_vehicle_actors}}"', text)
+        self.assertIn('DYNAMIC_VEHICLES_PER_LINE="${DYNAMIC_VEHICLES_PER_LINE:-${default_vehicles_per_line}}"', text)
+        self.assertIn('DYNAMIC_VEHICLE_SPEED_MPS="${DYNAMIC_VEHICLE_SPEED_MPS:-${default_vehicle_speed_mps}}"', text)
         self.assertIn(
-            'DYNAMIC_VEHICLE_SPAWN_INTERVAL_S="${DYNAMIC_VEHICLE_SPAWN_INTERVAL_S:-4.0}"',
+            'DYNAMIC_VEHICLE_SPAWN_INTERVAL_S="${DYNAMIC_VEHICLE_SPAWN_INTERVAL_S:-${default_vehicle_spawn_interval_s}}"',
             text,
         )
-        self.assertIn("isaac_vehicle_4w/main.usda", text)
-        self.assertIn("omniverse-content-production.s3-us-west-2.amazonaws.com", text)
-        self.assertIn("LEGACY_DEMO_VEHICLE_ASSET", text)
+        self.assertIn("lcstd_assets_library/dynamic/vehicle", text)
+        helper = (ROOT / "scripts/sim_path_helpers.sh").read_text()
+        self.assertIn("asset_vehicles_universal_standardsedan_01.usd", helper)
+        self.assertIn("isaac_vehicle_4w/main.usda", helper)
+        self.assertIn("omniverse-content-production.s3-us-west-2.amazonaws.com", helper)
         self.assertIn("run_demo_tencent_dynamic_people.sh", text)
 
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -550,6 +564,7 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
                 "PATH": os.environ.get("PATH", ""),
                 "ISAAC_PYTHON": "/bin/true",
                 "DYNAMIC_ROUTES_JSON": str(routes_json),
+                "ENABLE_ROBOT": "false",
             }
             result = subprocess.run(
                 [str(wrapper)],

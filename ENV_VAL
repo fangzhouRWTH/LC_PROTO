@@ -1,0 +1,7 @@
+isaacim python /home/fangzhou/Nvidia/isaacsim-git/isaacsim/_build/linux-x86_64/release/python.sh
+isaac people /home/fangzhou/isaacsim_assets/Assets/Isaac/5.1/Isaac
+
+project vehicle /home/fangzhou/projects/LC_01/assets/lcstd_assets_library/dynamic/vehicle
+project static  /home/fangzhou/projects/LC_01/assets/lcstd_assets_library/static
+
+default demo /home/fangzhou/projects/LC_01/assets/blocks/0/all.usdc
