@@ -118,3 +118,101 @@ sim_resolve_go2_usd_path() {
 
   return 1
 }
+
+sim_scene_slug_from_usd() {
+  local scene_usd scene_stem
+  scene_usd="$(sim_strip_file_uri "$1")"
+  scene_stem="$(basename "${scene_usd}")"
+  scene_stem="${scene_stem%.*}"
+  printf '%s\n' "$(printf '%s' "${scene_stem}" | tr -c 'A-Za-z0-9_' '_')"
+}
+
+sim_resolve_scene_usd_path() {
+  local input="$1"
+  local dir base
+
+  input="$(sim_strip_file_uri "${input}")"
+  if [[ -z "${input}" ]]; then
+    return 1
+  fi
+  if [[ "${input}" != /* ]]; then
+    input="${PROJECT_ROOT}/${input}"
+  fi
+  dir="$(cd "$(dirname "${input}")" && pwd)"
+  base="$(basename "${input}")"
+  printf '%s\n' "${dir}/${base}"
+}
+
+sim_dynamic_routes_json_path() {
+  local routes_dir="$1"
+  local prefix="$2"
+  local scenario="$3"
+  printf '%s\n' "${routes_dir}/${prefix}_${scenario}_dynamic_routes.json"
+}
+
+sim_dynamic_agent_presets_ready() {
+  local routes_json="$1"
+  [[ -n "${routes_json}" && -f "${routes_json}" ]]
+}
+
+sim_ensure_dynamic_agent_presets() {
+  local scene_usd scenario regenerate routes_json scene_slug
+
+  if [[ -z "${PROJECT_ROOT:-}" ]]; then
+    echo "[ERROR] sim_ensure_dynamic_agent_presets requires PROJECT_ROOT." >&2
+    return 2
+  fi
+
+  scenario="${DEMO_PEOPLE_SCENARIO:-people_3}"
+  regenerate="${DEMO_REGENERATE_ROUTES:-false}"
+
+  scene_usd="$(sim_resolve_scene_usd_path "${SCENE_USD:-}")" || {
+    echo "[ERROR] Missing SCENE_USD for dynamic route preset resolution." >&2
+    return 2
+  }
+  if [[ ! -f "${scene_usd}" ]]; then
+    echo "[ERROR] Scene USD not found: ${scene_usd}" >&2
+    return 2
+  fi
+  export SCENE_USD="${scene_usd}"
+
+  scene_slug="$(sim_scene_slug_from_usd "${scene_usd}")"
+  if [[ -z "${DEMO_DYNAMIC_ROUTES_DIR:-}" ]]; then
+    export DEMO_DYNAMIC_ROUTES_DIR="${PROJECT_ROOT}/configs/demo_agents/generated/${scene_slug}"
+  fi
+  if [[ -z "${DEMO_DYNAMIC_ROUTES_PREFIX:-}" ]]; then
+    export DEMO_DYNAMIC_ROUTES_PREFIX="${scene_slug}"
+  fi
+  if [[ -z "${LAYOUT_OUTPUT_DIR:-}" ]]; then
+    export LAYOUT_OUTPUT_DIR="${PROJECT_ROOT}/outputs/area_placement/${scene_slug}"
+  fi
+
+  routes_json="$(sim_dynamic_routes_json_path \
+    "${DEMO_DYNAMIC_ROUTES_DIR}" \
+    "${DEMO_DYNAMIC_ROUTES_PREFIX}" \
+    "${scenario}")"
+  export DYNAMIC_ROUTES_JSON="${DYNAMIC_ROUTES_JSON:-${routes_json}}"
+
+  if [[ "${regenerate}" == "true" ]]; then
+    echo "[INFO] Regenerating dynamic agent presets (DEMO_REGENERATE_ROUTES=true)."
+  elif sim_dynamic_agent_presets_ready "${DYNAMIC_ROUTES_JSON}"; then
+    echo "[INFO] Reusing cached dynamic routes: ${DYNAMIC_ROUTES_JSON}"
+    return 0
+  else
+    echo "[INFO] Dynamic routes cache miss for ${scenario}; generating presets."
+    echo "       Scene: ${scene_usd}"
+    echo "       Output: ${DEMO_DYNAMIC_ROUTES_DIR}"
+    echo "       Prefix: ${DEMO_DYNAMIC_ROUTES_PREFIX}"
+  fi
+
+  "${PROJECT_ROOT}/scripts/build_demo_dynamic_agent_presets.sh" \
+    --scene-usd "${scene_usd}" \
+    --output-dir "${DEMO_DYNAMIC_ROUTES_DIR}" \
+    --preset-prefix "${DEMO_DYNAMIC_ROUTES_PREFIX}" \
+    --skip-html
+
+  if ! sim_dynamic_agent_presets_ready "${DYNAMIC_ROUTES_JSON}"; then
+    echo "[ERROR] Dynamic routes JSON still missing after preset build: ${DYNAMIC_ROUTES_JSON}" >&2
+    return 2
+  fi
+}

@@ -11,20 +11,27 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 STATIC = REPO_ROOT / "assets" / "lcstd_assets_library" / "static"
+NEW_INBOX = REPO_ROOT / "assets" / "lcstd_assets_library" / "new"
 
-# LCSTD filename prefix -> usd/ subdirectory
+# LCSTD filename prefix -> usd/ subdirectory (universal + regional)
 _LCSTD_PREFIX_TO_DIR = {
     "asset_commercialandsignage_universal_": "commercial_and_signage",
+    "asset_commercialandsignage_regional_": "commercial_and_signage",
     "asset_streetfurnitureandpublicfacility_universal_": "street_furniture",
+    "asset_streetfurnitureandpublicfacility_regional_": "street_furniture",
     "asset_trafficinfrastructure_universal_": "traffic_infrastructure",
+    "asset_trafficinfrastructure_regional_": "traffic_infrastructure",
     "asset_vegetationandenvironment_universal_": "vegetation_and_environment",
+    "asset_vegetationandenvironment_regional_": "vegetation_and_environment",
 }
 
 # asset_candidates_name (ps_asset_config) -> (usd subdir, basename under that dir)
 _PRIMARY_MAP: dict[str, tuple[str, str]] = {
-    "guangzhou_bus_stop": ("traffic_infrastructure", "busstop_01.usd"),
+    "guangzhou_bus_stop": ("traffic_infrastructure", "guangzhoubusstop_01.usd"),
+    "shared_bike_parking": ("street_furniture", "sharedbikeparkingzone_01.usd"),
     "tree_pool": ("vegetation_and_environment", "universaltree_01.usd"),
     "flower_box": ("vegetation_and_environment", "plantbox_01.usd"),
+    "grass_patch": ("vegetation_and_environment", "grassland_01.usd"),
     "street_light": ("street_furniture", "standardstreetlight_01.usd"),
     "trash_bin": ("street_furniture", "standardbin_01.usd"),
     "fire_hydrant": ("street_furniture", "standardfirehydrant_01.usd"),
@@ -38,17 +45,25 @@ _PRIMARY_MAP: dict[str, tuple[str, str]] = {
         "standardtrafficlightpedestrian_01.usd",
     ),
     "metro_sign": ("commercial_and_signage", "modernbusinesssignage_01.usd"),
-    "vending_machine": ("street_furniture", "atm_01.usd"),
+    "vending_machine": ("commercial_and_signage", "vendingmachine_01.usd"),
     "smart_locker": ("commercial_and_signage", "deliverylocker_01.usd"),
     "long_bench": ("street_furniture", "streetbench_01.usd"),
     "seat_group": ("street_furniture", "tablechair_01.usd"),
-    "food_cart": ("commercial_and_signage", "foodtrailer_01.usd"),
+    "food_cart": ("commercial_and_signage", "guangzhoufoodtrailer_01.usd"),
 }
 
 # Extra LCSTD assets (no dedicated algorithm name yet)
 _EXTRA_BY_DIR: dict[str, list[str]] = {
-    "commercial_and_signage": ["modernbusinesssignage_02.usd"],
+    "commercial_and_signage": [
+        "modernbusinesssignage_02.usd",
+        "foodtrailer_01.usd",
+        "vendingmachine_02.usd",
+        "guangzhoufoodtrailer_02.usd",
+        "guangzhoufoodtrailer_03.usd",
+        "guangzhoufoodtrailer_04.usd",
+    ],
     "street_furniture": [
+        "atm_01.usd",
         "atm_02.usd",
         "dumpster_01.usd",
         "dumpster_02.usd",
@@ -64,8 +79,10 @@ _EXTRA_BY_DIR: dict[str, list[str]] = {
         "tablechair_03.usd",
         "tablechair_04.usd",
         "tablechair_05.usd",
+        "sharedbikeparkingzone_02.usd",
+        "utilitybox_01.usd",
     ],
-    "traffic_infrastructure": ["crashbarrel_01.usd"],
+    "traffic_infrastructure": ["crashbarrel_01.usd", "busstop_01.usd"],
     "vegetation_and_environment": [
         "plantbox_02.usd",
         "universaltree_02.usd",
@@ -74,12 +91,12 @@ _EXTRA_BY_DIR: dict[str, list[str]] = {
 }
 
 _ALGORITHM_NAMES_MISSING_USD = (
-    "shared_bike_parking",
     "guard_rail",
     "entrance_canopy",
     "sculpture",
-    "grass_patch",
 )
+
+_VEHICLE_PREFIX = "asset_vehicles_"
 
 
 def _short_usd_name(lcstd_filename: str) -> str:
@@ -94,6 +111,58 @@ def _lcstd_dir_for_file(filename: str) -> str | None:
         if filename.startswith(prefix):
             return subdir
     return None
+
+
+def _strip_lcstd_prefix(filename: str) -> str:
+    for prefix in _LCSTD_PREFIX_TO_DIR:
+        if filename.startswith(prefix):
+            return filename[len(prefix) :]
+    return filename
+
+
+def _ingest_from_inbox() -> tuple[int, int, int]:
+    """Copy textures and static asset_*.usd/.blend from new/ inbox to static/."""
+    if not NEW_INBOX.is_dir():
+        return 0, 0, 0
+
+    textures_dir = STATIC / "textures"
+    textures_dir.mkdir(parents=True, exist_ok=True)
+
+    tex_copied = 0
+    usd_copied = 0
+    blend_copied = 0
+
+    for tex_dir in sorted(NEW_INBOX.glob("*/textures")):
+        if not tex_dir.is_dir():
+            continue
+        for src in sorted(tex_dir.iterdir()):
+            if not src.is_file():
+                continue
+            dest = textures_dir / src.name
+            if dest.exists():
+                continue
+            shutil.copy2(src, dest)
+            tex_copied += 1
+
+    for pattern in ("asset_*.usd", "asset_*.blend"):
+        for src in sorted(NEW_INBOX.glob(f"*/{pattern}")):
+            if not src.is_file() or src.name.startswith(_VEHICLE_PREFIX):
+                continue
+            dest = STATIC / src.name
+            shutil.copy2(src, dest)
+            if pattern.endswith(".usd"):
+                usd_copied += 1
+            else:
+                blend_copied += 1
+
+    return tex_copied, usd_copied, blend_copied
+
+
+def _scan_usd_index() -> dict[str, Path]:
+    usd_root = STATIC / "usd"
+    if not usd_root.is_dir():
+        return {}
+    return {path.name: path for path in sorted(usd_root.rglob("*.usd"))}
 
 
 def _move_root_assets() -> dict[str, Path]:
@@ -119,17 +188,14 @@ def _move_root_assets() -> dict[str, Path]:
         subdir = _lcstd_dir_for_file(path.name)
         if subdir is None:
             continue
-        short = path.name
-        for prefix in _LCSTD_PREFIX_TO_DIR:
-            if short.startswith(prefix):
-                short = short[len(prefix) :]
-                break
+        short = _strip_lcstd_prefix(path.name)
         target = STATIC / "blend" / subdir / short
         if path.resolve() != target.resolve():
             if target.exists():
                 target.unlink()
             shutil.move(str(path), str(target))
 
+    usd_index.update(_scan_usd_index())
     return usd_index
 
 
@@ -244,8 +310,15 @@ def _write_readme(map_paths: dict[str, str]) -> None:
             "| --- | --- |",
             "| `trafficcone_01` | `bollard` (placeholder) |",
             "| `crashbarrel_01` | `_extras` only |",
-            "| `atm_*` | `vending_machine` |",
+            "| `vendingmachine_*` | `vending_machine` |",
+            "| `atm_*` | `_extras` only (legacy ATM mesh) |",
+            "| `guangzhoubusstop_01` | `guangzhou_bus_stop` |",
+            "| `sharedbikeparkingzone_*` | `shared_bike_parking` (+ `_extras`) |",
+            "| `grassland_01` | `grass_patch` |",
+            "| `guangzhoufoodtrailer_*` | `food_cart` (+ `_extras`) |",
             "| `dumpster_*` | `_extras` only |",
+            "",
+            "Ingest new drops: copy under `assets/lcstd_assets_library/new/`, then run this script.",
             "",
             "Regenerate layout: `python3 scripts/organize_lcstd_static_library.py`",
             "",
@@ -266,6 +339,13 @@ def _fix_texture_index() -> None:
 def main() -> int:
     if not STATIC.is_dir():
         raise SystemExit(f"Not found: {STATIC}")
+
+    tex_n, usd_n, blend_n = _ingest_from_inbox()
+    if tex_n or usd_n or blend_n:
+        print(
+            f"[OK] Ingested from {NEW_INBOX}: "
+            f"{tex_n} textures, {usd_n} USD, {blend_n} blend"
+        )
 
     usd_index = _move_root_assets()
     map_paths = _link_public_space(usd_index)

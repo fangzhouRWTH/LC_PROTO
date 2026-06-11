@@ -496,8 +496,8 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
             text,
         )
         self.assertIn("assets/blocks/0/all.usdc", text)
-        self.assertIn("configs/demo_agents/generated/all", text)
-        self.assertIn('DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"', text)
+        self.assertIn("sim_ensure_dynamic_agent_presets", text)
+        self.assertIn('DEMO_REGENERATE_ROUTES="${DEMO_REGENERATE_ROUTES:-false}"', text)
         self.assertIn("DYNAMIC_ROUTES_JSON", text)
         self.assertNotIn("--demo-people-config", text)
         self.assertNotIn("/home/sstormw/LeapsCora/LC_PROTO/configs/demo_people", text)
@@ -532,10 +532,11 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
         self.assertIn("assets/blocks/0/all.usdc", text)
         self.assertIn('WEATHER="${WEATHER:-sunny}"', text)
         self.assertIn('DAYTIME="${DAYTIME:-day}"', text)
-        self.assertIn('ENABLE_ROBOT="${ENABLE_ROBOT:-true}"', text)
+        self.assertIn('ENABLE_ROBOT="${ENABLE_ROBOT:-false}"', text)
         self.assertIn('ROBOT_NAME="${ROBOT_NAME:-${ROBOT_TYPE}_demo}"', text)
-        self.assertIn("configs/demo_agents/generated/all", text)
+        self.assertIn("sim_ensure_dynamic_agent_presets", text)
         self.assertIn('DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"', text)
+        self.assertIn('DEMO_REGENERATE_ROUTES="${DEMO_REGENERATE_ROUTES:-false}"', text)
         self.assertIn("default_vehicle_actors=4", text)
         self.assertIn("default_vehicles_per_line=2", text)
         self.assertIn("default_vehicle_spawn_interval_s=5.5", text)
@@ -547,11 +548,13 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
             text,
         )
         self.assertIn("lcstd_assets_library/dynamic/vehicle", text)
+        self.assertIn("run_demo_tencent_dynamic_people.sh", text)
         helper = (ROOT / "scripts/sim_path_helpers.sh").read_text()
         self.assertIn("asset_vehicles_universal_standardsedan_01.usd", helper)
         self.assertIn("isaac_vehicle_4w/main.usda", helper)
         self.assertIn("omniverse-content-production.s3-us-west-2.amazonaws.com", helper)
-        self.assertIn("run_demo_tencent_dynamic_people.sh", text)
+        self.assertIn("sim_ensure_dynamic_agent_presets", helper)
+        self.assertIn("sim_scene_slug_from_usd", helper)
 
         with tempfile.TemporaryDirectory() as temp_dir:
             routes_json = Path(temp_dir) / "routes.json"

@@ -27,9 +27,13 @@ fi
 export ROBOT_NAME="${ROBOT_NAME:-${ROBOT_TYPE}_demo}"
 
 export DEMO_PEOPLE_SCENARIO="${DEMO_PEOPLE_SCENARIO:-people_1}"
-export DEMO_DYNAMIC_ROUTES_DIR="${DEMO_DYNAMIC_ROUTES_DIR:-${PROJECT_ROOT}/configs/demo_agents/generated/all}"
+# Optional overrides; unset DEMO_DYNAMIC_ROUTES_DIR is inferred from SCENE_USD basename.
+# Legacy all.usdc cache uses prefix "0" -> configs/demo_agents/generated/all/0_people_*_dynamic_routes.json
 export DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"
-export DYNAMIC_ROUTES_JSON="${DYNAMIC_ROUTES_JSON:-${DEMO_DYNAMIC_ROUTES_DIR}/${DEMO_DYNAMIC_ROUTES_PREFIX}_${DEMO_PEOPLE_SCENARIO}_dynamic_routes.json}"
+# DEMO_REGENERATE_ROUTES=true forces scripts/build_demo_dynamic_agent_presets.sh even when cache exists.
+export DEMO_REGENERATE_ROUTES="${DEMO_REGENERATE_ROUTES:-false}"
+
+sim_ensure_dynamic_agent_presets
 
 case "${DEMO_PEOPLE_SCENARIO}" in
   people_1)
@@ -81,7 +85,6 @@ export DYNAMIC_VEHICLES_PER_LINE="${DYNAMIC_VEHICLES_PER_LINE:-${default_vehicle
 export DYNAMIC_VEHICLE_SPEED_MPS="${DYNAMIC_VEHICLE_SPEED_MPS:-${default_vehicle_speed_mps}}"
 export DYNAMIC_VEHICLE_SPAWN_INTERVAL_S="${DYNAMIC_VEHICLE_SPAWN_INTERVAL_S:-${default_vehicle_spawn_interval_s}}"
 export DYNAMIC_VEHICLE_VISUAL="${DYNAMIC_VEHICLE_VISUAL:-asset}"
-export LAYOUT_OUTPUT_DIR="${LAYOUT_OUTPUT_DIR:-${PROJECT_ROOT}/outputs/area_placement/all}"
 
 if [[ -z "${DYNAMIC_VEHICLE_ASSET_PATH:-}" ]]; then
   if DYNAMIC_VEHICLE_ASSET_PATH="$(sim_resolve_local_vehicle_asset_path)"; then

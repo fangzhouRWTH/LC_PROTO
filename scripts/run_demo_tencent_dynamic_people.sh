@@ -12,15 +12,16 @@ sim_export_isaac_asset_root_if_available || true
 
 DEFAULT_SCENE_USD="${PROJECT_ROOT}/assets/blocks/0/all.usdc"
 DEMO_PEOPLE_SCENARIO="${DEMO_PEOPLE_SCENARIO:-people_3}"
-DEMO_DYNAMIC_ROUTES_DIR="${DEMO_DYNAMIC_ROUTES_DIR:-${PROJECT_ROOT}/configs/demo_agents/generated/all}"
-DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"
-DEFAULT_DYNAMIC_ROUTES_JSON="${DEMO_DYNAMIC_ROUTES_DIR}/${DEMO_DYNAMIC_ROUTES_PREFIX}_${DEMO_PEOPLE_SCENARIO}_dynamic_routes.json"
-export DYNAMIC_ROUTES_JSON="${DYNAMIC_ROUTES_JSON:-${DEFAULT_DYNAMIC_ROUTES_JSON}}"
+export DEMO_REGENERATE_ROUTES="${DEMO_REGENERATE_ROUTES:-false}"
 DEMO_PEOPLE_USE_STATIC_PLAN="${DEMO_PEOPLE_USE_STATIC_PLAN:-false}"
 DEMO_PEOPLE_PRESET_DIR="${DEMO_PEOPLE_PRESET_DIR:-${PROJECT_ROOT}/configs/demo_people/generated}"
 DEMO_PEOPLE_PLACEMENT_PLAN="${DEMO_PEOPLE_PLACEMENT_PLAN:-}"
 
 export SCENE_USD="${SCENE_USD:-${DEFAULT_SCENE_USD}}"
+
+if [[ "${DEMO_PEOPLE_USE_STATIC_PLAN}" != "true" ]]; then
+  sim_ensure_dynamic_agent_presets
+fi
 
 # Weather (passed through to run_sim.sh / main.py).
 export WEATHER="${WEATHER:-sunny}"
@@ -62,7 +63,6 @@ export DYNAMIC_ISAAC_PEOPLE_YAW_OFFSET_DEG="${DYNAMIC_ISAAC_PEOPLE_YAW_OFFSET_DE
 export DYNAMIC_ISAAC_PEOPLE_DEBUG="${DYNAMIC_ISAAC_PEOPLE_DEBUG:-false}"
 export DYNAMIC_ISAAC_PEOPLE_IGNORE_SPAWN_TIME="${DYNAMIC_ISAAC_PEOPLE_IGNORE_SPAWN_TIME:-true}"
 
-LAYOUT_OUTPUT_DIR="${LAYOUT_OUTPUT_DIR:-${PROJECT_ROOT}/outputs/area_placement/all}"
 USE_DUMMY_PUBLIC_SPACE_ASSETS="${USE_DUMMY_PUBLIC_SPACE_ASSETS:-false}"
 PUBLIC_SPACE_ASSET_NAME_MAP="$(sim_resolve_public_space_asset_name_map || true)"
 
@@ -89,9 +89,7 @@ elif [[ -n "${DYNAMIC_ROUTES_JSON}" ]]; then
     echo "[INFO] Dynamic routes JSON: ${DYNAMIC_ROUTES_JSON}"
   else
     echo "[ERROR] Dynamic routes JSON not found: ${DYNAMIC_ROUTES_JSON}" >&2
-    echo "        Generate it first with:" >&2
-    echo "        scripts/build_demo_dynamic_agent_presets.sh --scene-usd \"${SCENE_USD}\" --output-dir \"${DEMO_DYNAMIC_ROUTES_DIR}\" --preset-prefix \"${DEMO_DYNAMIC_ROUTES_PREFIX}\" --skip-html" >&2
-    echo "        or set DYNAMIC_ROUTES_JSON to a scene-specific dynamic-only routes file." >&2
+    echo "        Set DEMO_REGENERATE_ROUTES=true to rebuild, or point DYNAMIC_ROUTES_JSON at an existing file." >&2
     exit 2
   fi
 fi
