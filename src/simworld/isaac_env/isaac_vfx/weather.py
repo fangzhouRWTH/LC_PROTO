@@ -38,7 +38,7 @@ _DAYTIME_ALIASES = {
 class WeatherLightAnimation:
     """Low-frequency lighting variation for a weather preset."""
 
-    enabled: bool = True
+    enabled: bool = False
     period_seconds: float = 240.0
     time_scale: float = 1.0
     sun_intensity_amplitude: float = 0.04

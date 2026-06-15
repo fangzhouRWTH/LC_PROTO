@@ -79,11 +79,13 @@ def run_public_space_layout(
     region_input: dict[str, Any],
     *,
     steps: list[int] | None = None,
+    layout_seed: int | None = None,
 ) -> dict[str, Any]:
     generator = _load_generator_module()
     return generator.run_public_space_layout(
         region_input,
         steps=steps,
+        layout_seed=layout_seed,
     )
 
 
@@ -91,11 +93,13 @@ def run_layout_from_region_file(
     region_path: Path,
     *,
     steps: list[int] | None = None,
+    layout_seed: int | None = None,
 ) -> dict[str, Any]:
     generator = _load_generator_module()
     return generator.run_public_space_layout_from_file(
         region_path,
         steps=steps or [1, 2, 3, 4, 5],
+        layout_seed=layout_seed,
     )
 
 
@@ -371,6 +375,7 @@ def build_combined_placement_plan_from_region_inputs_isolated(
     region_inputs: list[dict[str, Any]],
     *,
     steps: list[int] | None = None,
+    layout_seed: int | None = None,
     pedestrian_trip_min_length_m: float | None = None,
     pedestrian_trip_target_length_m: float | None = None,
     pedestrian_trip_max_length_m: float | None = None,
@@ -388,6 +393,8 @@ def build_combined_placement_plan_from_region_inputs_isolated(
     payload: dict[str, Any] = {"region_inputs": region_inputs}
     if steps is not None:
         payload["steps"] = [int(value) for value in steps]
+    if layout_seed is not None:
+        payload["layout_seed"] = int(layout_seed)
     trip_kwargs = _pedestrian_trip_kwargs(
         pedestrian_trip_min_length_m=pedestrian_trip_min_length_m,
         pedestrian_trip_target_length_m=pedestrian_trip_target_length_m,
@@ -430,6 +437,7 @@ def build_combined_placement_plan_from_region_inputs(
     region_inputs: list[dict[str, Any]],
     *,
     steps: list[int] | None = None,
+    layout_seed: int | None = None,
     force_in_process: bool = False,
     pedestrian_trip_min_length_m: float | None = None,
     pedestrian_trip_target_length_m: float | None = None,
@@ -444,6 +452,7 @@ def build_combined_placement_plan_from_region_inputs(
         return build_combined_placement_plan_from_region_inputs_isolated(
             region_inputs,
             steps=steps,
+            layout_seed=layout_seed,
             pedestrian_trip_min_length_m=pedestrian_trip_min_length_m,
             pedestrian_trip_target_length_m=pedestrian_trip_target_length_m,
             pedestrian_trip_max_length_m=pedestrian_trip_max_length_m,
@@ -469,7 +478,11 @@ def build_combined_placement_plan_from_region_inputs(
             region_input = raw
         else:
             region_input = public_space_region_to_region_input(raw)
-        layout = run_public_space_layout(region_input, steps=layout_steps)
+        layout = run_public_space_layout(
+            region_input,
+            steps=layout_steps,
+            layout_seed=layout_seed,
+        )
         plan = layout_result_to_placement_output(
             layout,
             region_id=str(region_input.get("region_id", "region")),
@@ -535,6 +548,7 @@ def build_combined_placement_plan(
     region_input_path: Path,
     *,
     steps: list[int] | None = None,
+    layout_seed: int | None = None,
     pedestrian_trip_min_length_m: float | None = None,
     pedestrian_trip_target_length_m: float | None = None,
     pedestrian_trip_max_length_m: float | None = None,
@@ -557,7 +571,11 @@ def build_combined_placement_plan(
     layout_steps = steps or [1, 2, 3, 4, 5]
 
     for region_path in paths:
-        layout = run_layout_from_region_file(region_path, steps=layout_steps)
+        layout = run_layout_from_region_file(
+            region_path,
+            steps=layout_steps,
+            layout_seed=layout_seed,
+        )
         plan = layout_result_to_placement_output(
             layout,
             region_id=region_path.stem,

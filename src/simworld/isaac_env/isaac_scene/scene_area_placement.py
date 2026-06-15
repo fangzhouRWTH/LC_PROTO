@@ -25,6 +25,7 @@ class AreaPlacementPrepareConfig:
     placement_plan_path: pathlib.Path | None = None
     layout_output_dir: pathlib.Path | None = None
     layout_steps: tuple[int, ...] = (1, 2, 3, 4, 5)
+    layout_seed: int | None = None
     use_dummy_assets: bool = True
     dummy_size_m: float = 0.5
     asset_name_map_path: pathlib.Path | None = None
@@ -88,10 +89,15 @@ def apply_area_placement_layout(
         plan = area_placement_bridge.build_combined_placement_plan(
             area_config.region_input_path,
             steps=steps,
+            layout_seed=area_config.layout_seed,
         )
     elif stats.public_space_regions:
         try:
-            plan = build_placement_plan_from_parsed_regions(stats, steps=steps)
+            plan = build_placement_plan_from_parsed_regions(
+                stats,
+                steps=steps,
+                layout_seed=area_config.layout_seed,
+            )
         except ValueError as exc:
             result.warnings.append(str(exc))
             return result
@@ -136,13 +142,19 @@ def apply_area_placement_layout(
     if not area_config.use_dummy_assets and not asset_map:
         print(
             "[WARN] use_dummy_public_space_assets=false but no asset name map was "
-            "loaded; placements without a mapped asset_name will use debug cubes."
+            "loaded; placements without a resolvable asset will use debug cubes."
         )
+    library_root = (
+        area_config.asset_name_map_path.parent
+        if area_config.asset_name_map_path is not None
+        else None
+    )
     executor = PublicSpacePlacementExecutor(
         stage=stage,
         use_dummy_assets=area_config.use_dummy_assets,
         dummy_size_m=area_config.dummy_size_m,
         asset_name_map=asset_map,
+        library_root=library_root,
     )
     apply_result = executor.apply_plan(plan)
     result.placement_prim_paths.extend(apply_result.prim_paths)

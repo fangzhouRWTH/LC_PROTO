@@ -261,7 +261,10 @@ def parse_args():
         "--weather-time-scale",
         type=float,
         default=simulation.DEFAULT_WEATHER_TIME_SCALE,
-        help="Multiplier for time-varying weather lighting.",
+        help=(
+            "Reserved for optional weather-lighting animation; "
+            "runtime no longer rewrites lights each frame."
+        ),
     )
     parser.add_argument(
         "--weather-start-time",
@@ -335,6 +338,15 @@ def parse_args():
         type=pathlib.Path,
         default=simulation.DEFAULT_LAYOUT_OUTPUT_DIR,
         help="Optional directory to write placement_output.json during prepare.",
+    )
+    parser.add_argument(
+        "--layout-seed",
+        type=int,
+        default=simulation.DEFAULT_LAYOUT_SEED,
+        help=(
+            "RNG seed for area_placement_methods layout (steps 3 and 5). "
+            "Omit for legacy geometry-derived determinism."
+        ),
     )
     parser.add_argument(
         "--use-dummy-public-space-assets",
@@ -438,6 +450,7 @@ if __name__ == "__main__":
             region_input_json=args.region_input_json,
             placement_plan_json=args.placement_plan_json,
             layout_output_dir=args.layout_output_dir,
+            layout_seed=args.layout_seed,
             use_dummy_public_space_assets=args.use_dummy_public_space_assets,
             public_space_dummy_size_m=args.public_space_dummy_size_m,
             public_space_asset_name_map=args.public_space_asset_name_map,

@@ -17,8 +17,38 @@ class SensorRig:
         for sensor in self.sensors:
             sensor.initialize()
 
-        if self.active_sensor_id is not None:
-            self.activate(self.active_sensor_id)
+        self._activate_initial_if_ready()
+
+    def ensure_initialized(self) -> None:
+        became_ready = False
+        for sensor in self.sensors:
+            for method_name in ("ensure_target_ready", "ensure_mount_ready"):
+                ensure_ready = getattr(sensor, method_name, None)
+                if callable(ensure_ready) and ensure_ready():
+                    became_ready = True
+                    break
+
+        if became_ready or self.active_sensor_id is not None:
+            self._activate_initial_if_ready()
+
+    def _activate_initial_if_ready(self) -> None:
+        if self.active_sensor_id is None:
+            return
+
+        target = self.get_sensor(self.active_sensor_id)
+        if target is None:
+            return
+
+        is_operational = getattr(target, "is_operational", True)
+        if not isinstance(is_operational, bool):
+            is_operational = bool(is_operational)
+        if not is_operational:
+            return
+
+        if self.active_sensor is target and getattr(target, "_is_active", False):
+            return
+
+        self.activate(self.active_sensor_id)
 
     def activate(self, sensor_id: str) -> None:
         target = self.get_sensor(sensor_id)

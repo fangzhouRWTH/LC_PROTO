@@ -1,0 +1,104 @@
+{
+  "base_placement_plan_json": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_base_placement_plan.json",
+  "demo_people_config": "/home/fangzhou/projects/LC_01/configs/demo_people/tencent_dynamic_people_scenarios.json",
+  "output_dir": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all",
+  "preset_prefix": "1",
+  "scenarios": [
+    {
+      "scenario": "people_1",
+      "output_path": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_people_1_placement_plan.json",
+      "placement_count": 69,
+      "pedestrian_route_count": 6,
+      "walkable_line_count": 28,
+      "collision_rehearsal": {
+        "enabled": true,
+        "unresolved_conflict_count": 0,
+        "inserted_detour_count": 3,
+        "delayed_route_count": 0,
+        "max_applied_delay_s": 0.0,
+        "min_separation_m": 0.42
+      },
+      "warnings": []
+    },
+    {
+      "scenario": "people_2",
+      "output_path": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_people_2_placement_plan.json",
+      "placement_count": 69,
+      "pedestrian_route_count": 10,
+      "walkable_line_count": 28,
+      "collision_rehearsal": {
+        "enabled": true,
+        "unresolved_conflict_count": 0,
+        "inserted_detour_count": 3,
+        "delayed_route_count": 0,
+        "max_applied_delay_s": 0.0,
+        "min_separation_m": 0.24
+      },
+      "warnings": []
+    },
+    {
+      "scenario": "people_3",
+      "output_path": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_people_3_placement_plan.json",
+      "placement_count": 69,
+      "pedestrian_route_count": 16,
+      "walkable_line_count": 28,
+      "collision_rehearsal": {
+        "enabled": true,
+        "unresolved_conflict_count": 0,
+        "inserted_detour_count": 6,
+        "delayed_route_count": 0,
+        "max_applied_delay_s": 0.0,
+        "min_separation_m": 0.28
+      },
+      "warnings": []
+    },
+    {
+      "scenario": "people_4",
+      "output_path": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_people_4_placement_plan.json",
+      "placement_count": 69,
+      "pedestrian_route_count": 22,
+      "walkable_line_count": 28,
+      "collision_rehearsal": {
+        "enabled": true,
+        "unresolved_conflict_count": 0,
+        "inserted_detour_count": 11,
+        "delayed_route_count": 0,
+        "max_applied_delay_s": 0.0,
+        "min_separation_m": 0.2
+      },
+      "warnings": []
+    },
+    {
+      "scenario": "people_5",
+      "output_path": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_people_5_placement_plan.json",
+      "placement_count": 69,
+      "pedestrian_route_count": 30,
+      "walkable_line_count": 28,
+      "collision_rehearsal": {
+        "enabled": true,
+        "unresolved_conflict_count": 0,
+        "inserted_detour_count": 10,
+        "delayed_route_count": 1,
+        "max_applied_delay_s": 0.6,
+        "min_separation_m": 0.16
+      },
+      "warnings": []
+    },
+    {
+      "scenario": "people_6",
+      "output_path": "/home/fangzhou/projects/LC_01/configs/demo_agents/generated/all/1_people_6_placement_plan.json",
+      "placement_count": 69,
+      "pedestrian_route_count": 40,
+      "walkable_line_count": 28,
+      "collision_rehearsal": {
+        "enabled": true,
+        "unresolved_conflict_count": 0,
+        "inserted_detour_count": 15,
+        "delayed_route_count": 3,
+        "max_applied_delay_s": 6.6,
+        "min_separation_m": 0.14
+      },
+      "warnings": []
+    }
+  ]
+}

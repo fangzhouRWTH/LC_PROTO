@@ -1,6 +1,6 @@
 {
   "schema_version": "simworld.demo_dynamic_agent_runtime_summary.v1",
-  "scene_usd": "assets/blocks/0/all.usdc",
+  "scene_usd": "assets/blocks/4/all.usdc",
   "people_plan_dir": "configs/demo_agents/generated/all",
   "output_dir": "configs/demo_agents/generated/all",
   "preset_prefix": "0",

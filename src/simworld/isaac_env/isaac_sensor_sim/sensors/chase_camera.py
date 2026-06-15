@@ -34,7 +34,7 @@ class ChaseViewportCameraSensor(PseudoSensor):
     camera_prim_path: str
     frame_id: str = "world/chase_camera"
     distance: float = 5.0
-    height: float = 2.5
+    height: float = 1.5
     target_height: float = 0.8
     smoothing: float = 0.15
     resolution: tuple[int, int] = (1280, 720)
@@ -44,42 +44,65 @@ class ChaseViewportCameraSensor(PseudoSensor):
     clipping_range: tuple[float, float] = (0.05, 1000.0)
     activate_viewport_on_start: bool = True
     sensor_type: str = "chase_viewport_camera"
-    _initialized: bool = field(default=False, init=False)
+    _camera_created: bool = field(default=False, init=False)
+    _target_ready: bool = field(default=False, init=False)
+    _pending_activation: bool = field(default=False, init=False)
+    _target_wait_logged: bool = field(default=False, init=False)
     _is_active: bool = field(default=False, init=False)
     _previous_viewport_camera: str | None = field(default=None, init=False)
     _eye: np.ndarray | None = field(default=None, init=False)
     _target: np.ndarray | None = field(default=None, init=False)
 
+    @property
+    def is_operational(self) -> bool:
+        return self._camera_created and self._target_ready
+
     def initialize(self) -> None:
+        self._ensure_camera_prim()
+        self.ensure_target_ready()
+
+    def ensure_target_ready(self) -> bool:
+        self._ensure_camera_prim()
+        if self._target_ready:
+            return True
+
         from ...isaac_adaptor import isaac_context as iscctx
 
         context = iscctx.get_isaac_context()
         stage = context.omni_usd.get_context().get_stage()
         if stage is None:
-            raise RuntimeError("Cannot initialize chase camera without an open USD stage.")
+            return False
 
         target_prim = stage.GetPrimAtPath(self.target_prim_path)
         if not target_prim.IsValid():
-            raise RuntimeError(f"Invalid chase camera target prim: {self.target_prim_path}")
+            if not self._target_wait_logged:
+                print(
+                    "[INFO] Chase camera waiting for target prim: "
+                    f"{self.target_prim_path}"
+                )
+                self._target_wait_logged = True
+            return False
 
-        UsdGeom = context.pxr_usd_geom
-        Gf = context.pxr_gf
-
-        ensure_xform_path(stage, _parent_prim_path(self.camera_prim_path), UsdGeom)
-        camera = UsdGeom.Camera.Define(stage, self.camera_prim_path)
-        camera.CreateFocalLengthAttr().Set(float(self.focal_length))
-        camera.CreateHorizontalApertureAttr().Set(float(self.horizontal_aperture))
-        camera.CreateVerticalApertureAttr().Set(float(self.vertical_aperture))
-        camera.CreateClippingRangeAttr().Set(
-            Gf.Vec2f(float(self.clipping_range[0]), float(self.clipping_range[1]))
+        self._target_ready = True
+        self._target_wait_logged = False
+        print(
+            "[INFO] Chase camera target ready: "
+            f"{self.target_prim_path} -> {self.camera_prim_path}"
         )
 
-        self._initialized = True
-        self.update(timestamp=0.0, dt=0.0)
-        if self.activate_viewport_on_start:
+        if self._pending_activation or self.activate_viewport_on_start:
             self.activate()
+            self._pending_activation = False
+        return True
 
     def activate(self) -> None:
+        if not self._camera_created:
+            self._pending_activation = True
+            return
+        if not self._target_ready:
+            self._pending_activation = True
+            return
+
         viewport = get_active_viewport()
         if viewport is not None and self._previous_viewport_camera is None:
             self._previous_viewport_camera = getattr(viewport, "camera_path", None)
@@ -101,7 +124,7 @@ class ChaseViewportCameraSensor(PseudoSensor):
         self._is_active = False
 
     def update(self, timestamp: float, dt: float) -> SensorFrame | None:
-        if not self._initialized:
+        if not self.ensure_target_ready():
             return None
 
         eye, target = self._compute_camera_pose()
@@ -135,6 +158,30 @@ class ChaseViewportCameraSensor(PseudoSensor):
             },
         )
 
+    def _ensure_camera_prim(self) -> None:
+        if self._camera_created:
+            return
+
+        from ...isaac_adaptor import isaac_context as iscctx
+
+        context = iscctx.get_isaac_context()
+        stage = context.omni_usd.get_context().get_stage()
+        if stage is None:
+            raise RuntimeError("Cannot initialize chase camera without an open USD stage.")
+
+        UsdGeom = context.pxr_usd_geom
+        Gf = context.pxr_gf
+
+        ensure_xform_path(stage, _parent_prim_path(self.camera_prim_path), UsdGeom)
+        camera = UsdGeom.Camera.Define(stage, self.camera_prim_path)
+        camera.CreateFocalLengthAttr().Set(float(self.focal_length))
+        camera.CreateHorizontalApertureAttr().Set(float(self.horizontal_aperture))
+        camera.CreateVerticalApertureAttr().Set(float(self.vertical_aperture))
+        camera.CreateClippingRangeAttr().Set(
+            Gf.Vec2f(float(self.clipping_range[0]), float(self.clipping_range[1]))
+        )
+        self._camera_created = True
+
     def _compute_camera_pose(self) -> tuple[np.ndarray, np.ndarray]:
         from ...isaac_adaptor import isaac_context as iscctx
 
@@ -142,6 +189,7 @@ class ChaseViewportCameraSensor(PseudoSensor):
         stage = context.omni_usd.get_context().get_stage()
         prim = stage.GetPrimAtPath(self.target_prim_path)
         if not prim.IsValid():
+            self._target_ready = False
             raise RuntimeError(f"Invalid chase camera target prim: {self.target_prim_path}")
 
         Gf = context.pxr_gf

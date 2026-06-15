@@ -1,0 +1,1966 @@
+{
+  "schema_version": "simworld.dynamic_routes.v1",
+  "scenario": "people_5",
+  "scene_usd": "assets/blocks/5/all.usdc",
+  "source_placement_plan_json": "configs/demo_agents/generated/all/5_people_5_placement_plan.json",
+  "replace_existing": true,
+  "pedestrian_routes": [
+    {
+      "route_id": "demo_people_people_5_001_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_002",
+      "vertices": [
+        [
+          -150.0755871155578,
+          37.28277397155762,
+          0.20757803320884705
+        ],
+        [
+          -150.0755871155578,
+          20.075799942016605,
+          0.20757803320884705
+        ],
+        [
+          -150.0755871155578,
+          2.282773971557617,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_001_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_002",
+      "index": "001",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_002",
+        "offset_m": -0.21545033346168663,
+        "start_offset_m": 4.506331108255871,
+        "speed_mps": 1.3835544681238299,
+        "spawn_time_s": 0.0,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_002_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+      "vertices": [
+        [
+          -75.47379108046934,
+          42.849124908447266,
+          0.1545676589012146
+        ],
+        [
+          -75.47379108046934,
+          27.269718170166016,
+          0.1545676589012146
+        ],
+        [
+          -75.47379108046934,
+          7.849124908447266,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_002_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+      "index": "002",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+        "offset_m": 0.4926411533100369,
+        "start_offset_m": 6.436023510576504,
+        "speed_mps": 1.1491834683326991,
+        "spawn_time_s": 0.35026079651177866,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_003_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+      "vertices": [
+        [
+          -150.8588972868076,
+          20.66185188293457,
+          0.20757803320884705
+        ],
+        [
+          -150.8588972868076,
+          37.86882591247559,
+          0.20757803320884705
+        ],
+        [
+          -150.8588972868076,
+          55.66185188293457,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_003_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+      "index": "003",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+        "offset_m": 0.9987605047115032,
+        "start_offset_m": 18.379077911376953,
+        "speed_mps": 1.426984251506603,
+        "spawn_time_s": 0.8541774949505548,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_004_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_007",
+      "vertices": [
+        [
+          -75.6846440026077,
+          53.05889623424043,
+          0.1545676589012146
+        ],
+        [
+          -75.6846440026077,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.6846440026077,
+          27.269718170166016,
+          0.1545676589012146
+        ],
+        [
+          -75.6846440026077,
+          7.849124908447266,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_004_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_007",
+      "index": "004",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 45.20977132579316,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_007",
+        "offset_m": 0.28178823117167917,
+        "start_offset_m": 15.646845446502093,
+        "speed_mps": 1.1706160765477087,
+        "spawn_time_s": 1.2118264674949804,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_005_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_010",
+      "vertices": [
+        [
+          -76.71257760576603,
+          29.56133390583122,
+          0.1545676589012146
+        ],
+        [
+          -76.71257760576603,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -76.71257760576603,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -76.71257760576603,
+          85.53149795532227,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_005_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_010",
+      "index": "005",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 55.970164049491046,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_010",
+        "offset_m": 0.7461453719866573,
+        "start_offset_m": 21.712208997383954,
+        "speed_mps": 1.166282066478733,
+        "spawn_time_s": 1.7103656839742571,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_006_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+      "vertices": [
+        [
+          -149.38195650113926,
+          2.868825912475593,
+          0.20757803320884705
+        ],
+        [
+          -149.38195650113926,
+          20.075799942016605,
+          0.20757803320884705
+        ],
+        [
+          -149.38195650113926,
+          37.86882591247559,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_006_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+      "index": "006",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+        "offset_m": -0.4781802809568353,
+        "start_offset_m": 0.5860519409179759,
+        "speed_mps": 0.7239819794396913,
+        "spawn_time_s": 2.1860656953353588,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_007_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+      "vertices": [
+        [
+          -149.7423622237811,
+          20.661851882934574,
+          0.20757803320884705
+        ],
+        [
+          -149.7423622237811,
+          37.86882591247559,
+          0.20757803320884705
+        ],
+        [
+          -149.7423622237811,
+          55.66185188293457,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_007_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+      "index": "007",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+        "offset_m": -0.11777455831499672,
+        "start_offset_m": 4.506331108255864,
+        "speed_mps": 0.8016332225246735,
+        "spawn_time_s": 2.6791270915538226,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_008_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+      "vertices": [
+        [
+          -75.93619953459816,
+          11.215547835864967,
+          0.1545676589012146
+        ],
+        [
+          -75.93619953459816,
+          27.269718170166016,
+          0.1545676589012146
+        ],
+        [
+          -75.93619953459816,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.93619953459816,
+          66.11090469360352,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_008_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+      "index": "008",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 54.89535685773855,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+        "offset_m": -0.03023269918120793,
+        "start_offset_m": 3.366422927417701,
+        "speed_mps": 1.602429321232273,
+        "spawn_time_s": 3.252495767451976,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_009_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_006",
+      "vertices": [
+        [
+          -150.29896118638953,
+          51.155520774678735,
+          0.20757803320884705
+        ],
+        [
+          -150.29896118638953,
+          37.86882591247559,
+          0.20757803320884705
+        ],
+        [
+          -150.17043249412214,
+          19.765504229990572,
+          0.20757803320884705
+        ],
+        [
+          -145.93985761475824,
+          19.63697553772317,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_009_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_006",
+      "index": "009",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.62299963646109,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_006",
+        "offset_m": -0.4388244042934301,
+        "start_offset_m": 4.506331108255836,
+        "speed_mps": 1.0900792505245547,
+        "spawn_time_s": 3.6994658763649895,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_010_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_017",
+      "vertices": [
+        [
+          -75.65507804912137,
+          42.849124908447266,
+          0.1545676589012146
+        ],
+        [
+          -75.65507804912137,
+          27.269718170166016,
+          0.1545676589012146
+        ],
+        [
+          -75.65507804912137,
+          7.849124908447266,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_010_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_017",
+      "index": "010",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_017",
+        "offset_m": 0.3113541846579968,
+        "start_offset_m": 6.436023510576504,
+        "speed_mps": 1.2751111590448923,
+        "spawn_time_s": 4.092222635398509,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_011_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_007",
+      "vertices": [
+        [
+          -150.7054260724775,
+          55.0757999420166,
+          0.20757803320884705
+        ],
+        [
+          -150.7054260724775,
+          37.86882591247559,
+          0.20757803320884705
+        ],
+        [
+          -150.7054260724775,
+          20.075799942016605,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_011_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_007",
+      "index": "011",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_007",
+        "offset_m": -0.845289290381401,
+        "start_offset_m": 0.5860519409179688,
+        "speed_mps": 1.3518402770401412,
+        "spawn_time_s": 4.365266028323839,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_012_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_001",
+      "vertices": [
+        [
+          -76.17677011304731,
+          27.36552108970638,
+          0.1545676589012146
+        ],
+        [
+          -76.03417512784384,
+          27.337461064230478,
+          0.1545676589012146
+        ],
+        [
+          -76.06223515331973,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -76.06223515331973,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -76.06223515331973,
+          85.53149795532227,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_012_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_001",
+      "index": "012",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 58.33938684099878,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_001",
+        "offset_m": 0.09580291954036517,
+        "start_offset_m": 2.384499107871062,
+        "speed_mps": 1.4414091393881163,
+        "spawn_time_s": 4.765513983921447,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_013_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_004",
+      "vertices": [
+        [
+          -75.55447451103606,
+          31.110904693603516,
+          0.1545676589012146
+        ],
+        [
+          -75.55447451103606,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.55447451103606,
+          66.11090469360352,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_013_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_004",
+      "index": "013",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_004",
+        "offset_m": -0.4119577227433103,
+        "start_offset_m": 6.436023510576504,
+        "speed_mps": 1.6263175340650236,
+        "spawn_time_s": 4.989424448476908,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_014_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_009",
+      "vertices": [
+        [
+          -75.9812343542349,
+          65.03667728735483,
+          0.1545676589012146
+        ],
+        [
+          -75.9812343542349,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.9812343542349,
+          27.269718170166016,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_014_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_009",
+      "index": "014",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 37.76695911718882,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_009",
+        "offset_m": -0.014802120455526785,
+        "start_offset_m": 3.6690643933876856,
+        "speed_mps": 1.1726727232486556,
+        "spawn_time_s": 6.203349398853552,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.6,
+        "collision_rehearsal_attempts": 9,
+        "collision_rehearsal_detour_count": 0,
+        "spawn_time_s_original": 5.6033493988535525
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_015_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_013",
+      "vertices": [
+        [
+          -76.0282108337378,
+          78.66361086732061,
+          0.1545676589012146
+        ],
+        [
+          -76.0282108337378,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -76.0282108337378,
+          55.341891771163915,
+          0.1545676589012146
+        ],
+        [
+          -75.6707108337378,
+          53.88989177116392,
+          0.1545676589012146
+        ],
+        [
+          -75.4782108337378,
+          53.14189177116391,
+          0.1545676589012146
+        ],
+        [
+          -75.6707108337378,
+          52.39389177116391,
+          0.1545676589012146
+        ],
+        [
+          -76.0282108337378,
+          50.94189177116391,
+          0.1545676589012146
+        ],
+        [
+          -76.0282108337378,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -76.0101163007422,
+          27.226034103203197,
+          0.1545676589012146
+        ],
+        [
+          -73.37159524664037,
+          27.207939570207582,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_015_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_013",
+      "index": "015",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 54.21164036182213,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_013",
+        "offset_m": -0.061778599958433544,
+        "start_offset_m": 6.8678870880016465,
+        "speed_mps": 1.5191499461998035,
+        "spawn_time_s": 5.880398856879907,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 25.5217190961567,
+            "window_m": 2.2,
+            "conflict_time_s": 22.680398856879908,
+            "conflict_route_id": "demo_people_people_5_012_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_001",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_016_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_014",
+      "vertices": [
+        [
+          -76.13524013326821,
+          78.92985709900155,
+          0.1545676589012146
+        ],
+        [
+          -76.13524013326821,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -76.13524013326821,
+          56.92586830264129,
+          0.1545676589012146
+        ],
+        [
+          -75.77774013326821,
+          55.47386830264129,
+          0.1545676589012146
+        ],
+        [
+          -75.58524013326821,
+          54.72586830264129,
+          0.1545676589012146
+        ],
+        [
+          -75.77774013326821,
+          53.97786830264128,
+          0.1545676589012146
+        ],
+        [
+          -76.13524013326821,
+          52.525868302641285,
+          0.1545676589012146
+        ],
+        [
+          -76.13524013326821,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -76.13524013326821,
+          27.269718170166016,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_016_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_014",
+      "index": "016",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 51.79561101794955,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_014",
+        "offset_m": -0.16880789948884198,
+        "start_offset_m": 6.601640856320715,
+        "speed_mps": 1.375226636156833,
+        "spawn_time_s": 6.2262789560365945,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 24.203988796360264,
+            "window_m": 2.2,
+            "conflict_time_s": 23.826278956036596,
+            "conflict_route_id": "demo_people_people_5_012_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_001",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_017_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_015",
+      "vertices": [
+        [
+          -76.42051845048852,
+          31.081133710705405,
+          0.1545676589012146
+        ],
+        [
+          -76.42051845048852,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -76.28751967685776,
+          66.4319921366819,
+          0.1545676589012146
+        ],
+        [
+          -73.37159524664037,
+          66.56499091031266,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_017_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_015",
+      "index": "017",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 38.270262394427874,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_015",
+        "offset_m": 0.4540862167091406,
+        "start_offset_m": 6.406252527678393,
+        "speed_mps": 1.197880744995245,
+        "spawn_time_s": 6.7207839509457985,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_018_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_016",
+      "vertices": [
+        [
+          -75.22735323419232,
+          31.110904693603516,
+          0.1545676589012146
+        ],
+        [
+          -75.22735323419232,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.22735323419232,
+          66.11090469360352,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_018_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_016",
+      "index": "018",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_016",
+        "offset_m": -0.7390789995870564,
+        "start_offset_m": 6.436023510576504,
+        "speed_mps": 1.459876870861574,
+        "spawn_time_s": 7.033412297082842,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_019_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_020",
+      "vertices": [
+        [
+          -76.15027215684857,
+          28.127983924223898,
+          0.1545676589012146
+        ],
+        [
+          -76.15027215684857,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -76.15027215684857,
+          66.11090469360352,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_019_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_020",
+      "index": "019",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 37.98292076937962,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_020",
+        "offset_m": 0.18383992306920707,
+        "start_offset_m": 0.858265754057884,
+        "speed_mps": 1.3932724819317346,
+        "spawn_time_s": 7.617712735242467,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_020_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_018",
+      "vertices": [
+        [
+          -76.63894442346134,
+          50.531497955322266,
+          0.1545676589012146
+        ],
+        [
+          -76.63894442346134,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -76.63894442346134,
+          85.53149795532227,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_020_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_018",
+      "index": "020",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_018",
+        "offset_m": 0.6725121896819655,
+        "start_offset_m": 6.436023510576504,
+        "speed_mps": 1.1823616397285868,
+        "spawn_time_s": 8.006170264036303,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_021_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_022",
+      "vertices": [
+        [
+          -75.35659336489998,
+          50.531497955322266,
+          0.1545676589012146
+        ],
+        [
+          -75.35659336489998,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -75.35659336489998,
+          85.53149795532227,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_021_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_022",
+      "index": "021",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.0,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_022",
+        "offset_m": -0.6098388688793863,
+        "start_offset_m": 3.8411865234375,
+        "speed_mps": 1.54314719646253,
+        "spawn_time_s": 8.448969792579629,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_022_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_002",
+      "vertices": [
+        [
+          -151.2364832404325,
+          38.42712741107401,
+          0.20757803320884705
+        ],
+        [
+          -149.46535800649056,
+          38.263604688081145,
+          0.20757803320884705
+        ],
+        [
+          -149.33262233079415,
+          23.50008737245804,
+          0.20757803320884705
+        ],
+        [
+          -148.96208268036875,
+          22.051360131924955,
+          0.20757803320884705
+        ],
+        [
+          -148.7628656214842,
+          21.30512101914046,
+          0.20757803320884705
+        ],
+        [
+          -148.94863300294116,
+          20.555420592312107,
+          0.20757803320884705
+        ],
+        [
+          -149.3018352834977,
+          19.100225769591272,
+          0.20757803320884705
+        ],
+        [
+          -149.3018352834977,
+          2.282773971557617,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_022_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_002",
+      "index": "022",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 37.8977787388615,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_002",
+        "offset_m": 0.5583014985984199,
+        "start_offset_m": 2.5439327090014885,
+        "speed_mps": 1.0186289131093773,
+        "spawn_time_s": 9.060512955684912,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 18.74277200121254,
+            "window_m": 2.2,
+            "conflict_time_s": 27.460512955684912,
+            "conflict_route_id": "demo_people_people_5_006_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_023_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+      "vertices": [
+        [
+          -76.56466408363221,
+          45.336127455643734,
+          0.1545676589012146
+        ],
+        [
+          -76.56466408363221,
+          41.880529122337634,
+          0.1545676589012146
+        ],
+        [
+          -76.20716408363221,
+          40.42852912233763,
+          0.1545676589012146
+        ],
+        [
+          -76.01466408363221,
+          39.68052912233763,
+          0.1545676589012146
+        ],
+        [
+          -76.20716408363221,
+          38.93252912233763,
+          0.1545676589012146
+        ],
+        [
+          -76.56466408363221,
+          37.48052912233763,
+          0.1545676589012146
+        ],
+        [
+          -76.56466408363221,
+          27.269718170166016,
+          0.1545676589012146
+        ],
+        [
+          -76.56466408363221,
+          7.849124908447266,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_023_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+      "index": "023",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 37.62247463631048,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+        "offset_m": -0.598231849852831,
+        "start_offset_m": 3.9490209633800397,
+        "speed_mps": 1.2294778985448047,
+        "spawn_time_s": 9.351116152509505,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 5.655598333306103,
+            "window_m": 2.2,
+            "conflict_time_s": 13.951116152509506,
+            "conflict_route_id": "demo_people_people_5_017_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_015",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_024_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+      "vertices": [
+        [
+          -149.88763286999603,
+          10.03807433163511,
+          0.20757803320884705
+        ],
+        [
+          -149.88763286999603,
+          20.075799942016605,
+          0.20757803320884705
+        ],
+        [
+          -149.88763286999603,
+          37.86882591247559,
+          0.20757803320884705
+        ],
+        [
+          -149.88763286999603,
+          45.00611124936047,
+          0.20757803320884705
+        ],
+        [
+          -150.245132869996,
+          46.45811124936047,
+          0.20757803320884705
+        ],
+        [
+          -150.43763286999604,
+          47.206111249360475,
+          0.20757803320884705
+        ],
+        [
+          -150.245132869996,
+          47.95411124936048,
+          0.20757803320884705
+        ],
+        [
+          -149.88763286999603,
+          49.40611124936048,
+          0.20757803320884705
+        ],
+        [
+          -149.88763286999603,
+          55.66185188293457,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_024_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+      "index": "024",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 45.75924964041348,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+        "offset_m": 0.027496087899913646,
+        "start_offset_m": 7.755300360077493,
+        "speed_mps": 1.4406215859583473,
+        "spawn_time_s": 9.968704864933894,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 37.16803691772536,
+            "window_m": 2.2,
+            "conflict_time_s": 35.768704864933895,
+            "conflict_route_id": "demo_people_people_5_007_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_025_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_004",
+      "vertices": [
+        [
+          -150.37815293189945,
+          6.78910507981346,
+          0.20757803320884705
+        ],
+        [
+          -150.37815293189945,
+          20.075799942016605,
+          0.20757803320884705
+        ],
+        [
+          -150.2264295143862,
+          38.23511864476569,
+          0.20757803320884705
+        ],
+        [
+          -145.93985761475824,
+          38.38684206227894,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_025_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_004",
+      "index": "025",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.735903576094074,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_004",
+        "offset_m": 0.518016149803354,
+        "start_offset_m": 4.506331108255843,
+        "speed_mps": 1.550218858628008,
+        "spawn_time_s": 10.278816738338145,
+        "route_mode": "once",
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 1,
+        "collision_rehearsal_detour_count": 0
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_026_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_010",
+      "vertices": [
+        [
+          -75.4179388797614,
+          30.350027224720957,
+          0.1545676589012146
+        ],
+        [
+          -75.4179388797614,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.4179388797614,
+          66.11090469360352,
+          0.1545676589012146
+        ],
+        [
+          -75.4179388797614,
+          85.53149795532227,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_026_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_010",
+      "index": "026",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 55.181470730601305,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_010",
+        "offset_m": -0.5484933540179809,
+        "start_offset_m": 22.50090231627369,
+        "speed_mps": 1.2728261989962788,
+        "spawn_time_s": 10.606995910380837,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "start_trim",
+            "center_distance_m": 2.0365219183940457,
+            "window_m": 2.2,
+            "conflict_time_s": 12.206995910380837,
+            "conflict_route_id": "demo_people_people_5_002_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_005",
+            "trim_m": 3.3000000000000003
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_027_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+      "vertices": [
+        [
+          -150.76632455329135,
+          2.868825912475593,
+          0.20757803320884705
+        ],
+        [
+          -150.76632455329135,
+          19.523590372963234,
+          0.20757803320884705
+        ],
+        [
+          -150.40882455329137,
+          20.975590372963232,
+          0.20757803320884705
+        ],
+        [
+          -150.21632455329134,
+          21.723590372963233,
+          0.20757803320884705
+        ],
+        [
+          -150.40882455329137,
+          22.471590372963234,
+          0.20757803320884705
+        ],
+        [
+          -150.76632455329135,
+          23.923590372963233,
+          0.20757803320884705
+        ],
+        [
+          -150.76632455329135,
+          37.86882591247559,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_027_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+      "index": "027",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 35.13547208911402,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_005",
+        "offset_m": 0.9061877711952422,
+        "start_offset_m": 0.5860519409179759,
+        "speed_mps": 1.0474869144715355,
+        "spawn_time_s": 11.009142879551778,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 18.85476446048764,
+            "window_m": 2.2,
+            "conflict_time_s": 29.009142879551778,
+            "conflict_route_id": "demo_people_people_5_011_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_007",
+            "lateral_offset_m": -0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_028_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_011",
+      "vertices": [
+        [
+          -75.79705822316521,
+          28.1245206131331,
+          0.1545676589012146
+        ],
+        [
+          -75.79705822316521,
+          29.899669154098458,
+          0.1545676589012146
+        ],
+        [
+          -76.15455822316521,
+          31.351669154098456,
+          0.1545676589012146
+        ],
+        [
+          -76.3470582231652,
+          32.09966915409846,
+          0.1545676589012146
+        ],
+        [
+          -76.15455822316521,
+          32.847669154098455,
+          0.1545676589012146
+        ],
+        [
+          -75.79705822316521,
+          34.29966915409846,
+          0.1545676589012146
+        ],
+        [
+          -75.79705822316521,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.84666672231734,
+          65.99113918214148,
+          0.1545676589012146
+        ],
+        [
+          -73.37159524664037,
+          65.94153068298935,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_028_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_011",
+      "index": "028",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 40.47772299560174,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_011",
+        "offset_m": -0.16937401061416474,
+        "start_offset_m": 20.275395704685835,
+        "speed_mps": 0.7950297081930713,
+        "spawn_time_s": 11.239296614906243,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 3.9751485409653577,
+            "window_m": 2.2,
+            "conflict_time_s": 16.239296614906245,
+            "conflict_route_id": "demo_people_people_5_008_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_029_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+      "vertices": [
+        [
+          -152.65032614904976,
+          20.193858024291295,
+          0.20757803320884705
+        ],
+        [
+          -149.9436164526464,
+          20.15927961256692,
+          0.20757803320884705
+        ],
+        [
+          -149.96822014032907,
+          32.760209627441164,
+          0.20757803320884705
+        ],
+        [
+          -150.3285545263111,
+          34.21150883169883,
+          0.20757803320884705
+        ],
+        [
+          -150.52251464865944,
+          34.959131544662135,
+          0.20757803320884705
+        ],
+        [
+          -150.3314755048872,
+          35.707505980053114,
+          0.20757803320884705
+        ],
+        [
+          -149.97681125378816,
+          37.160201240247886,
+          0.20757803320884705
+        ],
+        [
+          -149.9781948643708,
+          37.86882591247559,
+          0.20757803320884705
+        ],
+        [
+          -149.9781948643708,
+          55.66185188293457,
+          0.20757803320884705
+        ]
+      ],
+      "raw_name": "demo_people_people_5_029_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+      "index": "029",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_002_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 38.34500867537923,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 5,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_001",
+        "offset_m": 0.11805808227469478,
+        "start_offset_m": 1.1300898003842266,
+        "speed_mps": 1.1368756229097132,
+        "spawn_time_s": 11.796462538697044,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 17.507884592809585,
+            "window_m": 2.2,
+            "conflict_time_s": 27.196462538697045,
+            "conflict_route_id": "demo_people_people_5_024_demo_source_trip_people_5_root_placeholder_area_publicspace_002_citystreetroofless_003",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    },
+    {
+      "route_id": "demo_people_people_5_030_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+      "vertices": [
+        [
+          -75.75065139611557,
+          26.640695581963513,
+          0.1545676589012146
+        ],
+        [
+          -75.75065139611557,
+          27.269718170166016,
+          0.1545676589012146
+        ],
+        [
+          -75.75065139611557,
+          32.31529741270575,
+          0.1545676589012146
+        ],
+        [
+          -76.10815139611557,
+          33.76729741270576,
+          0.1545676589012146
+        ],
+        [
+          -76.30065139611557,
+          34.515297412705756,
+          0.1545676589012146
+        ],
+        [
+          -76.10815139611557,
+          35.263297412705754,
+          0.1545676589012146
+        ],
+        [
+          -75.75065139611557,
+          36.71529741270575,
+          0.1545676589012146
+        ],
+        [
+          -75.75065139611557,
+          46.690311431884766,
+          0.1545676589012146
+        ],
+        [
+          -75.75065139611557,
+          66.11090469360352,
+          0.1545676589012146
+        ]
+      ],
+      "raw_name": "demo_people_people_5_030_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+      "index": "030",
+      "category": "route",
+      "metadata": {
+        "source": "demo_people_scenario",
+        "source_region_id": "/root/placeholder_area_publicspace_001_citystreetroofless",
+        "route_generation": "demo_people_scenario_offset",
+        "line_role": "demo_trip",
+        "length": 39.60568120075401,
+        "component_index": 1,
+        "target_length": 82.0,
+        "min_length": 35.0,
+        "max_length": 125.0,
+        "source_walkable_line_count": 7,
+        "parent_source": "demo_people_walkable_graph",
+        "demo_only": true,
+        "scenario": "people_5",
+        "parent_route_id": "demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_012",
+        "offset_m": -0.21578083766379663,
+        "start_offset_m": 18.791570673516247,
+        "speed_mps": 1.5749203661484488,
+        "spawn_time_s": 12.083472937808375,
+        "route_mode": "once",
+        "collision_rehearsal_detours": [
+          {
+            "action": "local_detour",
+            "center_distance_m": 7.874601830742241,
+            "window_m": 2.2,
+            "conflict_time_s": 17.083472937808374,
+            "conflict_route_id": "demo_people_people_5_004_demo_source_trip_people_5_root_placeholder_area_publicspace_001_citystreetroofless_007",
+            "lateral_offset_m": 0.55
+          }
+        ],
+        "collision_rehearsal_delay_s": 0.0,
+        "collision_rehearsal_attempts": 8,
+        "collision_rehearsal_detour_count": 1
+      }
+    }
+  ],
+  "vehicle_routes": [
+    {
+      "vertices": [
+        [
+          -74.7061538696289,
+          -5.201637205690108,
+          0.054088301956653595
+        ],
+        [
+          -152.3885269165039,
+          -5.201637205690091,
+          0.054088301956653595
+        ]
+      ],
+      "prim_path": "/root/placeholder_vehicle_line_003",
+      "raw_name": "placeholder_vehicle_line_003",
+      "category": "line",
+      "index": "003"
+    },
+    {
+      "vertices": [
+        [
+          -163.3508962961137,
+          1.8947486877441406,
+          0.054088301956653595
+        ],
+        [
+          -163.3508962961137,
+          79.57712173461914,
+          0.054088301956653595
+        ]
+      ],
+      "prim_path": "/root/placeholder_vehicle_line_001",
+      "raw_name": "placeholder_vehicle_line_001",
+      "category": "line",
+      "index": "001"
+    },
+    {
+      "vertices": [
+        [
+          -170.51527295015092,
+          79.84534526286815,
+          0.054088301956653595
+        ],
+        [
+          -170.51525226208358,
+          2.1629722159959144,
+          0.054088301956653595
+        ]
+      ],
+      "prim_path": "/root/placeholder_vehicle_line_002",
+      "raw_name": "placeholder_vehicle_line_002",
+      "category": "line",
+      "index": "002"
+    }
+  ],
+  "vehicle_lanes": [
+    {
+      "vertices": [
+        [
+          -74.7061538696289,
+          -6.529563841432296,
+          0.054088301956653595
+        ],
+        [
+          -74.7061538696289,
+          -3.9115585138738034,
+          0.054088301956653595
+        ],
+        [
+          -152.3885269165039,
+          -6.529563841432278,
+          0.054088301956653595
+        ],
+        [
+          -152.3885269165039,
+          -3.911558513873786,
+          0.054088301956653595
+        ]
+      ],
+      "prim_path": "/root/placeholder_vehicle_lane_003",
+      "raw_name": "placeholder_vehicle_lane_003",
+      "category": "lane",
+      "index": "003"
+    },
+    {
+      "vertices": [
+        [
+          -164.67882293185588,
+          1.8947486877441406,
+          0.054088301956653595
+        ],
+        [
+          -162.06081760429737,
+          1.8947486877441406,
+          0.054088301956653595
+        ],
+        [
+          -164.67882293185588,
+          79.57712173461914,
+          0.054088301956653595
+        ],
+        [
+          -162.06081760429737,
+          79.57712173461914,
+          0.054088301956653595
+        ]
+      ],
+      "prim_path": "/root/placeholder_vehicle_lane_001",
+      "raw_name": "placeholder_vehicle_lane_001",
+      "category": "lane",
+      "index": "001"
+    },
+    {
+      "vertices": [
+        [
+          -169.18733105561967,
+          79.84534526286815,
+          0.054088301956653595
+        ],
+        [
+          -171.80533638317806,
+          79.84534456565116,
+          0.054088301956653595
+        ],
+        [
+          -169.18731036755233,
+          2.1629722159959144,
+          0.054088301956653595
+        ],
+        [
+          -171.80531569511075,
+          2.1629715187789174,
+          0.054088301956653595
+        ]
+      ],
+      "prim_path": "/root/placeholder_vehicle_lane_002",
+      "raw_name": "placeholder_vehicle_lane_002",
+      "category": "lane",
+      "index": "002"
+    }
+  ],
+  "metadata": {
+    "source": "demo_dynamic_agent_preset_builder",
+    "note": "Dynamic-only route layer; does not include fixed asset placements."
+  }
+}

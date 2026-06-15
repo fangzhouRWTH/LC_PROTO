@@ -82,6 +82,28 @@ class AreaPlacementModuleTests(unittest.TestCase):
                 else:
                     self.assertGreater(len(asset_list), 0)
 
+    def test_layout_seed_is_reproducible_and_changes_results(self):
+        path = PROTO_DIR / "15_city_yard_roofless_01.json"
+        with path.open(encoding="utf-8") as handle:
+            region = json.load(handle)
+        first = run_public_space_layout(region, steps=[1, 2, 3, 4, 5], layout_seed=11)
+        repeat = run_public_space_layout(region, steps=[1, 2, 3, 4, 5], layout_seed=11)
+        other = run_public_space_layout(region, steps=[1, 2, 3, 4, 5], layout_seed=29)
+        self.assertEqual(first.get("asset_list"), repeat.get("asset_list"))
+        self.assertNotEqual(first.get("asset_list"), other.get("asset_list"))
+
+    def test_region_input_seed_is_used_when_layout_seed_omitted(self):
+        path = PROTO_DIR / "15_city_yard_roofless_01.json"
+        with path.open(encoding="utf-8") as handle:
+            region = json.load(handle)
+        region["seed"] = 42
+        from_seed_field = run_public_space_layout(region, steps=[1, 2, 3, 4, 5])
+        from_kwarg = run_public_space_layout(region, steps=[1, 2, 3, 4, 5], layout_seed=42)
+        self.assertEqual(
+            from_seed_field.get("asset_list"),
+            from_kwarg.get("asset_list"),
+        )
+
     def test_layout_result_to_placement_output(self):
         path = PROTO_DIR / "01_block_entrance_01.json"
         layout = run_public_space_layout_from_file(path, steps=[1, 2, 3, 4, 5])

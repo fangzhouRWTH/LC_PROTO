@@ -298,6 +298,7 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
             DEFAULT_REGION_INPUT_JSON=None,
             DEFAULT_PLACEMENT_PLAN_JSON=None,
             DEFAULT_LAYOUT_OUTPUT_DIR=None,
+            DEFAULT_LAYOUT_SEED=None,
             DEFAULT_USE_DUMMY_PUBLIC_SPACE_ASSETS=False,
             DEFAULT_PUBLIC_SPACE_DUMMY_SIZE_M=0.5,
             DEFAULT_PUBLIC_SPACE_ASSET_NAME_MAP=None,
@@ -531,7 +532,7 @@ class DynamicRuntimeBehaviorTest(unittest.TestCase):
 
         self.assertIn("assets/blocks/0/all.usdc", text)
         self.assertIn('WEATHER="${WEATHER:-sunny}"', text)
-        self.assertIn('DAYTIME="${DAYTIME:-day}"', text)
+        self.assertIn('DAYTIME="${DAYTIME:-noon}"', text)
         self.assertIn('ENABLE_ROBOT="${ENABLE_ROBOT:-false}"', text)
         self.assertIn('ROBOT_NAME="${ROBOT_NAME:-${ROBOT_TYPE}_demo}"', text)
         self.assertIn("sim_ensure_dynamic_agent_presets", text)

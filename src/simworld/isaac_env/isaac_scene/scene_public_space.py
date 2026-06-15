@@ -109,6 +109,7 @@ def build_placement_plan_from_parsed_regions(
     stats: parser.SceneStats,
     *,
     steps: list[int] | None = None,
+    layout_seed: int | None = None,
 ) -> dict[str, Any]:
     region_inputs = build_region_inputs_from_stats(stats)
     if not region_inputs:
@@ -116,6 +117,7 @@ def build_placement_plan_from_parsed_regions(
     return area_placement_bridge.build_combined_placement_plan_from_region_inputs(
         region_inputs,
         steps=steps,
+        layout_seed=layout_seed,
     )
 
 

@@ -41,6 +41,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Override step-3 flow pattern",
     )
     parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Layout RNG seed for steps 3 and 5 (overrides region_input.seed)",
+    )
+    parser.add_argument(
         "--to-placement-output",
         type=Path,
         help="Also write simworld.placement_output.v1 JSON",
@@ -56,6 +62,7 @@ def main(argv: list[str] | None = None) -> int:
             args.input_json,
             steps=_parse_steps(args.steps),
             flow_pattern_override=args.flow_pattern,
+            layout_seed=args.seed,
             output_json_path=args.output_json,
         )
     except (ValueError, OSError) as exc:

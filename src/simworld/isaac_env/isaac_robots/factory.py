@@ -23,6 +23,7 @@ ROBOT_REGISTRY = {
     "go2": "go2_demo.Go2Demo",
     "none": noop.NoOpRobot,
     "spot": "spot_demo.SpotDemo",
+    "unitree_go2": "go2_demo.Go2Demo",
     "unitreego": "go2_demo.Go2Demo",
 }
 

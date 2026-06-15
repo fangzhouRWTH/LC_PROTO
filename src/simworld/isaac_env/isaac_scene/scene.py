@@ -11,6 +11,10 @@ from .scene_area_placement import (
     AreaPlacementPrepareConfig,
     apply_area_placement_layout,
 )
+from .scene_path_resolver import (
+    repath_stage_relative_assets,
+    scene_resolve_relative_assets_enabled,
+)
 
 from engine import placement
 from engine import dynamic
@@ -69,7 +73,7 @@ class SimScene:
         asset_library_path: pathlib.Path | None = None,
         generated_asset_root: str = asset_allocator.DEFAULT_GENERATED_ASSET_ROOT,
     ):
-        self.path = pathlib.Path(path).expanduser()
+        self.path = pathlib.Path(path).expanduser().resolve()
         self.rules = rules
         self.sky_texture_path = sky_texture_path
         self.context = iscctx.get_isaac_context().omni_usd.get_context()
@@ -88,6 +92,8 @@ class SimScene:
         if not self.context.open_stage(str(self.path)):
             raise RuntimeError(f"Failed to open USD stage: {self.path}")
         self.stage = self.context.get_stage()
+        if scene_resolve_relative_assets_enabled():
+            repath_stage_relative_assets(self.stage, self.path)
         # Imported USDs may contain DomeLights with fragile relative texture paths.
         # Silence stage-authored lights before the first render/update pass.
         tools.deactivate_all_lights(self.stage)

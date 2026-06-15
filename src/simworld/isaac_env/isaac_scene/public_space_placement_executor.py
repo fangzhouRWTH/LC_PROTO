@@ -8,6 +8,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Sequence
 
+from engine.public_space_asset_resolver import (
+    PublicSpaceAssetResolver,
+    ResolvedPublicSpaceAsset,
+)
 from engine.public_space_dummy_visual import dummy_visual_spec
 
 from ..isaac_adaptor import isaac_context as iscctx
@@ -58,6 +62,8 @@ class PublicSpacePlacementExecutor:
         use_dummy_assets: bool = True,
         dummy_size_m: float = 0.5,
         asset_name_map: dict[str, str] | None = None,
+        asset_resolver: PublicSpaceAssetResolver | None = None,
+        library_root: str | Path | None = None,
         apply_collision: bool = False,
     ):
         self.context = iscctx.get_isaac_context()
@@ -71,6 +77,15 @@ class PublicSpacePlacementExecutor:
         self.use_dummy_assets = use_dummy_assets
         self.dummy_size_m = float(dummy_size_m)
         self.asset_name_map = dict(asset_name_map or {})
+        if asset_resolver is not None:
+            self.asset_resolver = asset_resolver
+        elif self.asset_name_map:
+            self.asset_resolver = PublicSpaceAssetResolver(
+                self.asset_name_map,
+                library_root=library_root,
+            )
+        else:
+            self.asset_resolver = None
         self.apply_collision = apply_collision
 
     def apply_plan(
@@ -127,17 +142,22 @@ class PublicSpacePlacementExecutor:
 
         yaw_deg = _yaw_degrees_from_orientation(item.get("orientation") or [])
 
-        usd_path = self.asset_name_map.get(asset_name)
-        use_reference = bool(usd_path) and not self.use_dummy_assets
+        resolved: ResolvedPublicSpaceAsset | None = None
+        if self.asset_resolver is not None:
+            resolved = self.asset_resolver.resolve(asset_name)
+
+        use_reference = resolved is not None and not self.use_dummy_assets
         if use_reference:
             placed = self._place_reference(
                 prim_path,
-                Path(usd_path),
+                resolved.path,
                 position,
                 yaw_deg,
                 replace_existing=replace_existing,
-                asset_name=asset_name,
+                asset_name=resolved.resolved_name,
                 placement_id=placement_id,
+                requested_name=asset_name,
+                substitute_source=resolved.source,
             )
             if placed:
                 return placed
@@ -149,7 +169,7 @@ class PublicSpacePlacementExecutor:
             replace_existing=replace_existing,
             asset_name=asset_name,
             placement_id=placement_id,
-            missing_asset=not usd_path,
+            missing_asset=resolved is None,
         )
 
     def _place_dummy(
@@ -226,6 +246,8 @@ class PublicSpacePlacementExecutor:
         replace_existing: bool,
         asset_name: str = "",
         placement_id: str = "",
+        requested_name: str = "",
+        substitute_source: str = "direct",
     ) -> str | None:
         if not asset_path.is_file():
             print(f"[WARN] Asset USD not found for reference: {asset_path}")
@@ -234,9 +256,15 @@ class PublicSpacePlacementExecutor:
                 position,
                 yaw_deg,
                 replace_existing=replace_existing,
-                asset_name=asset_name,
+                asset_name=requested_name or asset_name,
                 placement_id=placement_id,
                 missing_asset=True,
+            )
+
+        if requested_name and requested_name != asset_name:
+            print(
+                f"[INFO] Public-space asset substitute: "
+                f"{requested_name} -> {asset_name} ({substitute_source})"
             )
 
         UsdGeom = self.context.pxr_usd_geom

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Tencent simplified scene + fixed demo pedestrians + vehicle-line traffic.
+# ENABLE_SCENE_PLACEMENT=false skips static and dynamic asset placement (robot unchanged).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,27 +14,53 @@ sim_export_isaac_asset_root_if_available || true
 
 export SCENE_USD="${SCENE_USD:-${PROJECT_ROOT}/assets/blocks/0/all.usdc}"
 
+# ENABLE_SCENE_PLACEMENT=false: load scene USD only (no static/dynamic asset spawn).
+# Robot deploy is unchanged and still uses placeholder_*_spawn_* when ENABLE_ROBOT=true.
+export ENABLE_SCENE_PLACEMENT="${ENABLE_SCENE_PLACEMENT:-true}"
+if [[ "${ENABLE_SCENE_PLACEMENT}" != "true" ]]; then
+  export ENABLE_DYNAMIC_AGENTS=false
+  export ENABLE_PUBLIC_SPACE_PLACEMENT=false
+  unset DYNAMIC_ROUTES_JSON
+  echo "[INFO] Scene asset placement disabled (ENABLE_SCENE_PLACEMENT=false)."
+  echo "[INFO] Robot spawn still follows ENABLE_ROBOT / scene spawn placeholders."
+fi
+
 # Weather: sunny | rain | storm | overcast | foggy
 export WEATHER="${WEATHER:-sunny}"
-export DAYTIME="${DAYTIME:-day}"
+export DAYTIME="${DAYTIME:-noon}"
 
 # Robot deploy: ENABLE_ROBOT=true loads ROBOT_TYPE at placeholder_{go2,spot}_spawn_*.
 export ENABLE_ROBOT="${ENABLE_ROBOT:-false}"
 if [[ "${ENABLE_ROBOT}" == "true" ]]; then
-  export ROBOT_TYPE="${ROBOT_TYPE:-go2}"
+  export ROBOT_TYPE="${ROBOT_TYPE:-spot}"
 else
   export ROBOT_TYPE="none"
 fi
 export ROBOT_NAME="${ROBOT_NAME:-${ROBOT_TYPE}_demo}"
 
-export DEMO_PEOPLE_SCENARIO="${DEMO_PEOPLE_SCENARIO:-people_1}"
+if [[ "${ENABLE_ROBOT}" == "true" && "${ROBOT_TYPE}" == "go2" ]]; then
+  if GO2_USD_RESOLVED="$(sim_resolve_go2_usd_path)"; then
+    export GO2_USD_PATH="${GO2_USD_RESOLVED}"
+    echo "[INFO] Go2 USD: ${GO2_USD_PATH}"
+    export UNITREEGO_DIR="${UNITREEGO_DIR:-${PROJECT_ROOT}/unitreego}"
+    echo "[INFO] Unitree Go2 training assets: ${UNITREEGO_DIR}"
+  else
+    echo "[ERROR] Unitree Go2 USD not found." >&2
+    echo "        Set GO2_USD_PATH=/path/to/go2.usd or ENABLE_ROBOT=false." >&2
+    exit 2
+  fi
+fi
+
+export DEMO_PEOPLE_SCENARIO="${DEMO_PEOPLE_SCENARIO:-people_2}"
 # Optional overrides; unset DEMO_DYNAMIC_ROUTES_DIR is inferred from SCENE_USD basename.
 # Legacy all.usdc cache uses prefix "0" -> configs/demo_agents/generated/all/0_people_*_dynamic_routes.json
 export DEMO_DYNAMIC_ROUTES_PREFIX="${DEMO_DYNAMIC_ROUTES_PREFIX:-0}"
 # DEMO_REGENERATE_ROUTES=true forces scripts/build_demo_dynamic_agent_presets.sh even when cache exists.
 export DEMO_REGENERATE_ROUTES="${DEMO_REGENERATE_ROUTES:-false}"
 
-sim_ensure_dynamic_agent_presets
+if [[ "${ENABLE_SCENE_PLACEMENT}" == "true" ]]; then
+  sim_ensure_dynamic_agent_presets
+fi
 
 case "${DEMO_PEOPLE_SCENARIO}" in
   people_1)

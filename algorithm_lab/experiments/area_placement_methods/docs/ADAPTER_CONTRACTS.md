@@ -46,7 +46,7 @@ Logical input to `run_public_space_layout()`. Fields align with `public_space_as
 | --- | --- | --- |
 | `cover_geometry` | LineString3D | Roof / cover outline |
 | `asset_has_set` | array | Pre-placed obstacles (`arcade_column`, …) |
-| `seed` | int | Reserved; proto currently derives RNG from geometry strings |
+| `seed` | int | Optional layout RNG for steps 3 and 5; overridden by runtime `--layout-seed` / `LAYOUT_SEED` |
 | `metadata` | object | `source_prim_path`, `coordinate_frame`, parser version |
 
 ### Example

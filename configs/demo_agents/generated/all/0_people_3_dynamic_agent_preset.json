@@ -1,7 +1,7 @@
 {
   "schema_version": "simworld.demo_dynamic_agent_runtime_preset.v1",
   "scenario": "people_3",
-  "scene_usd": "assets/blocks/0/all.usdc",
+  "scene_usd": "assets/blocks/4/all.usdc",
   "base_placement_plan_json": "configs/demo_agents/generated/all/0_base_placement_plan.json",
   "placement_plan_json": "configs/demo_agents/generated/all/0_people_3_placement_plan.json",
   "dynamic_routes_json": "configs/demo_agents/generated/all/0_people_3_dynamic_routes.json",
@@ -30,7 +30,7 @@
     "DYNAMIC_VEHICLE_VISUAL": "asset",
     "DYNAMIC_VEHICLE_ASSET_SCALE": "1.0",
     "DYNAMIC_ISAAC_PEOPLE_IGNORE_SPAWN_TIME": "true",
-    "SCENE_USD": "assets/blocks/0/all.usdc",
+    "SCENE_USD": "assets/blocks/4/all.usdc",
     "DEMO_PEOPLE_SCENARIO": "people_3",
     "DYNAMIC_ROUTES_JSON": "configs/demo_agents/generated/all/0_people_3_dynamic_routes.json"
   },

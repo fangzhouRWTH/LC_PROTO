@@ -66,6 +66,32 @@ class PathCameraRuntime:
             route_mode=self.plan.route_mode,
         )
 
+    def apply_current_position(
+        self,
+        *,
+        stage,
+        context,
+        active: bool,
+    ) -> None:
+        position = self.position_at_elapsed()
+        if active:
+            set_camera_position_preserve_orientation(
+                position=position,
+                camera_prim_path=self.camera_prim_path,
+            )
+            return
+        _set_camera_prim_translate(stage, context, self.camera_prim_path, position)
+
+    def reset_to_start(
+        self,
+        *,
+        stage,
+        context,
+        active: bool,
+    ) -> None:
+        self.elapsed_s = 0.0
+        self.apply_current_position(stage=stage, context=context, active=active)
+
     def step(
         self,
         dt: float,
@@ -77,14 +103,7 @@ class PathCameraRuntime:
         if dt <= 0.0:
             return
         self.elapsed_s += float(dt)
-        position = self.position_at_elapsed()
-        if active:
-            set_camera_position_preserve_orientation(
-                position=position,
-                camera_prim_path=self.camera_prim_path,
-            )
-            return
-        _set_camera_prim_translate(stage, context, self.camera_prim_path, position)
+        self.apply_current_position(stage=stage, context=context, active=active)
 
 
 @dataclass
@@ -169,6 +188,28 @@ class PathCameraController:
             camera_prim_path=prim_path,
         )
         return prim_path
+
+    def reset_to_start(self) -> None:
+        """Return all path cameras to route start (elapsed=0) and sync viewport."""
+        if not self.runtimes:
+            return
+
+        for runtime in self.runtimes:
+            runtime.elapsed_s = 0.0
+
+        if self.stage is None:
+            return
+
+        from ..isaac_adaptor import isaac_context as iscctx
+
+        context = iscctx.get_isaac_context()
+        active_prim_path = self.active_viewport_camera_prim_path()
+        for runtime in self.runtimes:
+            runtime.apply_current_position(
+                stage=self.stage,
+                context=context,
+                active=runtime.camera_prim_path == active_prim_path,
+            )
 
     def step(self, dt: float) -> None:
         if self.stage is None or not self.runtimes:

@@ -23,6 +23,7 @@ from .visuals import DynamicVisualConfig, resolve_pedestrian_asset_path
 
 PEOPLE_CHARACTER_ROOT = "/World/Characters"
 DEFAULT_LOCAL_ISAAC_ASSET_ROOT = Path.home() / "isaacsim_assets/Assets/Isaac/5.1"
+ISAAC_PEOPLE_ASSET_ROOT_ENV = "ISAAC_PEOPLE_ASSET_ROOT"
 ISAAC_ASSET_ROOT_SETTING = "/persistent/isaac/asset_root/default"
 ISAAC_ASSET_ROOT_TIMEOUT_SETTING = "/persistent/isaac/asset_root/timeout"
 ISAAC_REPLICATOR_USE_ASSET_ROOT_SETTING = (
@@ -373,8 +374,6 @@ class IsaacPeopleDynamicAgentBackend:
         import carb
 
         settings = carb.settings.get_settings()
-        settings.set(ISAAC_ASSET_ROOT_SETTING, asset_root)
-        settings.set(ISAAC_ASSET_ROOT_TIMEOUT_SETTING, 1.0)
         settings.set(ISAAC_REPLICATOR_USE_ASSET_ROOT_SETTING, True)
         settings.set(
             ISAAC_REPLICATOR_DEFAULT_BIPED_SETTING,
@@ -396,7 +395,6 @@ class IsaacPeopleDynamicAgentBackend:
         asset_root = resolve_isaac_people_asset_root()
         if asset_root:
             AssetPaths.cached_isaac_sim_asset_root_path = asset_root
-            settings.set(ISAAC_ASSET_ROOT_SETTING, asset_root)
             settings.set(ISAAC_REPLICATOR_USE_ASSET_ROOT_SETTING, True)
             settings.set(
                 PeopleSettings.CHARACTER_ASSETS_PATH,
@@ -907,7 +905,10 @@ def resolve_isaac_people_asset_root(
     default_root: Path | str | None = None,
 ) -> str | None:
     if env_value is None:
-        env_value = os.environ.get("ISAAC_ASSET_ROOT")
+        env_value = (
+            os.environ.get(ISAAC_PEOPLE_ASSET_ROOT_ENV)
+            or os.environ.get("ISAAC_ASSET_ROOT")
+        )
     if env_value:
         return _normalize_asset_root(env_value, require_people_assets=False)
 

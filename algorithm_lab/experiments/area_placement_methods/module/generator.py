@@ -72,10 +72,14 @@ def load_region_input_json(path: str | Path) -> dict[str, Any]:
     return data
 
 
-def region_input_to_proto_kwargs(data: dict[str, Any]) -> dict[str, Any]:
+def region_input_to_proto_kwargs(
+    data: dict[str, Any],
+    *,
+    layout_seed: int | None = None,
+) -> dict[str, Any]:
     """Map v1 region_input (or raw proto JSON) to generator keyword arguments."""
     asset_has_set = data.get("asset_has_set") or data.get("Asset_has_set")
-    return {
+    kwargs: dict[str, Any] = {
         "public_space_type": data["public_space_type"],
         "public_space_geometry": data["public_space_geometry"],
         "public_space_segments": data["public_space_segments"],
@@ -84,6 +88,12 @@ def region_input_to_proto_kwargs(data: dict[str, Any]) -> dict[str, Any]:
         "cover_geometry": data.get("cover_geometry"),
         "asset_has_set": asset_has_set,
     }
+    seed = layout_seed
+    if seed is None and data.get("seed") is not None:
+        seed = int(data["seed"])
+    if seed is not None:
+        kwargs["seed"] = int(seed)
+    return kwargs
 
 
 def run_public_space_layout(
@@ -91,6 +101,7 @@ def run_public_space_layout(
     *,
     steps: list[int] | None = None,
     flow_pattern_override: str | None = None,
+    layout_seed: int | None = None,
     output_json_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """
@@ -103,7 +114,7 @@ def run_public_space_layout(
         raise ValueError("; ".join(errors))
 
     proto = _load_proto_module()
-    kwargs = region_input_to_proto_kwargs(region_input)
+    kwargs = region_input_to_proto_kwargs(region_input, layout_seed=layout_seed)
     result = proto.public_space_asset_configuration(
         **kwargs,
         steps=steps,
@@ -124,6 +135,7 @@ def run_public_space_layout_from_file(
     *,
     steps: list[int] | None = None,
     flow_pattern_override: str | None = None,
+    layout_seed: int | None = None,
     output_json_path: str | Path | None = None,
 ) -> dict[str, Any]:
     data = load_region_input_json(input_path)
@@ -131,5 +143,6 @@ def run_public_space_layout_from_file(
         data,
         steps=steps,
         flow_pattern_override=flow_pattern_override,
+        layout_seed=layout_seed,
         output_json_path=output_json_path,
     )

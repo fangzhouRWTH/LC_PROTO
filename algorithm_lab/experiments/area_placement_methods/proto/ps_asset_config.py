@@ -738,6 +738,39 @@ def _build_line_record(
     }
 
 
+def _flow_pattern_seed_value(
+    public_space_type: str,
+    public_space_geometry: Dict[str, Any],
+    prepared_point_count: int,
+    *,
+    seed: Optional[int] = None,
+) -> str:
+    base = (
+        f"{public_space_type}|{public_space_geometry.get('coordinates', [])}"
+        f"|{prepared_point_count}"
+    )
+    if seed is None:
+        return base
+    return f"{base}|seed:{int(seed)}"
+
+
+def _placement_rng_seed(
+    public_space_type: str,
+    public_space_geometry: Dict[str, Any],
+    dynamic_zone_count: int,
+    static_zone_count: int,
+    *,
+    seed: Optional[int] = None,
+) -> str:
+    base = (
+        f"step5|{public_space_type}|{public_space_geometry.get('coordinates', [])}"
+        f"|{dynamic_zone_count}|{static_zone_count}"
+    )
+    if seed is None:
+        return base
+    return f"{base}|seed:{int(seed)}"
+
+
 def _choose_pattern(public_space_type: str, seed_value: str) -> str:
     if public_space_type == 'block_entrance':
         return 'cross'
@@ -1523,6 +1556,7 @@ def generate_flow_lines(
     people_points: List[Dict[str, Any]],
     asset_has_set: Optional[List[Dict[str, Any]]] = None,
     flow_pattern_override: Optional[str] = None,
+    seed: Optional[int] = None,
     **kwargs
 ) -> Dict[str, Any]:
     """Step 3: generate a walking flow network and main line."""
@@ -1534,7 +1568,12 @@ def generate_flow_lines(
             'walking_lines': [],
         }
 
-    seed_value = f"{public_space_type}|{public_space_geometry.get('coordinates', [])}|{len(prepared_points)}"
+    seed_value = _flow_pattern_seed_value(
+        public_space_type,
+        public_space_geometry,
+        len(prepared_points),
+        seed=seed,
+    )
     pattern = flow_pattern_override or _choose_pattern(public_space_type, seed_value)
 
     if pattern == 'cross':
@@ -2507,11 +2546,18 @@ def place_assets(*args, **kwargs):
     dynamic_zones = kwargs.get('dynamic_zones', []) or []
     static_zones = kwargs.get('static_zones', []) or []
     asset_candidates_list = kwargs.get('asset_candidates_list') or EMBEDDED_ASSET_CANDIDATES
+    seed = kwargs.get('seed')
 
     if public_space_type == 'city_street_roof':
         return []
 
-    rng_seed = f"step5|{public_space_type}|{public_space_geometry.get('coordinates', [])}|{len(dynamic_zones)}|{len(static_zones)}"
+    rng_seed = _placement_rng_seed(
+        public_space_type,
+        public_space_geometry,
+        len(dynamic_zones),
+        len(static_zones),
+        seed=seed,
+    )
     rng = random.Random(rng_seed)
     zone_usage: Dict[str, int] = {}
     zone_occupancy: Dict[str, List[Tuple[float, float, float]]] = {}
@@ -2629,6 +2675,7 @@ def public_space_asset_configuration(
     steps: Optional[List[int]] = None,
     output_json_path: Optional[str] = None,
     flow_pattern_override: Optional[str] = None,
+    seed: Optional[int] = None,
 ) -> Dict[str, Any]:
     """
     Main entry for public space asset configuration.
@@ -2682,6 +2729,7 @@ def public_space_asset_configuration(
             people_points=people_points,
             asset_has_set=asset_has_set,
             flow_pattern_override=flow_pattern_override,
+            seed=seed,
         )
         flow_pattern = flow_result.get('flow_pattern')
         walking_main_line = flow_result.get('walking_main_line')
@@ -2710,6 +2758,7 @@ def public_space_asset_configuration(
             dynamic_zones=dynamic_zones,
             static_zones=static_zones,
             asset_candidates_list=effective_asset_candidates,
+            seed=seed,
         )
 
     # Base augmented result structure (after all steps)
@@ -2718,6 +2767,7 @@ def public_space_asset_configuration(
         'public_space_geometry': public_space_geometry,
         'public_space_segments': public_space_segments,
         'ratio_dynamic_static': ratio_dynamic_static,
+        'seed': seed,
         'asset_candidates_list': effective_asset_candidates,
         'cover_geometry': cover_geometry,
         'asset_has_set': asset_has_set,
@@ -2753,6 +2803,8 @@ if __name__ == '__main__':
     parser.add_argument('--output_json', help='Path to write augmented output JSON')
     parser.add_argument('--flow_pattern', choices=['cross', 'fishbone', 'ring', 'orthogonal'],
                         help='Force a step-3 flow pattern for testing')
+    parser.add_argument('--seed', type=int, default=None,
+                        help='Optional layout RNG seed for steps 3 and 5')
     args = parser.parse_args()
 
     if not os.path.exists(args.input_json):
@@ -2775,6 +2827,7 @@ if __name__ == '__main__':
         steps=args.steps,
         output_json_path=args.output_json,
         flow_pattern_override=args.flow_pattern,
+        seed=args.seed,
     )
 
     print('Output:')

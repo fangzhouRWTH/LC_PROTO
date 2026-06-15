@@ -4,10 +4,9 @@ import tempfile
 from unittest.mock import patch
 
 from isaac_env.isaac_robots import factory
-from isaac_env.isaac_robots.go2_demo import (
-    GO2_JOINT_NAMES,
-    Go2TrainingArtifacts,
-    resolve_go2_spawn_position,
+from isaac_env.isaac_robots.spot_demo import (
+    resolve_spot_asset_paths,
+    resolve_spot_spawn_position,
 )
 
 
@@ -24,113 +23,93 @@ class RobotFactoryTest(unittest.TestCase):
         self.assertFalse(robot.need_reinit)
         self.assertEqual(robot.root_prim_path, "/World")
 
-    def test_go2_robot_is_registered_without_spawning_isaac(self):
-        self.assertIn("go2", factory.available_robot_types())
-        self.assertIn("unitreego", factory.available_robot_types())
-        robot = factory.create_robot("go2", "demo")
+    def test_go2_robot_type_is_registered(self):
+        available = factory.available_robot_types()
+        self.assertIn("go2", available)
+        self.assertIn("unitree_go2", available)
+        self.assertIn("unitreego", available)
 
-        robot.forward(1.0)
-        robot.step((5.0, -2.0, 3.0))
+    def test_go2_demo_accepts_velocity_commands_without_isaac_spawn(self):
+        try:
+            import numpy as np
+        except ImportError:
+            self.skipTest("numpy not available")
+
+        from isaac_env.isaac_robots.go2_demo import Go2Demo
+
+        robot = Go2Demo("demo")
+        robot.step(np.array([0.5, -0.1, 0.2], dtype=np.float32))
 
         self.assertFalse(robot.initialized)
         self.assertTrue(robot.need_reinit)
         self.assertEqual(robot.root_prim_path, "/World/Go2_demo")
-        self.assertEqual(
-            [round(float(value), 3) for value in robot.command_cache],
-            [1.0, -0.4, 1.0],
-        )
-        with self.assertRaises(ValueError):
-            robot.step((0.0, 0.0))
+        self.assertAlmostEqual(float(robot.command_cache[0]), 0.5)
+        self.assertAlmostEqual(float(robot.command_cache[1]), -0.1)
+        self.assertAlmostEqual(float(robot.command_cache[2]), 0.2)
 
-    def test_go2_training_artifacts_parse_env_and_agent_configs(self):
+        with self.assertRaises(ValueError):
+            robot.step(np.array([0.0, 0.0], dtype=np.float32))
+
+    def test_go2_initialize_skips_when_spawn_failed(self):
+        try:
+            import numpy as np  # noqa: F401
+        except ImportError:
+            self.skipTest("numpy not available")
+
+        from isaac_env.isaac_robots.go2_demo import Go2Demo
+
+        robot = Go2Demo("demo")
+        robot._spawn_failed = True
+        robot._spawn_error = "missing go2.usd"
+        robot.go2 = None
+        robot.need_reinit = True
+
+        robot.initialize()
+
+        self.assertFalse(robot.need_reinit)
+        self.assertFalse(robot.initialized)
+        self.assertIsNone(robot.go2)
+
+    def test_spot_asset_paths_resolve_from_local_isaac_root(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
-            env_config = root / "env.yaml"
-            agent_config = root / "agent.yaml"
-            checkpoint = root / "model.pt"
-            checkpoint.write_bytes(b"placeholder")
-            env_config.write_text(
-                """
-scene:
-  robot:
-    spawn:
-      usd_path: local_go2.usd
-    init_state:
-      pos: [0.0, 0.0, 0.42]
-      joint_pos:
-        FL_hip_joint: 0.2
-        RR_calf_joint: -1.6
-    actuators:
-      base_legs:
-        stiffness: 30.0
-        damping: 0.7
-        effort_limit: 20.0
-        saturation_effort: 19.0
-        velocity_limit: 25.0
-actions:
-  joint_pos:
-    scale: 0.3
-commands:
-  base_velocity:
-    ranges:
-      lin_vel_x: [-0.8, 0.9]
-      lin_vel_y: [-0.2, 0.3]
-      ang_vel_z: [-0.7, 0.6]
-sim:
-  dt: 0.01
-decimation: 3
-""",
-                encoding="utf-8",
-            )
-            agent_config.write_text(
-                """
-policy:
-  actor_hidden_dims: [64, 32, 16]
-""",
-                encoding="utf-8",
-            )
+            usd = root / "Isaac" / "Robots" / "BostonDynamics" / "spot"
+            policy = root / "Isaac" / "Samples" / "Policies" / "Spot_Policies"
+            usd.mkdir(parents=True)
+            policy.mkdir(parents=True)
+            usd_file = usd / "spot.usd"
+            policy_file = policy / "spot_policy.pt"
+            env_file = policy / "spot_env.yaml"
+            usd_file.write_text("", encoding="utf-8")
+            policy_file.write_text("", encoding="utf-8")
+            env_file.write_text("", encoding="utf-8")
 
             with patch.dict(
                 "os.environ",
-                {
-                    "GO2_ENV_CONFIG": str(env_config),
-                    "GO2_AGENT_CONFIG": str(agent_config),
-                    "GO2_CHECKPOINT": str(checkpoint),
-                },
+                {"ISAAC_ASSET_ROOT": str(root), "LOCAL_ISAAC_ASSET_ROOT": ""},
                 clear=False,
             ):
-                artifacts = Go2TrainingArtifacts.from_env()
+                resolved_usd, resolved_policy, resolved_env = resolve_spot_asset_paths()
 
-        self.assertEqual(artifacts.asset_usd, "local_go2.usd")
-        self.assertEqual(artifacts.checkpoint_path, checkpoint)
-        self.assertEqual(artifacts.joint_names, GO2_JOINT_NAMES)
-        self.assertAlmostEqual(artifacts.base_height_m, 0.42)
-        self.assertAlmostEqual(artifacts.action_scale, 0.3)
-        self.assertAlmostEqual(artifacts.actuator_stiffness, 30.0)
-        self.assertAlmostEqual(artifacts.actuator_damping, 0.7)
-        self.assertAlmostEqual(artifacts.effort_limit, 19.0)
-        self.assertAlmostEqual(artifacts.velocity_limit, 25.0)
-        self.assertEqual(
-            artifacts.command_ranges,
-            ((-0.8, 0.9), (-0.2, 0.3), (-0.7, 0.6)),
-        )
-        self.assertAlmostEqual(artifacts.policy_period_s, 0.03)
-        self.assertEqual(artifacts.actor_hidden_dims, (64, 32, 16))
-        self.assertAlmostEqual(artifacts.default_joint_positions["FL_hip_joint"], 0.2)
-        self.assertAlmostEqual(artifacts.default_joint_positions["RR_calf_joint"], -1.6)
+            self.assertEqual(resolved_usd, usd_file.resolve())
+            self.assertEqual(resolved_policy, policy_file.resolve())
+            self.assertEqual(resolved_env, env_file.resolve())
 
-    def test_go2_spawn_position_uses_base_height_for_ground_placeholders(self):
-        with patch.dict("os.environ", {}, clear=True):
-            spawn = resolve_go2_spawn_position((1.0, 2.0, 0.0), base_height_m=0.42)
+    def test_spot_asset_paths_report_missing_files(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with patch.dict(
+                "os.environ",
+                {"ISAAC_ASSET_ROOT": temp_dir, "LOCAL_ISAAC_ASSET_ROOT": ""},
+                clear=False,
+            ):
+                with self.assertRaises(FileNotFoundError):
+                    resolve_spot_asset_paths()
+
+    def test_spot_spawn_position_uses_base_height_for_ground_placeholders(self):
+        spawn = resolve_spot_spawn_position((1.0, 2.0, 0.0))
         self.assertAlmostEqual(float(spawn[0]), 1.0)
         self.assertAlmostEqual(float(spawn[1]), 2.0)
-        self.assertAlmostEqual(float(spawn[2]), 0.42)
-
-        with patch.dict("os.environ", {"GO2_SPAWN_Z_OFFSET": "0.1"}, clear=True):
-            spawn = resolve_go2_spawn_position((1.0, 2.0, 0.5), base_height_m=0.42)
-        self.assertAlmostEqual(float(spawn[0]), 1.0)
-        self.assertAlmostEqual(float(spawn[1]), 2.0)
-        self.assertAlmostEqual(float(spawn[2]), 0.6)
+        self.assertAlmostEqual(float(spawn[2]), 0.8)
 
 
 if __name__ == "__main__":

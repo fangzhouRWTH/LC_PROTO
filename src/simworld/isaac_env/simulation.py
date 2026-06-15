@@ -98,6 +98,7 @@ DEFAULT_LAYOUT_BACKEND = "legacy"
 DEFAULT_REGION_INPUT_JSON = None
 DEFAULT_PLACEMENT_PLAN_JSON = None
 DEFAULT_LAYOUT_OUTPUT_DIR = None
+DEFAULT_LAYOUT_SEED = None
 DEFAULT_USE_DUMMY_PUBLIC_SPACE_ASSETS = False
 DEFAULT_PUBLIC_SPACE_DUMMY_SIZE_M = 0.5
 DEFAULT_PUBLIC_SPACE_ASSET_NAME_MAP = None
@@ -166,6 +167,7 @@ class SimulationConfig:
     region_input_json: pathlib.Path | None = DEFAULT_REGION_INPUT_JSON
     placement_plan_json: pathlib.Path | None = DEFAULT_PLACEMENT_PLAN_JSON
     layout_output_dir: pathlib.Path | None = DEFAULT_LAYOUT_OUTPUT_DIR
+    layout_seed: int | None = DEFAULT_LAYOUT_SEED
     use_dummy_public_space_assets: bool = DEFAULT_USE_DUMMY_PUBLIC_SPACE_ASSETS
     public_space_dummy_size_m: float = DEFAULT_PUBLIC_SPACE_DUMMY_SIZE_M
     public_space_asset_name_map: pathlib.Path | None = DEFAULT_PUBLIC_SPACE_ASSET_NAME_MAP
@@ -208,6 +210,7 @@ def _make_area_placement_config(config: SimulationConfig) -> AreaPlacementPrepar
         region_input_path=config.region_input_json,
         placement_plan_path=config.placement_plan_json,
         layout_output_dir=config.layout_output_dir,
+        layout_seed=config.layout_seed,
         use_dummy_assets=config.use_dummy_public_space_assets,
         dummy_size_m=float(config.public_space_dummy_size_m),
         asset_name_map_path=config.public_space_asset_name_map,
@@ -411,7 +414,6 @@ def run(config: SimulationConfig | None = None):
             print("[INFO] Dynamic agents disabled.")
 
         for _ in range(config.warmup_frames):
-            weather_lighting.update(DEFAULT_VFX_DT)
             sim_scene.update()
 
         spawn_position = _select_spawn_position(
@@ -459,8 +461,19 @@ def run(config: SimulationConfig | None = None):
                 path_camera_controller = None
 
         robot = robot_factory.create_robot(config.robot_type, config.robot_name)
-        robot.spawn(position=spawn_position)
-        print("[INFO] Robot spawn complete; creating sensor rig...")
+        if config.robot_type != "none":
+            try:
+                robot.spawn(position=spawn_position)
+                print("[INFO] Robot spawn complete; creating sensor rig...")
+            except Exception as exc:
+                print(
+                    f"[ERROR] Robot spawn failed ({config.robot_type}): "
+                    f"{type(exc).__name__}: {exc}"
+                )
+                robot.mark_reinit_required()
+        else:
+            robot.spawn(position=spawn_position)
+            print("[INFO] Robot spawn complete; creating sensor rig...")
 
         sensor_rig = create_sensor_rig(
             config.sensor_profile,
@@ -474,7 +487,13 @@ def run(config: SimulationConfig | None = None):
             if activated is not None:
                 active_camera_prim_path = activated
         if sensor_rig is not None:
-            sensor_rig.initialize()
+            try:
+                sensor_rig.initialize()
+            except Exception as exc:
+                print(
+                    f"[WARN] Sensor rig initialize deferred: "
+                    f"{type(exc).__name__}: {exc}"
+                )
             sensor_camera_path = sensor_rig.active_viewport_camera_prim_path
             if sensor_camera_path is not None:
                 active_camera_prim_path = sensor_camera_path
@@ -573,6 +592,7 @@ def run(config: SimulationConfig | None = None):
         else:
             sim_world.stop()
 
+        path_camera_was_simulating = bool(config.auto_play)
         while context.is_running() or remaining_forced_frames > 0:
             loop_frame += 1
             stage = context.omni_usd.get_context().get_stage()
@@ -597,10 +617,15 @@ def run(config: SimulationConfig | None = None):
             sim_world.update_state()
 
             is_simulating = sim_world.is_playing()
-            if path_camera_controller is not None and is_simulating:
-                path_camera_controller.step(DEFAULT_VFX_DT)
+            if path_camera_controller is not None:
+                if path_camera_was_simulating and not is_simulating:
+                    path_camera_controller.reset_to_start()
+                if is_simulating:
+                    path_camera_controller.step(DEFAULT_VFX_DT)
+                path_camera_was_simulating = is_simulating
 
             if sensor_rig is not None:
+                sensor_rig.ensure_initialized()
                 sensor_frames = sensor_rig.update(state["sim_time"], DEFAULT_VFX_DT)
                 sensor_diagnostics.maybe_print(
                     timestamp=state["sim_time"],
@@ -629,18 +654,17 @@ def run(config: SimulationConfig | None = None):
 
             vfx.update_from_camera_view(DEFAULT_VFX_DT, camera)
             # graph_vfx.update_from_camera_view(DEFAULT_VFX_DT, camera)
-            weather_lighting.update(DEFAULT_VFX_DT)
+            # Weather lighting is applied once in weather_lighting.apply(); do not
+            # rewrite sun/sky/fill attrs each frame so users can tune them in Isaac.
 
             if sim_world.is_stopped():
                 robot.mark_reinit_required()
                 agent_manager.reset()
                 continue
 
-            world_reinitialized = sim_world.check_reinit()
+            sim_world.check_reinit()
 
-            if robot.need_reinit:
-                if not world_reinitialized:
-                    sim_world.reset()
+            if robot.need_reinit and not getattr(robot, "_spawn_failed", False):
                 robot.initialize()
 
             if is_simulating:

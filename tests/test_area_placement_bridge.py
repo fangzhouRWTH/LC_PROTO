@@ -30,6 +30,26 @@ class AreaPlacementBridgeTests(unittest.TestCase):
             "legacy",
         )
 
+    def test_build_combined_placement_plan_respects_layout_seed(self):
+        yard_sample = (
+            REPO_ROOT
+            / "algorithm_lab/experiments/area_placement_methods/proto/15_city_yard_roofless_01.json"
+        )
+        plan_a = area_placement_bridge.build_combined_placement_plan(
+            yard_sample,
+            layout_seed=7,
+        )
+        plan_b = area_placement_bridge.build_combined_placement_plan(
+            yard_sample,
+            layout_seed=7,
+        )
+        plan_other = area_placement_bridge.build_combined_placement_plan(
+            yard_sample,
+            layout_seed=99,
+        )
+        self.assertEqual(plan_a["placements"], plan_b["placements"])
+        self.assertNotEqual(plan_a["placements"], plan_other["placements"])
+
     def test_build_combined_placement_plan_from_file(self):
         plan = area_placement_bridge.build_combined_placement_plan(
             PROTO_SAMPLE,

@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from engine.dynamic import (
     DynamicActorPlan,
@@ -124,6 +125,20 @@ class IsaacPeopleBackendTest(unittest.TestCase):
             ),
             "/tmp/custom_assets",
         )
+
+    def test_resolve_isaac_people_asset_root_prefers_people_env(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "ISAAC_PEOPLE_ASSET_ROOT": "/tmp/people_assets",
+                "ISAAC_ASSET_ROOT": "/tmp/global_assets",
+            },
+            clear=False,
+        ):
+            self.assertEqual(
+                resolve_isaac_people_asset_root(),
+                "/tmp/people_assets",
+            )
 
     def test_resolve_isaac_people_asset_root_detects_local_people_pack(self):
         with tempfile.TemporaryDirectory() as tmpdir:

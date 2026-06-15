@@ -46,15 +46,19 @@ sim_resolve_isaac_asset_root() {
   return 1
 }
 
-sim_export_isaac_asset_root_if_available() {
+sim_export_isaac_people_asset_root_if_available() {
   local resolved
 
   if resolved="$(sim_resolve_isaac_asset_root)"; then
-    export ISAAC_ASSET_ROOT="${resolved}"
+    export ISAAC_PEOPLE_ASSET_ROOT="${resolved}"
     return 0
   fi
 
   return 1
+}
+
+sim_export_isaac_asset_root_if_available() {
+  sim_export_isaac_people_asset_root_if_available
 }
 
 sim_resolve_public_space_asset_name_map() {
@@ -97,6 +101,69 @@ sim_resolve_local_vehicle_asset_path() {
 
 sim_remote_isaac_vehicle_asset_path() {
   printf '%s\n' "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Environments/Outdoor/Rivermark/dsready_content/nv_core/common_tools/validation/golden_assets/vehicle/4w/main.usda"
+}
+
+sim_resolve_spot_usd_path() {
+  local candidate root
+
+  for candidate in \
+    "${SPOT_USD_PATH:-}" \
+    "${ISAAC_ASSET_ROOT:-}/Isaac/Robots/BostonDynamics/spot/spot.usd" \
+    "${LOCAL_ISAAC_ASSET_ROOT:-}/Isaac/Robots/BostonDynamics/spot/spot.usd" \
+    "${HOME}/isaacsim_assets/Assets/Isaac/5.1/Isaac/Robots/BostonDynamics/spot/spot.usd"
+  do
+    candidate="$(sim_strip_file_uri "${candidate}")"
+    if [[ -n "${candidate}" && -f "${candidate}" ]]; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+sim_resolve_spot_policy_path() {
+  local candidate
+
+  for candidate in \
+    "${SPOT_POLICY_PATH:-}" \
+    "${ISAAC_ASSET_ROOT:-}/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt" \
+    "${LOCAL_ISAAC_ASSET_ROOT:-}/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt" \
+    "${HOME}/isaacsim_assets/Assets/Isaac/5.1/Isaac/Samples/Policies/Spot_Policies/spot_policy.pt"
+  do
+    candidate="$(sim_strip_file_uri "${candidate}")"
+    if [[ -n "${candidate}" && -f "${candidate}" ]]; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+sim_resolve_spot_policy_env_path() {
+  local candidate
+
+  for candidate in \
+    "${SPOT_POLICY_ENV:-}" \
+    "${ISAAC_ASSET_ROOT:-}/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml" \
+    "${LOCAL_ISAAC_ASSET_ROOT:-}/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml" \
+    "${HOME}/isaacsim_assets/Assets/Isaac/5.1/Isaac/Samples/Policies/Spot_Policies/spot_env.yaml"
+  do
+    candidate="$(sim_strip_file_uri "${candidate}")"
+    if [[ -n "${candidate}" && -f "${candidate}" ]]; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
+sim_ensure_spot_assets() {
+  echo "[INFO] Spot uses Isaac Sim default asset root at runtime (get_assets_root_path)." >&2
+  echo "       Optional local overrides: SPOT_USD_PATH / SPOT_POLICY_PATH / SPOT_POLICY_ENV." >&2
+  return 0
 }
 
 sim_resolve_go2_usd_path() {

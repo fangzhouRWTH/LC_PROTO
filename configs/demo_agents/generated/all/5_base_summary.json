@@ -1,0 +1,24 @@
+{
+  "schema_version": "simworld.public_space_base_plan_summary.v1",
+  "scene_usd": "/home/fangzhou/projects/LC_01/assets/blocks/5/all.usdc",
+  "visited_prims": 1643,
+  "matched_rules": 25,
+  "public_space_region_count": 6,
+  "public_space_parse_warnings": [
+    "/root/placeholder_area_publicspace_001_cityyardroof: synthesized 4 boundary segments (type='city_yard_roof', hint='')",
+    "/root/placeholder_area_publicspace_002_cityyardroofless: synthesized 4 boundary segments (type='city_yard_roofless', hint='')",
+    "/root/placeholder_area_publicspace_001_cityyardroofless: synthesized 4 boundary segments (type='city_yard_roofless', hint='')",
+    "/root/placeholder_area_publicspace_001_citystreetroofless: synthesized 4 boundary segments (type='city_street_roofless', hint='')",
+    "/root/placeholder_area_publicspace_002_citystreetroofless: synthesized 4 boundary segments (type='city_street_roofless', hint='')",
+    "/root/placeholder_area_publicspace_003_citystreetroofless: synthesized 4 boundary segments (type='city_street_roofless', hint='')"
+  ],
+  "placement_count": 69,
+  "pedestrian_walkable_line_count": 28,
+  "pedestrian_route_count": 23,
+  "dynamic_zone_count": 38,
+  "static_zone_count": 43,
+  "vehicle_route_count": 3,
+  "vehicle_lane_count": 3,
+  "vehicle_spawn_count": 0,
+  "vehicle_goal_count": 0
+}

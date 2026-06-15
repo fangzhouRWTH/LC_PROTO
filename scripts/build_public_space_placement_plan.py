@@ -28,12 +28,16 @@ def main() -> int:
     steps = payload.get("steps")
     if steps is not None:
         steps = [int(value) for value in steps]
+    layout_seed = payload.get("layout_seed")
+    if layout_seed is not None:
+        layout_seed = int(layout_seed)
     trip_config = payload.get("pedestrian_trip_config")
     if not isinstance(trip_config, dict):
         trip_config = {}
     plan = area_placement_bridge.build_combined_placement_plan_from_region_inputs(
         region_inputs,
         steps=steps,
+        layout_seed=layout_seed,
         force_in_process=True,
         **trip_config,
     )

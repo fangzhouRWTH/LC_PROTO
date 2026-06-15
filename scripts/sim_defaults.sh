@@ -95,6 +95,7 @@ SENSOR_DIAGNOSTICS="${SENSOR_DIAGNOSTICS:-}"
 SENSOR_DIAGNOSTICS_INTERVAL_S="${SENSOR_DIAGNOSTICS_INTERVAL_S:-}"
 SENSOR_DEBUG_OUTPUT_DIR="${SENSOR_DEBUG_OUTPUT_DIR:-}"
 SENSOR_DEBUG_INTERVAL_S="${SENSOR_DEBUG_INTERVAL_S:-}"
+LAYOUT_SEED="${LAYOUT_SEED:-}"
 
 KIT_LOG_LEVEL="${KIT_LOG_LEVEL:-error}"
 KIT_FILE_LOG_LEVEL="${KIT_FILE_LOG_LEVEL:-error}"
@@ -161,6 +162,7 @@ build_sim_args() {
   append_sim_arg_if_set "--sensor-diagnostics-interval-s" "${SENSOR_DIAGNOSTICS_INTERVAL_S}"
   append_sim_arg_if_set "--sensor-debug-output-dir" "${SENSOR_DEBUG_OUTPUT_DIR}"
   append_sim_arg_if_set "--sensor-debug-interval-s" "${SENSOR_DEBUG_INTERVAL_S}"
+  append_sim_arg_if_set "--layout-seed" "${LAYOUT_SEED}"
 }
 
 build_kit_log_args() {
