@@ -668,6 +668,33 @@ PROCESSING_RULES = [
         ],
     ),
     ProcessingRule(
+        name="placeholder crazyflie spawn point",
+        mobility="placeholder",
+        domain="crazyflie",
+        category="spawn",
+        actions=[
+            set_spawn_point_from_prim,
+        ],
+    ),
+    ProcessingRule(
+        name="placeholder quadcopter spawn point",
+        mobility="placeholder",
+        domain="quadcopter",
+        category="spawn",
+        actions=[
+            set_spawn_point_from_prim,
+        ],
+    ),
+    ProcessingRule(
+        name="placeholder drone spawn point",
+        mobility="placeholder",
+        domain="drone",
+        category="spawn",
+        actions=[
+            set_spawn_point_from_prim,
+        ],
+    ),
+    ProcessingRule(
         name="placeholder plaza area",
         mobility="placeholder",
         domain="area",

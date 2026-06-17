@@ -29,7 +29,8 @@ fi
 export WEATHER="${WEATHER:-sunny}"
 export DAYTIME="${DAYTIME:-noon}"
 
-# Robot deploy: ENABLE_ROBOT=true loads ROBOT_TYPE at placeholder_{go2,spot}_spawn_*.
+# Robot deploy: ENABLE_ROBOT=true loads ROBOT_TYPE at scene spawn placeholders.
+# Optional ROBOT_TYPE values include spot, go2, fake_drone, crazyflie, drone, quadcopter.
 export ENABLE_ROBOT="${ENABLE_ROBOT:-false}"
 if [[ "${ENABLE_ROBOT}" == "true" ]]; then
   export ROBOT_TYPE="${ROBOT_TYPE:-spot}"
@@ -38,7 +39,25 @@ else
 fi
 export ROBOT_NAME="${ROBOT_NAME:-${ROBOT_TYPE}_demo}"
 
-if [[ "${ENABLE_ROBOT}" == "true" && "${ROBOT_TYPE}" == "go2" ]]; then
+if [[ "${ENABLE_ROBOT}" == "true" ]] && sim_is_drone_robot_type "${ROBOT_TYPE}"; then
+  if DRONE_USD_RESOLVED="$(sim_resolve_drone_usd_path)"; then
+    export CRAZYFLIE_USD_PATH="${DRONE_USD_RESOLVED}"
+    export CRAZYFLIE_MASS="${CRAZYFLIE_MASS:-0.028}"
+    echo "[INFO] Drone USD: ${CRAZYFLIE_USD_PATH}"
+  else
+    echo "[ERROR] Drone USD not found." >&2
+    echo "        Expected ${PROJECT_ROOT}/assets/robots/cf2x/cf2x.usd or set CRAZYFLIE_USD_PATH." >&2
+    exit 2
+  fi
+  export CRAZYFLIE_ALLOW_REMOTE_USD="${CRAZYFLIE_ALLOW_REMOTE_USD:-false}"
+  export CRAZYFLIE_REFERENCE_SUBPATH="${CRAZYFLIE_REFERENCE_SUBPATH:-cf2x}"
+  export CRAZYFLIE_BODY_SUBPATH="${CRAZYFLIE_BODY_SUBPATH:-body}"
+  export SENSOR_PROFILE="${SENSOR_PROFILE:-follow_camera}"
+  export CHASE_CAMERA="${CHASE_CAMERA:-true}"
+  export ENABLE_PATH_CAMERAS="${ENABLE_PATH_CAMERAS:-false}"
+  echo "[INFO] Drone controls: W/S forward/back, A/D strafe, Z/X up/down, Q/E yaw, Space hover-hold."
+  echo "[INFO] Drone follow camera: SENSOR_PROFILE=${SENSOR_PROFILE}, CHASE_CAMERA=${CHASE_CAMERA}."
+elif [[ "${ENABLE_ROBOT}" == "true" && "${ROBOT_TYPE}" == "go2" ]]; then
   if GO2_USD_RESOLVED="$(sim_resolve_go2_usd_path)"; then
     export GO2_USD_PATH="${GO2_USD_RESOLVED}"
     echo "[INFO] Go2 USD: ${GO2_USD_PATH}"

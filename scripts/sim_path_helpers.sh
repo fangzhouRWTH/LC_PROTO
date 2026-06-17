@@ -166,6 +166,37 @@ sim_ensure_spot_assets() {
   return 0
 }
 
+sim_is_drone_robot_type() {
+  case "${1:-}" in
+    crazyflie|drone|fake_drone|quadcopter|crazyflie_pid|pid_drone)
+      return 0
+      ;;
+    *)
+      return 1
+      ;;
+  esac
+}
+
+sim_resolve_drone_usd_path() {
+  local candidate
+
+  for candidate in \
+    "${CRAZYFLIE_USD_PATH:-}" \
+    "${CF2X_USD_PATH:-}" \
+    "${QUADCOPTER_USD_PATH:-}" \
+    "${PROJECT_ROOT:-}/assets/robots/cf2x/cf2x.usd" \
+    "${HOME}/.cache/lc01/isaac_assets/Isaac/5.1/Isaac/Robots/IsaacSim/Quadcopter/quadcopter.usd"
+  do
+    candidate="$(sim_strip_file_uri "${candidate}")"
+    if [[ -n "${candidate}" && -f "${candidate}" ]]; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+  done
+
+  return 1
+}
+
 sim_resolve_go2_usd_path() {
   local candidate
 

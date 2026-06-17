@@ -20,8 +20,14 @@ class SimRobot(Protocol):
 
 
 ROBOT_REGISTRY = {
+    "crazyflie": "fake_drone_demo.FakeDroneDemo",
+    "crazyflie_pid": "crazyflie_demo.CrazyflieDemo",
+    "drone": "fake_drone_demo.FakeDroneDemo",
+    "fake_drone": "fake_drone_demo.FakeDroneDemo",
     "go2": "go2_demo.Go2Demo",
     "none": noop.NoOpRobot,
+    "pid_drone": "crazyflie_demo.CrazyflieDemo",
+    "quadcopter": "fake_drone_demo.FakeDroneDemo",
     "spot": "spot_demo.SpotDemo",
     "unitree_go2": "go2_demo.Go2Demo",
     "unitreego": "go2_demo.Go2Demo",
@@ -49,4 +55,12 @@ def create_robot(robot_type: str, name: str) -> SimRobot:
         from . import go2_demo
 
         return go2_demo.Go2Demo(name)
+    if robot_cls == "crazyflie_demo.CrazyflieDemo":
+        from . import crazyflie_demo
+
+        return crazyflie_demo.CrazyflieDemo(name)
+    if robot_cls == "fake_drone_demo.FakeDroneDemo":
+        from . import fake_drone_demo
+
+        return fake_drone_demo.FakeDroneDemo(name)
     return robot_cls(name)

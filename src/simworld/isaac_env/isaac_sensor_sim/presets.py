@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import math
+
 from .manager import SensorRig
 from .mount import SensorMountSpec, join_prim_path
 from .sensors import (
@@ -19,6 +21,13 @@ SPOT_DEPTH_SENSOR_ID = "spot_depth_view"
 NORMAL_SENSOR_ID = "normal_view"
 ISAAC_DEPTH_SENSOR_ID = "isaac_depth_view"
 ISAAC_NORMAL_SENSOR_ID = "isaac_normal_view"
+FOLLOW_CAMERA_DISTANCE_M = 1.0
+FOLLOW_CAMERA_TARGET_HEIGHT_M = 0.05
+FOLLOW_CAMERA_PITCH_DEG = 20.0
+FOLLOW_CAMERA_HEIGHT_M = FOLLOW_CAMERA_TARGET_HEIGHT_M + (
+    math.tan(math.radians(FOLLOW_CAMERA_PITCH_DEG)) * FOLLOW_CAMERA_DISTANCE_M
+)
+FOLLOW_CAMERA_MOUNT_ROTATION_RPY_DEG = (90.0 - FOLLOW_CAMERA_PITCH_DEG, 0.0, -90.0)
 
 
 _PROFILE_ALIASES = {
@@ -138,14 +147,14 @@ def create_sensor_rig(
         return None
 
     if normalized == "follow_camera":
-        target_prim_path = (
-            join_prim_path(robot_root_prim_path, "body")
-            if robot_type == "spot"
-            else robot_root_prim_path
-        )
+        if robot_type != "spot":
+            return _create_mounted_follow_camera_rig(
+                robot_root_prim_path,
+                active_sensor_id=active_sensor_id,
+            )
         return _create_follow_camera_rig(
             robot_root_prim_path,
-            target_prim_path=target_prim_path,
+            target_prim_path=join_prim_path(robot_root_prim_path, "body"),
             active_sensor_id=active_sensor_id,
         )
 
@@ -243,6 +252,31 @@ def _create_follow_camera_sensor(
             "follow_view_camera",
         ),
         frame_id="world/follow_view_camera",
+        distance=FOLLOW_CAMERA_DISTANCE_M,
+        height=FOLLOW_CAMERA_HEIGHT_M,
+        target_height=FOLLOW_CAMERA_TARGET_HEIGHT_M,
+        smoothing=0.0,
+        activate_viewport_on_start=False,
+    )
+
+
+def _create_mounted_follow_camera_sensor(
+    robot_root_prim_path: str,
+) -> MountedViewportCameraSensor:
+    return MountedViewportCameraSensor(
+        sensor_id=FOLLOW_SENSOR_ID,
+        mount=SensorMountSpec(
+            parent_prim_path=robot_root_prim_path,
+            frame_id="robot/follow_view_camera",
+            translation=(
+                -FOLLOW_CAMERA_DISTANCE_M,
+                0.0,
+                FOLLOW_CAMERA_HEIGHT_M,
+            ),
+            rotation_rpy_deg=FOLLOW_CAMERA_MOUNT_ROTATION_RPY_DEG,
+        ),
+        child_name="follow_view_camera",
+        resolution=(1280, 720),
         activate_viewport_on_start=False,
     )
 
@@ -376,6 +410,22 @@ def _create_follow_camera_rig(
     )
     return SensorRig.from_sensors(
         rig_id="follow_camera_rig",
+        sensors=[camera],
+        active_sensor_id=_resolve_active_sensor_id(
+            active_sensor_id,
+            camera.sensor_id,
+        ),
+    )
+
+
+def _create_mounted_follow_camera_rig(
+    robot_root_prim_path: str,
+    *,
+    active_sensor_id: str | None = None,
+) -> SensorRig:
+    camera = _create_mounted_follow_camera_sensor(robot_root_prim_path)
+    return SensorRig.from_sensors(
+        rig_id="mounted_follow_camera_rig",
         sensors=[camera],
         active_sensor_id=_resolve_active_sensor_id(
             active_sensor_id,

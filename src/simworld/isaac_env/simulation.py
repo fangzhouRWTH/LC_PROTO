@@ -3,6 +3,7 @@ from . import controller
 from .isaac_scene import scene
 from .isaac_scene import world
 from .isaac_robots import factory as robot_factory
+from .isaac_robots.crazyflie_config import uses_raw_keyboard_command
 from .isaac_agents import factory as agent_factory
 from .isaac_agents.backends.visuals import DynamicVisualConfig
 from .isaac_sensor_sim import (
@@ -282,6 +283,15 @@ def _select_spawn_position(spawn_points, fallback_position):
     return np.asarray(fallback_position, dtype=np.float32)
 
 
+def _effective_sensor_profile(config: SimulationConfig) -> str | None:
+    if config.chase_camera and str(config.sensor_profile or "").strip().lower() in {
+        "",
+        "default",
+    }:
+        return "follow_camera"
+    return config.sensor_profile
+
+
 def _map_keyboard_command(command):
     forward, lateral, yaw = command
     return np.array(
@@ -372,10 +382,10 @@ def run(config: SimulationConfig | None = None):
         context.initialize_expansion()
 
         state = {
-            "base_command": np.zeros(3, dtype=np.float32),
+            "base_command": np.zeros(4, dtype=np.float32),
             "sim_time": 0.0,
         }
-        ctrl = controller.KeyboardVelocityController()
+        ctrl = controller.create_keyboard_controller(config.robot_type)
         _preload_dynamic_agent_backend_runtime(context, config)
 
         sim_scene = scene.SimScene(config.usd_path)
@@ -476,7 +486,7 @@ def run(config: SimulationConfig | None = None):
             print("[INFO] Robot spawn complete; creating sensor rig...")
 
         sensor_rig = create_sensor_rig(
-            config.sensor_profile,
+            _effective_sensor_profile(config),
             robot_type=config.robot_type,
             robot_root_prim_path=robot.root_prim_path,
             active_sensor_id=config.active_sensor_id,
@@ -567,8 +577,13 @@ def run(config: SimulationConfig | None = None):
 
             try:
                 robot.forward(stepsize)
-            except Exception as e:
-                print(f"[ERROR] robot.forward failed. Mark reinit required: {e}")
+            except Exception as exc:
+                if getattr(robot, "mark_reinit_required", None) is not None:
+                    robot.mark_reinit_required()
+                print(
+                    f"[ERROR] robot.forward failed. Mark reinit required: "
+                    f"{type(exc).__name__}: {exc}"
+                )
 
         sim_world.prepare(config.callback_name, simworld_callback)
         auto_play_min_frames = max(0, int(config.auto_play_min_frames or 0))
@@ -576,6 +591,10 @@ def run(config: SimulationConfig | None = None):
         dynamic_debug_enabled = str(
             os.environ.get("DYNAMIC_ISAAC_PEOPLE_DEBUG", "")
         ).strip().lower() in {"1", "true", "yes", "on"}
+        drone_command_debug_enabled = str(
+            os.environ.get("CRAZYFLIE_DEBUG_COMMANDS", "")
+        ).strip().lower() in {"1", "true", "yes", "on"}
+        last_debug_drone_command = np.zeros(4, dtype=np.float32)
         if dynamic_debug_enabled:
             print(
                 "[DEBUG] Simulation auto-play loop setup: "
@@ -611,7 +630,26 @@ def run(config: SimulationConfig | None = None):
                     f"world_playing={sim_world.is_playing()}"
                 )
 
-            state["base_command"] = _map_keyboard_command(ctrl.get_command())
+            if uses_raw_keyboard_command(config.robot_type):
+                state["base_command"] = np.asarray(
+                    ctrl.get_command(),
+                    dtype=np.float32,
+                )
+                if drone_command_debug_enabled and not np.allclose(
+                    state["base_command"],
+                    last_debug_drone_command,
+                ):
+                    print(
+                        "[DEBUG] Crazyflie command: "
+                        f"{state['base_command'].tolist()}",
+                        flush=True,
+                    )
+                    last_debug_drone_command = state["base_command"].copy()
+                if hasattr(ctrl, "consume_hold_request") and ctrl.consume_hold_request():
+                    if hasattr(robot, "hold_current_pose"):
+                        robot.hold_current_pose()
+            else:
+                state["base_command"] = _map_keyboard_command(ctrl.get_command())
 
             sim_scene.update()
             sim_world.update_state()
@@ -664,7 +702,7 @@ def run(config: SimulationConfig | None = None):
 
             sim_world.check_reinit()
 
-            if robot.need_reinit and not getattr(robot, "_spawn_failed", False):
+            if is_simulating and robot.need_reinit and not getattr(robot, "_spawn_failed", False):
                 robot.initialize()
 
             if is_simulating:
@@ -681,6 +719,8 @@ def run(config: SimulationConfig | None = None):
                 robot.step(state["base_command"])
                 state["sim_time"] += DEFAULT_VFX_DT
                 sim_world.step(render=True)
+                if hasattr(robot, "post_physics_forward"):
+                    robot.post_physics_forward()
             elif is_simulating:
                 sim_world.step(render=True)
 

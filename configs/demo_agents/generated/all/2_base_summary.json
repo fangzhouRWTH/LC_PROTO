@@ -1,0 +1,19 @@
+{
+  "schema_version": "simworld.public_space_base_plan_summary.v1",
+  "scene_usd": "/home/fangzhou/projects/LC_01/assets/blocks/0/all.usdc",
+  "visited_prims": 1625,
+  "matched_rules": 15,
+  "public_space_region_count": 1,
+  "public_space_parse_warnings": [
+    "/root/placeholder_area_publicspace_001_citystreetroofless: synthesized 4 boundary segments (type='city_street_roofless', hint='')"
+  ],
+  "placement_count": 14,
+  "pedestrian_walkable_line_count": 7,
+  "pedestrian_route_count": 7,
+  "dynamic_zone_count": 7,
+  "static_zone_count": 8,
+  "vehicle_route_count": 1,
+  "vehicle_lane_count": 1,
+  "vehicle_spawn_count": 0,
+  "vehicle_goal_count": 0
+}
