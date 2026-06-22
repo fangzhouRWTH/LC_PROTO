@@ -1,0 +1,2872 @@
+{
+  "schema_version": "1.0.0",
+  "scene_info": {
+    "scene_id": "grid_3x3_development_BO",
+    "scene_name": "3x3 B O/I/II/L footprint prototype fixture",
+    "coordinate_system": "local_xy_up_z",
+    "unit": "meter",
+    "random_seed": 42
+  },
+  "inputs": {
+    "roads": [
+      {
+        "id": "road_ns_001",
+        "name": "NS-1",
+        "road_class": "tree-lined avenue",
+        "width_m": 40.0,
+        "centerline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "id": "road_ns_002",
+        "name": "NS-2",
+        "road_class": "secondary",
+        "width_m": 24.0,
+        "centerline": [
+          [
+            120.0,
+            0.0
+          ],
+          [
+            120.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "id": "road_ns_003",
+        "name": "NS-3",
+        "road_class": "expressway",
+        "width_m": 60.0,
+        "centerline": [
+          [
+            340.0,
+            0.0
+          ],
+          [
+            340.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "id": "road_we_001",
+        "name": "WE-1",
+        "road_class": "local",
+        "width_m": 15.0,
+        "centerline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            340.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "road_we_002",
+        "name": "WE-2",
+        "road_class": "primary",
+        "width_m": 40.0,
+        "centerline": [
+          [
+            0.0,
+            120.0
+          ],
+          [
+            340.0,
+            120.0
+          ]
+        ]
+      },
+      {
+        "id": "road_we_003",
+        "name": "WE-3",
+        "road_class": "internal road",
+        "width_m": 15.0,
+        "centerline": [
+          [
+            0.0,
+            340.0
+          ],
+          [
+            340.0,
+            340.0
+          ]
+        ]
+      }
+    ],
+    "transit_nodes": [
+      {
+        "id": "metro_001",
+        "type": "metro",
+        "position": [
+          115.0,
+          115.0
+        ]
+      },
+      {
+        "id": "bus_001",
+        "type": "bus",
+        "position": [
+          332.0,
+          120.0
+        ]
+      }
+    ],
+    "planning_controls": {
+      "parcel_controls": [
+        {
+          "id": "parcel_control_01",
+          "match_position": [
+            60.0,
+            60.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "O_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 8.0,
+            "secondary_frontage": 5.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 4.0,
+          "height_max_m": 80.0
+        },
+        {
+          "id": "parcel_control_02",
+          "match_position": [
+            230.0,
+            60.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "I_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 8.0,
+            "secondary_frontage": 5.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 4.0,
+          "height_max_m": 80.0
+        },
+        {
+          "id": "parcel_control_03",
+          "match_position": [
+            60.0,
+            230.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "II_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 8.0,
+            "secondary_frontage": 5.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 3.5,
+          "height_max_m": 100.0
+        },
+        {
+          "id": "parcel_control_04",
+          "match_position": [
+            230.0,
+            230.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "L_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 6.0,
+            "secondary_frontage": 4.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 2.8,
+          "height_max_m": 40.0
+        }
+      ]
+    },
+    "urban_design_elements": [
+      {
+        "id": "arcade_001",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              0,
+              140.0
+            ],
+            [
+              108.0,
+              140.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "south_upper_left_block",
+          "orientation": "EW",
+          "notes": "EW arcade on south side of upper-left block"
+        }
+      },
+      {
+        "id": "arcade_002",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              132.0,
+              140.0
+            ],
+            [
+              310.0,
+              140.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "south_upper_right_block",
+          "orientation": "EW",
+          "notes": "EW arcade on south side of upper-right block"
+        }
+      },
+      {
+        "id": "arcade_003",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              108.0,
+              120.0
+            ],
+            [
+              108.0,
+              296.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "east_upper_left_block",
+          "orientation": "NS",
+          "notes": "NS arcade on east-facing edge of upper-left block"
+        }
+      },
+      {
+        "id": "arcade_004",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              132.0,
+              120.0
+            ],
+            [
+              132.0,
+              296.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "west_upper_right_block",
+          "orientation": "NS",
+          "notes": "NS arcade on west-facing edge of upper-right block"
+        }
+      },
+      {
+        "id": "public_passage_access_001",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            108.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "east",
+          "block_hint": "upper_left",
+          "pair_group": "upper_left_passage_pair",
+          "notes": "midpoint of east-facing edge in upper-left block"
+        }
+      },
+      {
+        "id": "public_passage_access_002",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            132.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "west",
+          "block_hint": "upper_right",
+          "pair_group": "upper_right_passage_pair",
+          "notes": "midpoint of west-facing edge in upper-right block"
+        }
+      },
+      {
+        "id": "public_passage_access_003",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            12.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "west",
+          "block_hint": "upper_left",
+          "pair_group": "upper_left_passage_pair",
+          "notes": "paired midpoint of west-facing edge in upper-left block"
+        }
+      },
+      {
+        "id": "public_passage_access_004",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            310.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "east",
+          "block_hint": "upper_right",
+          "pair_group": "upper_right_passage_pair",
+          "notes": "paired midpoint of east-facing edge in upper-right block"
+        }
+      }
+    ],
+    "static_asset_catalog": [
+      {
+        "candidate_id": "street_light",
+        "name": "street_light",
+        "asset_url": "assets/static/street_light.glb",
+        "footprint_size_m": [
+          0.6,
+          0.6
+        ],
+        "applicable_public_space_types": [
+          "city_street_roofless",
+          "city_yard_roofless"
+        ],
+        "preferred_zone": "boundary",
+        "probability": 1.0,
+        "max_count": 99,
+        "semantic_tags": [
+          "obstacle",
+          "street_furniture"
+        ],
+        "clearance_m": 0.5
+      },
+      {
+        "candidate_id": "seat_group",
+        "name": "seat_group",
+        "asset_url": "assets/static/seat_group.glb",
+        "footprint_size_m": [
+          2.0,
+          1.2
+        ],
+        "applicable_public_space_types": [
+          "city_yard_roof",
+          "city_yard_roofless"
+        ],
+        "preferred_zone": "static",
+        "probability": 0.5,
+        "max_count": 8,
+        "semantic_tags": [
+          "obstacle",
+          "seating"
+        ],
+        "clearance_m": 0.8
+      }
+    ],
+    "dynamic_asset_catalog": [],
+    "store_asset_catalog": [],
+    "generation_options": {
+      "enabled_modules": [
+        "block_zone_generator",
+        "block_zone_adjustment",
+        "building_generator",
+        "walkable_generator",
+        "static_asset_generator",
+        "dynamic_asset_generator",
+        "street_scape_generator",
+        "building_entrance_generator",
+        "building_facade_generator"
+      ],
+      "intersection_tolerance_m": 0.1,
+      "output_formats": [
+        "json"
+      ]
+    }
+  },
+  "generated": {
+    "block_zones": {
+      "intersections": [
+        {
+          "id": "intersection_0001",
+          "position": [
+            0.0,
+            0.0
+          ],
+          "connected_road_ids": [
+            "road_ns_001",
+            "road_we_001"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0001",
+            "road_segment_0007"
+          ]
+        },
+        {
+          "id": "intersection_0002",
+          "position": [
+            0.0,
+            120.0
+          ],
+          "connected_road_ids": [
+            "road_ns_001",
+            "road_we_002"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0001",
+            "road_segment_0002",
+            "road_segment_0009"
+          ]
+        },
+        {
+          "id": "intersection_0003",
+          "position": [
+            0.0,
+            340.0
+          ],
+          "connected_road_ids": [
+            "road_ns_001",
+            "road_we_003"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0002",
+            "road_segment_0011"
+          ]
+        },
+        {
+          "id": "intersection_0004",
+          "position": [
+            120.0,
+            0.0
+          ],
+          "connected_road_ids": [
+            "road_ns_002",
+            "road_we_001"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0003",
+            "road_segment_0007",
+            "road_segment_0008"
+          ]
+        },
+        {
+          "id": "intersection_0005",
+          "position": [
+            120.0,
+            120.0
+          ],
+          "connected_road_ids": [
+            "road_ns_002",
+            "road_we_002"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0003",
+            "road_segment_0004",
+            "road_segment_0009",
+            "road_segment_0010"
+          ]
+        },
+        {
+          "id": "intersection_0006",
+          "position": [
+            120.0,
+            340.0
+          ],
+          "connected_road_ids": [
+            "road_ns_002",
+            "road_we_003"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0004",
+            "road_segment_0011",
+            "road_segment_0012"
+          ]
+        },
+        {
+          "id": "intersection_0007",
+          "position": [
+            340.0,
+            0.0
+          ],
+          "connected_road_ids": [
+            "road_ns_003",
+            "road_we_001"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0005",
+            "road_segment_0008"
+          ]
+        },
+        {
+          "id": "intersection_0008",
+          "position": [
+            340.0,
+            120.0
+          ],
+          "connected_road_ids": [
+            "road_ns_003",
+            "road_we_002"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0005",
+            "road_segment_0006",
+            "road_segment_0010"
+          ]
+        },
+        {
+          "id": "intersection_0009",
+          "position": [
+            340.0,
+            340.0
+          ],
+          "connected_road_ids": [
+            "road_ns_003",
+            "road_we_003"
+          ],
+          "connected_road_segment_ids": [
+            "road_segment_0006",
+            "road_segment_0012"
+          ]
+        }
+      ],
+      "corners": [
+        {
+          "block_id": "block_0001",
+          "corner_index": 0,
+          "position": [
+            20.0,
+            100.0
+          ],
+          "radius_m": 9.0,
+          "arc_center": [
+            29.0,
+            91.0
+          ],
+          "adjacent_road_ids": [
+            "road_we_002",
+            "road_ns_001"
+          ],
+          "adjacent_road_classes": [
+            "primary",
+            "tree-lined avenue"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0001"
+        },
+        {
+          "block_id": "block_0001",
+          "corner_index": 1,
+          "position": [
+            20.0,
+            7.5
+          ],
+          "radius_m": 6.5,
+          "arc_center": [
+            26.5,
+            14.0
+          ],
+          "adjacent_road_ids": [
+            "road_ns_001",
+            "road_we_001"
+          ],
+          "adjacent_road_classes": [
+            "tree-lined avenue",
+            "local"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0002"
+        },
+        {
+          "block_id": "block_0001",
+          "corner_index": 2,
+          "position": [
+            108.0,
+            7.5
+          ],
+          "radius_m": 9.0,
+          "arc_center": [
+            99.0,
+            16.5
+          ],
+          "adjacent_road_ids": [
+            "road_we_001",
+            "road_ns_002"
+          ],
+          "adjacent_road_classes": [
+            "local",
+            "secondary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0003"
+        },
+        {
+          "block_id": "block_0001",
+          "corner_index": 3,
+          "position": [
+            108.0,
+            100.0
+          ],
+          "radius_m": 12.0,
+          "arc_center": [
+            96.0,
+            88.0
+          ],
+          "adjacent_road_ids": [
+            "road_ns_002",
+            "road_we_002"
+          ],
+          "adjacent_road_classes": [
+            "secondary",
+            "primary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0004"
+        },
+        {
+          "block_id": "block_0002",
+          "corner_index": 0,
+          "position": [
+            20.0,
+            332.5
+          ],
+          "radius_m": 5.5,
+          "arc_center": [
+            25.5,
+            327.0
+          ],
+          "adjacent_road_ids": [
+            "road_we_003",
+            "road_ns_001"
+          ],
+          "adjacent_road_classes": [
+            "internal road",
+            "tree-lined avenue"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0005"
+        },
+        {
+          "block_id": "block_0002",
+          "corner_index": 1,
+          "position": [
+            20.0,
+            140.0
+          ],
+          "radius_m": 9.0,
+          "arc_center": [
+            29.0,
+            149.0
+          ],
+          "adjacent_road_ids": [
+            "road_ns_001",
+            "road_we_002"
+          ],
+          "adjacent_road_classes": [
+            "tree-lined avenue",
+            "primary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0006"
+        },
+        {
+          "block_id": "block_0002",
+          "corner_index": 2,
+          "position": [
+            108.0,
+            140.0
+          ],
+          "radius_m": 12.0,
+          "arc_center": [
+            96.0,
+            152.0
+          ],
+          "adjacent_road_ids": [
+            "road_we_002",
+            "road_ns_002"
+          ],
+          "adjacent_road_classes": [
+            "primary",
+            "secondary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0007"
+        },
+        {
+          "block_id": "block_0002",
+          "corner_index": 3,
+          "position": [
+            108.0,
+            332.5
+          ],
+          "radius_m": 7.0,
+          "arc_center": [
+            101.0,
+            325.5
+          ],
+          "adjacent_road_ids": [
+            "road_ns_002",
+            "road_we_003"
+          ],
+          "adjacent_road_classes": [
+            "secondary",
+            "internal road"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0008"
+        },
+        {
+          "block_id": "block_0003",
+          "corner_index": 0,
+          "position": [
+            132.0,
+            100.0
+          ],
+          "radius_m": 12.0,
+          "arc_center": [
+            144.0,
+            88.0
+          ],
+          "adjacent_road_ids": [
+            "road_we_002",
+            "road_ns_002"
+          ],
+          "adjacent_road_classes": [
+            "primary",
+            "secondary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0009"
+        },
+        {
+          "block_id": "block_0003",
+          "corner_index": 1,
+          "position": [
+            132.0,
+            7.5
+          ],
+          "radius_m": 9.0,
+          "arc_center": [
+            141.0,
+            16.5
+          ],
+          "adjacent_road_ids": [
+            "road_ns_002",
+            "road_we_001"
+          ],
+          "adjacent_road_classes": [
+            "secondary",
+            "local"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0010"
+        },
+        {
+          "block_id": "block_0003",
+          "corner_index": 2,
+          "position": [
+            310.0,
+            7.5
+          ],
+          "radius_m": 12.0,
+          "arc_center": [
+            298.0,
+            19.5
+          ],
+          "adjacent_road_ids": [
+            "road_we_001",
+            "road_ns_003"
+          ],
+          "adjacent_road_classes": [
+            "local",
+            "expressway"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0011"
+        },
+        {
+          "block_id": "block_0003",
+          "corner_index": 3,
+          "position": [
+            310.0,
+            100.0
+          ],
+          "radius_m": 15.0,
+          "arc_center": [
+            295.0,
+            85.0
+          ],
+          "adjacent_road_ids": [
+            "road_ns_003",
+            "road_we_002"
+          ],
+          "adjacent_road_classes": [
+            "expressway",
+            "primary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0012"
+        },
+        {
+          "block_id": "block_0004",
+          "corner_index": 0,
+          "position": [
+            132.0,
+            332.5
+          ],
+          "radius_m": 7.0,
+          "arc_center": [
+            139.0,
+            325.5
+          ],
+          "adjacent_road_ids": [
+            "road_we_003",
+            "road_ns_002"
+          ],
+          "adjacent_road_classes": [
+            "internal road",
+            "secondary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0013"
+        },
+        {
+          "block_id": "block_0004",
+          "corner_index": 1,
+          "position": [
+            132.0,
+            140.0
+          ],
+          "radius_m": 12.0,
+          "arc_center": [
+            144.0,
+            152.0
+          ],
+          "adjacent_road_ids": [
+            "road_ns_002",
+            "road_we_002"
+          ],
+          "adjacent_road_classes": [
+            "secondary",
+            "primary"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0014"
+        },
+        {
+          "block_id": "block_0004",
+          "corner_index": 2,
+          "position": [
+            310.0,
+            140.0
+          ],
+          "radius_m": 15.0,
+          "arc_center": [
+            295.0,
+            155.0
+          ],
+          "adjacent_road_ids": [
+            "road_we_002",
+            "road_ns_003"
+          ],
+          "adjacent_road_classes": [
+            "primary",
+            "expressway"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0015"
+        },
+        {
+          "block_id": "block_0004",
+          "corner_index": 3,
+          "position": [
+            310.0,
+            332.5
+          ],
+          "radius_m": 9.0,
+          "arc_center": [
+            301.0,
+            323.5
+          ],
+          "adjacent_road_ids": [
+            "road_ns_003",
+            "road_we_003"
+          ],
+          "adjacent_road_classes": [
+            "expressway",
+            "internal road"
+          ],
+          "arc_segments": 4,
+          "id": "corner_0016"
+        }
+      ],
+      "road_network": {
+        "nodes": [
+          {
+            "id": "node_0001",
+            "position": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "node_0002",
+            "position": [
+              0.0,
+              120.0
+            ]
+          },
+          {
+            "id": "node_0003",
+            "position": [
+              0.0,
+              340.0
+            ]
+          },
+          {
+            "id": "node_0004",
+            "position": [
+              120.0,
+              0.0
+            ]
+          },
+          {
+            "id": "node_0005",
+            "position": [
+              120.0,
+              120.0
+            ]
+          },
+          {
+            "id": "node_0006",
+            "position": [
+              120.0,
+              340.0
+            ]
+          },
+          {
+            "id": "node_0007",
+            "position": [
+              340.0,
+              0.0
+            ]
+          },
+          {
+            "id": "node_0008",
+            "position": [
+              340.0,
+              120.0
+            ]
+          },
+          {
+            "id": "node_0009",
+            "position": [
+              340.0,
+              340.0
+            ]
+          }
+        ],
+        "road_segments": [
+          {
+            "id": "road_segment_0001",
+            "road_id": "road_ns_001",
+            "road_class": "tree-lined avenue",
+            "width_m": 40.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 0,
+            "start_node_id": "node_0001",
+            "end_node_id": "node_0002",
+            "centerline": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                120.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0002",
+            "road_id": "road_ns_001",
+            "road_class": "tree-lined avenue",
+            "width_m": 40.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 1,
+            "start_node_id": "node_0002",
+            "end_node_id": "node_0003",
+            "centerline": [
+              [
+                0.0,
+                120.0
+              ],
+              [
+                0.0,
+                340.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0003",
+            "road_id": "road_ns_002",
+            "road_class": "secondary",
+            "width_m": 24.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 0,
+            "start_node_id": "node_0004",
+            "end_node_id": "node_0005",
+            "centerline": [
+              [
+                120.0,
+                0.0
+              ],
+              [
+                120.0,
+                120.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0004",
+            "road_id": "road_ns_002",
+            "road_class": "secondary",
+            "width_m": 24.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 1,
+            "start_node_id": "node_0005",
+            "end_node_id": "node_0006",
+            "centerline": [
+              [
+                120.0,
+                120.0
+              ],
+              [
+                120.0,
+                340.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0005",
+            "road_id": "road_ns_003",
+            "road_class": "expressway",
+            "width_m": 60.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 0,
+            "start_node_id": "node_0007",
+            "end_node_id": "node_0008",
+            "centerline": [
+              [
+                340.0,
+                0.0
+              ],
+              [
+                340.0,
+                120.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0006",
+            "road_id": "road_ns_003",
+            "road_class": "expressway",
+            "width_m": 60.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 1,
+            "start_node_id": "node_0008",
+            "end_node_id": "node_0009",
+            "centerline": [
+              [
+                340.0,
+                120.0
+              ],
+              [
+                340.0,
+                340.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0007",
+            "road_id": "road_we_001",
+            "road_class": "local",
+            "width_m": 15.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 0,
+            "start_node_id": "node_0001",
+            "end_node_id": "node_0004",
+            "centerline": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                120.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0008",
+            "road_id": "road_we_001",
+            "road_class": "local",
+            "width_m": 15.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 1,
+            "start_node_id": "node_0004",
+            "end_node_id": "node_0007",
+            "centerline": [
+              [
+                120.0,
+                0.0
+              ],
+              [
+                340.0,
+                0.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0009",
+            "road_id": "road_we_002",
+            "road_class": "primary",
+            "width_m": 40.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 0,
+            "start_node_id": "node_0002",
+            "end_node_id": "node_0005",
+            "centerline": [
+              [
+                0.0,
+                120.0
+              ],
+              [
+                120.0,
+                120.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0010",
+            "road_id": "road_we_002",
+            "road_class": "primary",
+            "width_m": 40.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 1,
+            "start_node_id": "node_0005",
+            "end_node_id": "node_0008",
+            "centerline": [
+              [
+                120.0,
+                120.0
+              ],
+              [
+                340.0,
+                120.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0011",
+            "road_id": "road_we_003",
+            "road_class": "internal road",
+            "width_m": 15.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 0,
+            "start_node_id": "node_0003",
+            "end_node_id": "node_0006",
+            "centerline": [
+              [
+                0.0,
+                340.0
+              ],
+              [
+                120.0,
+                340.0
+              ]
+            ]
+          },
+          {
+            "id": "road_segment_0012",
+            "road_id": "road_we_003",
+            "road_class": "internal road",
+            "width_m": 15.0,
+            "width_source": "input",
+            "source_segment_index": 0,
+            "part_index": 1,
+            "start_node_id": "node_0006",
+            "end_node_id": "node_0009",
+            "centerline": [
+              [
+                120.0,
+                340.0
+              ],
+              [
+                340.0,
+                340.0
+              ]
+            ]
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "id": "block_0001",
+          "polygon": [
+            [
+              29.0,
+              100.0
+            ],
+            [
+              25.555849,
+              99.314916
+            ],
+            [
+              22.636039,
+              97.363961
+            ],
+            [
+              20.685084,
+              94.444151
+            ],
+            [
+              20.0,
+              91.0
+            ],
+            [
+              20.0,
+              14.0
+            ],
+            [
+              20.494783,
+              11.512558
+            ],
+            [
+              21.903806,
+              9.403806
+            ],
+            [
+              24.012558,
+              7.994783
+            ],
+            [
+              26.5,
+              7.5
+            ],
+            [
+              99.0,
+              7.5
+            ],
+            [
+              102.444151,
+              8.185084
+            ],
+            [
+              105.363961,
+              10.136039
+            ],
+            [
+              107.314916,
+              13.055849
+            ],
+            [
+              108.0,
+              16.5
+            ],
+            [
+              108.0,
+              88.0
+            ],
+            [
+              107.086554,
+              92.592201
+            ],
+            [
+              104.485281,
+              96.485281
+            ],
+            [
+              100.592201,
+              99.086554
+            ],
+            [
+              96.0,
+              100.0
+            ],
+            [
+              29.0,
+              100.0
+            ]
+          ],
+          "area_sqm": 8058.289,
+          "boundary_road_segment_ids": [
+            "road_segment_0001",
+            "road_segment_0007",
+            "road_segment_0003",
+            "road_segment_0009"
+          ],
+          "road_centerline_polygon": [
+            [
+              0.0,
+              120.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              120.0,
+              0.0
+            ],
+            [
+              120.0,
+              120.0
+            ],
+            [
+              0.0,
+              120.0
+            ]
+          ],
+          "road_centerline_face_area_sqm": 14400.0,
+          "boundary_offset_source": "adjacent_road_half_width",
+          "boundary_metadata": [
+            {
+              "road_segment_id": "road_segment_0001",
+              "road_id": "road_ns_001",
+              "road_class": "tree-lined avenue",
+              "road_half_width_m": 20.0,
+              "road_width_offset_m": 20.0,
+              "straight_geometry": [
+                [
+                  20.0,
+                  91.0
+                ],
+                [
+                  20.0,
+                  14.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0007",
+              "road_id": "road_we_001",
+              "road_class": "local",
+              "road_half_width_m": 7.5,
+              "road_width_offset_m": 7.5,
+              "straight_geometry": [
+                [
+                  26.5,
+                  7.5
+                ],
+                [
+                  99.0,
+                  7.5
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0003",
+              "road_id": "road_ns_002",
+              "road_class": "secondary",
+              "road_half_width_m": 12.0,
+              "road_width_offset_m": 12.0,
+              "straight_geometry": [
+                [
+                  108.0,
+                  16.5
+                ],
+                [
+                  108.0,
+                  88.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0009",
+              "road_id": "road_we_002",
+              "road_class": "primary",
+              "road_half_width_m": 20.0,
+              "road_width_offset_m": 20.0,
+              "straight_geometry": [
+                [
+                  96.0,
+                  100.0
+                ],
+                [
+                  29.0,
+                  100.0
+                ]
+              ]
+            }
+          ],
+          "road_width_adjusted_polygon": [
+            [
+              20.0,
+              100.0
+            ],
+            [
+              20.0,
+              7.5
+            ],
+            [
+              108.0,
+              7.5
+            ],
+            [
+              108.0,
+              100.0
+            ],
+            [
+              20.0,
+              100.0
+            ]
+          ],
+          "corner_rounding_source": "embedded SpaceGen default_corner_radius_by_pair",
+          "corner_rounding_arc_segments": 4,
+          "corner_ids": [
+            "corner_0001",
+            "corner_0002",
+            "corner_0003",
+            "corner_0004"
+          ]
+        },
+        {
+          "id": "block_0002",
+          "polygon": [
+            [
+              25.5,
+              332.5
+            ],
+            [
+              23.395241,
+              332.081337
+            ],
+            [
+              21.610913,
+              330.889087
+            ],
+            [
+              20.418663,
+              329.104759
+            ],
+            [
+              20.0,
+              327.0
+            ],
+            [
+              20.0,
+              149.0
+            ],
+            [
+              20.685084,
+              145.555849
+            ],
+            [
+              22.636039,
+              142.636039
+            ],
+            [
+              25.555849,
+              140.685084
+            ],
+            [
+              29.0,
+              140.0
+            ],
+            [
+              96.0,
+              140.0
+            ],
+            [
+              100.592201,
+              140.913446
+            ],
+            [
+              104.485281,
+              143.514719
+            ],
+            [
+              107.086554,
+              147.407799
+            ],
+            [
+              108.0,
+              152.0
+            ],
+            [
+              108.0,
+              325.5
+            ],
+            [
+              107.467157,
+              328.178784
+            ],
+            [
+              105.949747,
+              330.449747
+            ],
+            [
+              103.678784,
+              331.967157
+            ],
+            [
+              101.0,
+              332.5
+            ],
+            [
+              25.5,
+              332.5
+            ]
+          ],
+          "area_sqm": 16868.613,
+          "boundary_road_segment_ids": [
+            "road_segment_0002",
+            "road_segment_0009",
+            "road_segment_0004",
+            "road_segment_0011"
+          ],
+          "road_centerline_polygon": [
+            [
+              0.0,
+              340.0
+            ],
+            [
+              0.0,
+              120.0
+            ],
+            [
+              120.0,
+              120.0
+            ],
+            [
+              120.0,
+              340.0
+            ],
+            [
+              0.0,
+              340.0
+            ]
+          ],
+          "road_centerline_face_area_sqm": 26400.0,
+          "boundary_offset_source": "adjacent_road_half_width",
+          "boundary_metadata": [
+            {
+              "road_segment_id": "road_segment_0002",
+              "road_id": "road_ns_001",
+              "road_class": "tree-lined avenue",
+              "road_half_width_m": 20.0,
+              "road_width_offset_m": 20.0,
+              "straight_geometry": [
+                [
+                  20.0,
+                  327.0
+                ],
+                [
+                  20.0,
+                  149.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0009",
+              "road_id": "road_we_002",
+              "road_class": "primary",
+              "road_half_width_m": 20.0,
+              "road_width_offset_m": 20.0,
+              "straight_geometry": [
+                [
+                  29.0,
+                  140.0
+                ],
+                [
+                  96.0,
+                  140.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0004",
+              "road_id": "road_ns_002",
+              "road_class": "secondary",
+              "road_half_width_m": 12.0,
+              "road_width_offset_m": 12.0,
+              "straight_geometry": [
+                [
+                  108.0,
+                  152.0
+                ],
+                [
+                  108.0,
+                  325.5
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0011",
+              "road_id": "road_we_003",
+              "road_class": "internal road",
+              "road_half_width_m": 7.5,
+              "road_width_offset_m": 7.5,
+              "straight_geometry": [
+                [
+                  101.0,
+                  332.5
+                ],
+                [
+                  25.5,
+                  332.5
+                ]
+              ]
+            }
+          ],
+          "road_width_adjusted_polygon": [
+            [
+              20.0,
+              332.5
+            ],
+            [
+              20.0,
+              140.0
+            ],
+            [
+              108.0,
+              140.0
+            ],
+            [
+              108.0,
+              332.5
+            ],
+            [
+              20.0,
+              332.5
+            ]
+          ],
+          "corner_rounding_source": "embedded SpaceGen default_corner_radius_by_pair",
+          "corner_rounding_arc_segments": 4,
+          "corner_ids": [
+            "corner_0005",
+            "corner_0006",
+            "corner_0007",
+            "corner_0008"
+          ]
+        },
+        {
+          "id": "block_0003",
+          "polygon": [
+            [
+              144.0,
+              100.0
+            ],
+            [
+              139.407799,
+              99.086554
+            ],
+            [
+              135.514719,
+              96.485281
+            ],
+            [
+              132.913446,
+              92.592201
+            ],
+            [
+              132.0,
+              88.0
+            ],
+            [
+              132.0,
+              16.5
+            ],
+            [
+              132.685084,
+              13.055849
+            ],
+            [
+              134.636039,
+              10.136039
+            ],
+            [
+              137.555849,
+              8.185084
+            ],
+            [
+              141.0,
+              7.5
+            ],
+            [
+              298.0,
+              7.5
+            ],
+            [
+              302.592201,
+              8.413446
+            ],
+            [
+              306.485281,
+              11.014719
+            ],
+            [
+              309.086554,
+              14.907799
+            ],
+            [
+              310.0,
+              19.5
+            ],
+            [
+              310.0,
+              85.0
+            ],
+            [
+              308.858193,
+              90.740251
+            ],
+            [
+              305.606602,
+              95.606602
+            ],
+            [
+              300.740251,
+              98.858193
+            ],
+            [
+              295.0,
+              100.0
+            ],
+            [
+              144.0,
+              100.0
+            ]
+          ],
+          "area_sqm": 16325.628,
+          "boundary_road_segment_ids": [
+            "road_segment_0003",
+            "road_segment_0008",
+            "road_segment_0005",
+            "road_segment_0010"
+          ],
+          "road_centerline_polygon": [
+            [
+              120.0,
+              120.0
+            ],
+            [
+              120.0,
+              0.0
+            ],
+            [
+              340.0,
+              0.0
+            ],
+            [
+              340.0,
+              120.0
+            ],
+            [
+              120.0,
+              120.0
+            ]
+          ],
+          "road_centerline_face_area_sqm": 26400.0,
+          "boundary_offset_source": "adjacent_road_half_width",
+          "boundary_metadata": [
+            {
+              "road_segment_id": "road_segment_0003",
+              "road_id": "road_ns_002",
+              "road_class": "secondary",
+              "road_half_width_m": 12.0,
+              "road_width_offset_m": 12.0,
+              "straight_geometry": [
+                [
+                  132.0,
+                  88.0
+                ],
+                [
+                  132.0,
+                  16.5
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0008",
+              "road_id": "road_we_001",
+              "road_class": "local",
+              "road_half_width_m": 7.5,
+              "road_width_offset_m": 7.5,
+              "straight_geometry": [
+                [
+                  141.0,
+                  7.5
+                ],
+                [
+                  298.0,
+                  7.5
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0005",
+              "road_id": "road_ns_003",
+              "road_class": "expressway",
+              "road_half_width_m": 30.0,
+              "road_width_offset_m": 30.0,
+              "straight_geometry": [
+                [
+                  310.0,
+                  19.5
+                ],
+                [
+                  310.0,
+                  85.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0010",
+              "road_id": "road_we_002",
+              "road_class": "primary",
+              "road_half_width_m": 20.0,
+              "road_width_offset_m": 20.0,
+              "straight_geometry": [
+                [
+                  295.0,
+                  100.0
+                ],
+                [
+                  144.0,
+                  100.0
+                ]
+              ]
+            }
+          ],
+          "road_width_adjusted_polygon": [
+            [
+              132.0,
+              100.0
+            ],
+            [
+              132.0,
+              7.5
+            ],
+            [
+              310.0,
+              7.5
+            ],
+            [
+              310.0,
+              100.0
+            ],
+            [
+              132.0,
+              100.0
+            ]
+          ],
+          "corner_rounding_source": "embedded SpaceGen default_corner_radius_by_pair",
+          "corner_rounding_arc_segments": 4,
+          "corner_ids": [
+            "corner_0009",
+            "corner_0010",
+            "corner_0011",
+            "corner_0012"
+          ]
+        },
+        {
+          "id": "block_0004",
+          "polygon": [
+            [
+              139.0,
+              332.5
+            ],
+            [
+              136.321216,
+              331.967157
+            ],
+            [
+              134.050253,
+              330.449747
+            ],
+            [
+              132.532843,
+              328.178784
+            ],
+            [
+              132.0,
+              325.5
+            ],
+            [
+              132.0,
+              152.0
+            ],
+            [
+              132.913446,
+              147.407799
+            ],
+            [
+              135.514719,
+              143.514719
+            ],
+            [
+              139.407799,
+              140.913446
+            ],
+            [
+              144.0,
+              140.0
+            ],
+            [
+              295.0,
+              140.0
+            ],
+            [
+              300.740251,
+              141.141807
+            ],
+            [
+              305.606602,
+              144.393398
+            ],
+            [
+              308.858193,
+              149.259749
+            ],
+            [
+              310.0,
+              155.0
+            ],
+            [
+              310.0,
+              323.5
+            ],
+            [
+              309.314916,
+              326.944151
+            ],
+            [
+              307.363961,
+              329.863961
+            ],
+            [
+              304.444151,
+              331.814916
+            ],
+            [
+              301.0,
+              332.5
+            ],
+            [
+              139.0,
+              332.5
+            ]
+          ],
+          "area_sqm": 34147.918,
+          "boundary_road_segment_ids": [
+            "road_segment_0004",
+            "road_segment_0010",
+            "road_segment_0006",
+            "road_segment_0012"
+          ],
+          "road_centerline_polygon": [
+            [
+              120.0,
+              340.0
+            ],
+            [
+              120.0,
+              120.0
+            ],
+            [
+              340.0,
+              120.0
+            ],
+            [
+              340.0,
+              340.0
+            ],
+            [
+              120.0,
+              340.0
+            ]
+          ],
+          "road_centerline_face_area_sqm": 48400.0,
+          "boundary_offset_source": "adjacent_road_half_width",
+          "boundary_metadata": [
+            {
+              "road_segment_id": "road_segment_0004",
+              "road_id": "road_ns_002",
+              "road_class": "secondary",
+              "road_half_width_m": 12.0,
+              "road_width_offset_m": 12.0,
+              "straight_geometry": [
+                [
+                  132.0,
+                  325.5
+                ],
+                [
+                  132.0,
+                  152.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0010",
+              "road_id": "road_we_002",
+              "road_class": "primary",
+              "road_half_width_m": 20.0,
+              "road_width_offset_m": 20.0,
+              "straight_geometry": [
+                [
+                  144.0,
+                  140.0
+                ],
+                [
+                  295.0,
+                  140.0
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0006",
+              "road_id": "road_ns_003",
+              "road_class": "expressway",
+              "road_half_width_m": 30.0,
+              "road_width_offset_m": 30.0,
+              "straight_geometry": [
+                [
+                  310.0,
+                  155.0
+                ],
+                [
+                  310.0,
+                  323.5
+                ]
+              ]
+            },
+            {
+              "road_segment_id": "road_segment_0012",
+              "road_id": "road_we_003",
+              "road_class": "internal road",
+              "road_half_width_m": 7.5,
+              "road_width_offset_m": 7.5,
+              "straight_geometry": [
+                [
+                  301.0,
+                  332.5
+                ],
+                [
+                  139.0,
+                  332.5
+                ]
+              ]
+            }
+          ],
+          "road_width_adjusted_polygon": [
+            [
+              132.0,
+              332.5
+            ],
+            [
+              132.0,
+              140.0
+            ],
+            [
+              310.0,
+              140.0
+            ],
+            [
+              310.0,
+              332.5
+            ],
+            [
+              132.0,
+              332.5
+            ]
+          ],
+          "corner_rounding_source": "embedded SpaceGen default_corner_radius_by_pair",
+          "corner_rounding_arc_segments": 4,
+          "corner_ids": [
+            "corner_0013",
+            "corner_0014",
+            "corner_0015",
+            "corner_0016"
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "id": "zone_0001",
+          "block_id": "block_0001",
+          "polygon": [
+            [
+              29.0,
+              100.0
+            ],
+            [
+              25.555849,
+              99.314916
+            ],
+            [
+              22.636039,
+              97.363961
+            ],
+            [
+              20.685084,
+              94.444151
+            ],
+            [
+              20.0,
+              91.0
+            ],
+            [
+              20.0,
+              14.0
+            ],
+            [
+              20.494783,
+              11.512558
+            ],
+            [
+              21.903806,
+              9.403806
+            ],
+            [
+              24.012558,
+              7.994783
+            ],
+            [
+              26.5,
+              7.5
+            ],
+            [
+              99.0,
+              7.5
+            ],
+            [
+              102.444151,
+              8.185084
+            ],
+            [
+              105.363961,
+              10.136039
+            ],
+            [
+              107.314916,
+              13.055849
+            ],
+            [
+              108.0,
+              16.5
+            ],
+            [
+              108.0,
+              88.0
+            ],
+            [
+              107.086554,
+              92.592201
+            ],
+            [
+              104.485281,
+              96.485281
+            ],
+            [
+              100.592201,
+              99.086554
+            ],
+            [
+              96.0,
+              100.0
+            ],
+            [
+              29.0,
+              100.0
+            ]
+          ],
+          "zone_type": "block",
+          "land_use_constraint": null
+        },
+        {
+          "id": "zone_0002",
+          "block_id": "block_0002",
+          "polygon": [
+            [
+              25.5,
+              332.5
+            ],
+            [
+              23.395241,
+              332.081337
+            ],
+            [
+              21.610913,
+              330.889087
+            ],
+            [
+              20.418663,
+              329.104759
+            ],
+            [
+              20.0,
+              327.0
+            ],
+            [
+              20.0,
+              149.0
+            ],
+            [
+              20.685084,
+              145.555849
+            ],
+            [
+              22.636039,
+              142.636039
+            ],
+            [
+              25.555849,
+              140.685084
+            ],
+            [
+              29.0,
+              140.0
+            ],
+            [
+              96.0,
+              140.0
+            ],
+            [
+              100.592201,
+              140.913446
+            ],
+            [
+              104.485281,
+              143.514719
+            ],
+            [
+              107.086554,
+              147.407799
+            ],
+            [
+              108.0,
+              152.0
+            ],
+            [
+              108.0,
+              325.5
+            ],
+            [
+              107.467157,
+              328.178784
+            ],
+            [
+              105.949747,
+              330.449747
+            ],
+            [
+              103.678784,
+              331.967157
+            ],
+            [
+              101.0,
+              332.5
+            ],
+            [
+              25.5,
+              332.5
+            ]
+          ],
+          "zone_type": "block",
+          "land_use_constraint": null
+        },
+        {
+          "id": "zone_0003",
+          "block_id": "block_0003",
+          "polygon": [
+            [
+              144.0,
+              100.0
+            ],
+            [
+              139.407799,
+              99.086554
+            ],
+            [
+              135.514719,
+              96.485281
+            ],
+            [
+              132.913446,
+              92.592201
+            ],
+            [
+              132.0,
+              88.0
+            ],
+            [
+              132.0,
+              16.5
+            ],
+            [
+              132.685084,
+              13.055849
+            ],
+            [
+              134.636039,
+              10.136039
+            ],
+            [
+              137.555849,
+              8.185084
+            ],
+            [
+              141.0,
+              7.5
+            ],
+            [
+              298.0,
+              7.5
+            ],
+            [
+              302.592201,
+              8.413446
+            ],
+            [
+              306.485281,
+              11.014719
+            ],
+            [
+              309.086554,
+              14.907799
+            ],
+            [
+              310.0,
+              19.5
+            ],
+            [
+              310.0,
+              85.0
+            ],
+            [
+              308.858193,
+              90.740251
+            ],
+            [
+              305.606602,
+              95.606602
+            ],
+            [
+              300.740251,
+              98.858193
+            ],
+            [
+              295.0,
+              100.0
+            ],
+            [
+              144.0,
+              100.0
+            ]
+          ],
+          "zone_type": "block",
+          "land_use_constraint": null
+        },
+        {
+          "id": "zone_0004",
+          "block_id": "block_0004",
+          "polygon": [
+            [
+              139.0,
+              332.5
+            ],
+            [
+              136.321216,
+              331.967157
+            ],
+            [
+              134.050253,
+              330.449747
+            ],
+            [
+              132.532843,
+              328.178784
+            ],
+            [
+              132.0,
+              325.5
+            ],
+            [
+              132.0,
+              152.0
+            ],
+            [
+              132.913446,
+              147.407799
+            ],
+            [
+              135.514719,
+              143.514719
+            ],
+            [
+              139.407799,
+              140.913446
+            ],
+            [
+              144.0,
+              140.0
+            ],
+            [
+              295.0,
+              140.0
+            ],
+            [
+              300.740251,
+              141.141807
+            ],
+            [
+              305.606602,
+              144.393398
+            ],
+            [
+              308.858193,
+              149.259749
+            ],
+            [
+              310.0,
+              155.0
+            ],
+            [
+              310.0,
+              323.5
+            ],
+            [
+              309.314916,
+              326.944151
+            ],
+            [
+              307.363961,
+              329.863961
+            ],
+            [
+              304.444151,
+              331.814916
+            ],
+            [
+              301.0,
+              332.5
+            ],
+            [
+              139.0,
+              332.5
+            ]
+          ],
+          "zone_type": "block",
+          "land_use_constraint": null
+        }
+      ],
+      "segment_list": [
+        {
+          "id": "boundary_block_0001_01",
+          "zone_id": "zone_0001",
+          "geometry": [
+            [
+              20.0,
+              91.0
+            ],
+            [
+              20.0,
+              14.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0001",
+          "adjacent_road_id": "road_ns_001",
+          "road_class": "tree-lined avenue",
+          "road_half_width_m": 20.0,
+          "road_width_offset_m": 20.0
+        },
+        {
+          "id": "boundary_block_0001_02",
+          "zone_id": "zone_0001",
+          "geometry": [
+            [
+              26.5,
+              7.5
+            ],
+            [
+              99.0,
+              7.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0007",
+          "adjacent_road_id": "road_we_001",
+          "road_class": "local",
+          "road_half_width_m": 7.5,
+          "road_width_offset_m": 7.5
+        },
+        {
+          "id": "boundary_block_0001_03",
+          "zone_id": "zone_0001",
+          "geometry": [
+            [
+              108.0,
+              16.5
+            ],
+            [
+              108.0,
+              88.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0003",
+          "adjacent_road_id": "road_ns_002",
+          "road_class": "secondary",
+          "road_half_width_m": 12.0,
+          "road_width_offset_m": 12.0
+        },
+        {
+          "id": "boundary_block_0001_04",
+          "zone_id": "zone_0001",
+          "geometry": [
+            [
+              96.0,
+              100.0
+            ],
+            [
+              29.0,
+              100.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0009",
+          "adjacent_road_id": "road_we_002",
+          "road_class": "primary",
+          "road_half_width_m": 20.0,
+          "road_width_offset_m": 20.0
+        },
+        {
+          "id": "boundary_block_0002_01",
+          "zone_id": "zone_0002",
+          "geometry": [
+            [
+              20.0,
+              327.0
+            ],
+            [
+              20.0,
+              149.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0002",
+          "adjacent_road_id": "road_ns_001",
+          "road_class": "tree-lined avenue",
+          "road_half_width_m": 20.0,
+          "road_width_offset_m": 20.0
+        },
+        {
+          "id": "boundary_block_0002_02",
+          "zone_id": "zone_0002",
+          "geometry": [
+            [
+              29.0,
+              140.0
+            ],
+            [
+              96.0,
+              140.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0009",
+          "adjacent_road_id": "road_we_002",
+          "road_class": "primary",
+          "road_half_width_m": 20.0,
+          "road_width_offset_m": 20.0
+        },
+        {
+          "id": "boundary_block_0002_03",
+          "zone_id": "zone_0002",
+          "geometry": [
+            [
+              108.0,
+              152.0
+            ],
+            [
+              108.0,
+              325.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0004",
+          "adjacent_road_id": "road_ns_002",
+          "road_class": "secondary",
+          "road_half_width_m": 12.0,
+          "road_width_offset_m": 12.0
+        },
+        {
+          "id": "boundary_block_0002_04",
+          "zone_id": "zone_0002",
+          "geometry": [
+            [
+              101.0,
+              332.5
+            ],
+            [
+              25.5,
+              332.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0011",
+          "adjacent_road_id": "road_we_003",
+          "road_class": "internal road",
+          "road_half_width_m": 7.5,
+          "road_width_offset_m": 7.5
+        },
+        {
+          "id": "boundary_block_0003_01",
+          "zone_id": "zone_0003",
+          "geometry": [
+            [
+              132.0,
+              88.0
+            ],
+            [
+              132.0,
+              16.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0003",
+          "adjacent_road_id": "road_ns_002",
+          "road_class": "secondary",
+          "road_half_width_m": 12.0,
+          "road_width_offset_m": 12.0
+        },
+        {
+          "id": "boundary_block_0003_02",
+          "zone_id": "zone_0003",
+          "geometry": [
+            [
+              141.0,
+              7.5
+            ],
+            [
+              298.0,
+              7.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0008",
+          "adjacent_road_id": "road_we_001",
+          "road_class": "local",
+          "road_half_width_m": 7.5,
+          "road_width_offset_m": 7.5
+        },
+        {
+          "id": "boundary_block_0003_03",
+          "zone_id": "zone_0003",
+          "geometry": [
+            [
+              310.0,
+              19.5
+            ],
+            [
+              310.0,
+              85.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0005",
+          "adjacent_road_id": "road_ns_003",
+          "road_class": "expressway",
+          "road_half_width_m": 30.0,
+          "road_width_offset_m": 30.0
+        },
+        {
+          "id": "boundary_block_0003_04",
+          "zone_id": "zone_0003",
+          "geometry": [
+            [
+              295.0,
+              100.0
+            ],
+            [
+              144.0,
+              100.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0010",
+          "adjacent_road_id": "road_we_002",
+          "road_class": "primary",
+          "road_half_width_m": 20.0,
+          "road_width_offset_m": 20.0
+        },
+        {
+          "id": "boundary_block_0004_01",
+          "zone_id": "zone_0004",
+          "geometry": [
+            [
+              132.0,
+              325.5
+            ],
+            [
+              132.0,
+              152.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0004",
+          "adjacent_road_id": "road_ns_002",
+          "road_class": "secondary",
+          "road_half_width_m": 12.0,
+          "road_width_offset_m": 12.0
+        },
+        {
+          "id": "boundary_block_0004_02",
+          "zone_id": "zone_0004",
+          "geometry": [
+            [
+              144.0,
+              140.0
+            ],
+            [
+              295.0,
+              140.0
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0010",
+          "adjacent_road_id": "road_we_002",
+          "road_class": "primary",
+          "road_half_width_m": 20.0,
+          "road_width_offset_m": 20.0
+        },
+        {
+          "id": "boundary_block_0004_03",
+          "zone_id": "zone_0004",
+          "geometry": [
+            [
+              310.0,
+              155.0
+            ],
+            [
+              310.0,
+              323.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0006",
+          "adjacent_road_id": "road_ns_003",
+          "road_class": "expressway",
+          "road_half_width_m": 30.0,
+          "road_width_offset_m": 30.0
+        },
+        {
+          "id": "boundary_block_0004_04",
+          "zone_id": "zone_0004",
+          "geometry": [
+            [
+              301.0,
+              332.5
+            ],
+            [
+              139.0,
+              332.5
+            ]
+          ],
+          "segment_type": "street_boundary",
+          "adjacent_road_segment_id": "road_segment_0012",
+          "adjacent_road_id": "road_we_003",
+          "road_class": "internal road",
+          "road_half_width_m": 7.5,
+          "road_width_offset_m": 7.5
+        }
+      ]
+    }
+  },
+  "validation": {
+    "block_generator": {
+      "status": "valid",
+      "intersection_tolerance_m": 0.1,
+      "min_block_area_sqm": 1.0,
+      "road_count": 6,
+      "intersection_count": 9,
+      "corner_count": 16,
+      "block_count": 4
+    }
+  }
+}

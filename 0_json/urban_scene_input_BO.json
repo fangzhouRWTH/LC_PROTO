@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0.0",
+  "scene_info": {
+    "scene_id": "grid_3x3_development_BO",
+    "scene_name": "3x3 B O/I/II/L footprint prototype fixture",
+    "coordinate_system": "local_xy_up_z",
+    "unit": "meter",
+    "random_seed": 42
+  },
+  "inputs": {
+    "roads": [
+      {
+        "id": "road_ns_001",
+        "name": "NS-1",
+        "road_class": "tree-lined avenue",
+        "width_m": 40.0,
+        "centerline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "id": "road_ns_002",
+        "name": "NS-2",
+        "road_class": "secondary",
+        "width_m": 24.0,
+        "centerline": [
+          [
+            120.0,
+            0.0
+          ],
+          [
+            120.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "id": "road_ns_003",
+        "name": "NS-3",
+        "road_class": "expressway",
+        "width_m": 60.0,
+        "centerline": [
+          [
+            340.0,
+            0.0
+          ],
+          [
+            340.0,
+            340.0
+          ]
+        ]
+      },
+      {
+        "id": "road_we_001",
+        "name": "WE-1",
+        "road_class": "local",
+        "width_m": 15.0,
+        "centerline": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            340.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "id": "road_we_002",
+        "name": "WE-2",
+        "road_class": "primary",
+        "width_m": 40.0,
+        "centerline": [
+          [
+            0.0,
+            120.0
+          ],
+          [
+            340.0,
+            120.0
+          ]
+        ]
+      },
+      {
+        "id": "road_we_003",
+        "name": "WE-3",
+        "road_class": "internal road",
+        "width_m": 15.0,
+        "centerline": [
+          [
+            0.0,
+            340.0
+          ],
+          [
+            340.0,
+            340.0
+          ]
+        ]
+      }
+    ],
+    "transit_nodes": [
+      {
+        "id": "metro_001",
+        "type": "metro",
+        "position": [
+          115.0,
+          115.0
+        ]
+      },
+      {
+        "id": "bus_001",
+        "type": "bus",
+        "position": [
+          332.0,
+          120.0
+        ]
+      }
+    ],
+    "planning_controls": {
+      "parcel_controls": [
+        {
+          "id": "parcel_control_01",
+          "match_position": [
+            60.0,
+            60.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "O_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 8.0,
+            "secondary_frontage": 5.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 4.0,
+          "height_max_m": 80.0
+        },
+        {
+          "id": "parcel_control_02",
+          "match_position": [
+            230.0,
+            60.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "I_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 8.0,
+            "secondary_frontage": 5.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 4.0,
+          "height_max_m": 80.0
+        },
+        {
+          "id": "parcel_control_03",
+          "match_position": [
+            60.0,
+            230.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "II_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 8.0,
+            "secondary_frontage": 5.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 3.5,
+          "height_max_m": 100.0
+        },
+        {
+          "id": "parcel_control_04",
+          "match_position": [
+            230.0,
+            230.0
+          ],
+          "land_use": "B",
+          "footprint_prototype_mode": "L_shape",
+          "podium_depth_m": 24,
+          "corner_treatment_modes": {
+            "transit_corner": "random_50_50",
+            "open_plaza_corner": "random_50_50"
+          },
+          "setbacks_m": {
+            "primary_frontage": 6.0,
+            "secondary_frontage": 4.0,
+            "back_frontage": 3.0
+          },
+          "building_density_max": 0.65,
+          "far_max": 2.8,
+          "height_max_m": 40.0
+        }
+      ]
+    },
+    "urban_design_elements": [
+      {
+        "id": "arcade_001",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              0,
+              140.0
+            ],
+            [
+              108.0,
+              140.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "south_upper_left_block",
+          "orientation": "EW",
+          "notes": "EW arcade on south side of upper-left block"
+        }
+      },
+      {
+        "id": "arcade_002",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              132.0,
+              140.0
+            ],
+            [
+              310.0,
+              140.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "south_upper_right_block",
+          "orientation": "EW",
+          "notes": "EW arcade on south side of upper-right block"
+        }
+      },
+      {
+        "id": "arcade_003",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              108.0,
+              120.0
+            ],
+            [
+              108.0,
+              296.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "east_upper_left_block",
+          "orientation": "NS",
+          "notes": "NS arcade on east-facing edge of upper-left block"
+        }
+      },
+      {
+        "id": "arcade_004",
+        "type": "arcade",
+        "geometry": {
+          "type": "Polyline2D",
+          "points": [
+            [
+              132.0,
+              120.0
+            ],
+            [
+              132.0,
+              296.0
+            ]
+          ]
+        },
+        "attributes": {
+          "level": 1,
+          "clear_height_m": 6.0,
+          "side": "west_upper_right_block",
+          "orientation": "NS",
+          "notes": "NS arcade on west-facing edge of upper-right block"
+        }
+      },
+      {
+        "id": "public_passage_access_001",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            108.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "east",
+          "block_hint": "upper_left",
+          "pair_group": "upper_left_passage_pair",
+          "notes": "midpoint of east-facing edge in upper-left block"
+        }
+      },
+      {
+        "id": "public_passage_access_002",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            132.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "west",
+          "block_hint": "upper_right",
+          "pair_group": "upper_right_passage_pair",
+          "notes": "midpoint of west-facing edge in upper-right block"
+        }
+      },
+      {
+        "id": "public_passage_access_003",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            12.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "west",
+          "block_hint": "upper_left",
+          "pair_group": "upper_left_passage_pair",
+          "notes": "paired midpoint of west-facing edge in upper-left block"
+        }
+      },
+      {
+        "id": "public_passage_access_004",
+        "type": "public_passage_access",
+        "geometry": {
+          "type": "Point2D",
+          "coordinates": [
+            310.0,
+            236.0
+          ]
+        },
+        "attributes": {
+          "facing_direction": "east",
+          "block_hint": "upper_right",
+          "pair_group": "upper_right_passage_pair",
+          "notes": "paired midpoint of east-facing edge in upper-right block"
+        }
+      }
+    ],
+    "static_asset_catalog": [
+      {
+        "candidate_id": "street_light",
+        "name": "street_light",
+        "asset_url": "assets/static/street_light.glb",
+        "footprint_size_m": [
+          0.6,
+          0.6
+        ],
+        "applicable_public_space_types": [
+          "city_street_roofless",
+          "city_yard_roofless"
+        ],
+        "preferred_zone": "boundary",
+        "probability": 1.0,
+        "max_count": 99,
+        "semantic_tags": [
+          "obstacle",
+          "street_furniture"
+        ],
+        "clearance_m": 0.5
+      },
+      {
+        "candidate_id": "seat_group",
+        "name": "seat_group",
+        "asset_url": "assets/static/seat_group.glb",
+        "footprint_size_m": [
+          2.0,
+          1.2
+        ],
+        "applicable_public_space_types": [
+          "city_yard_roof",
+          "city_yard_roofless"
+        ],
+        "preferred_zone": "static",
+        "probability": 0.5,
+        "max_count": 8,
+        "semantic_tags": [
+          "obstacle",
+          "seating"
+        ],
+        "clearance_m": 0.8
+      }
+    ],
+    "dynamic_asset_catalog": [],
+    "store_asset_catalog": [],
+    "generation_options": {
+      "enabled_modules": [
+        "block_zone_generator",
+        "block_zone_adjustment",
+        "building_generator",
+        "walkable_generator",
+        "static_asset_generator",
+        "dynamic_asset_generator",
+        "street_scape_generator",
+        "building_entrance_generator",
+        "building_facade_generator"
+      ],
+      "intersection_tolerance_m": 0.1,
+      "output_formats": [
+        "json"
+      ]
+    }
+  }
+}
