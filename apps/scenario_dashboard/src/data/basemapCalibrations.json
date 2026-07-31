@@ -1,0 +1,22 @@
+{
+  "block_0_mock": {
+    "offsetX": 0,
+    "offsetY": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "rotationDeg": 0,
+    "opacity": 0.42,
+    "flipX": false,
+    "flipY": false
+  },
+  "block_01_test": {
+    "offsetX": 0,
+    "offsetY": 0,
+    "scaleX": 1,
+    "scaleY": 1,
+    "rotationDeg": 0,
+    "opacity": 0.62,
+    "flipX": true,
+    "flipY": false
+  }
+}

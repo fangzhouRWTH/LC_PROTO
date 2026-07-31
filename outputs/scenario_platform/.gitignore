@@ -1,0 +1,15 @@
+# Large generated scene intermediates.
+*.blend
+
+# Superseded block_0 basemap experiments; keep the PNG used by the dashboard.
+block_0/blender_plan_ground_from_blend.png
+block_0/section_basemap_*.html
+block_0/section_basemap_*.json
+
+# Duplicate block_01 aliases; keep preview, sampling, and coverage catalogs.
+block_01/training_catalog_go2_from_usd.json
+block_01/training_catalog_go2_from_usd_max4.json
+
+# Earlier minimal-block exports superseded by the USD-derived catalog.
+minimal_block/training_catalog_go2.json
+minimal_block/training_catalog_viewer.html

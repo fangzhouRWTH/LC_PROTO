@@ -1,0 +1,410 @@
+{
+  "scene_usd": "/home/sstormw-crc/LeapsCora/LC_PROTO/assets/blocks/test/block_01.usd",
+  "summary": {
+    "region_count": 0,
+    "supported_region_count": 0,
+    "unknown_label_count": 0,
+    "non_quad_region_count": 0,
+    "region_named_prim_count": 19,
+    "supported_region_named_prim_count": 19,
+    "unsupported_region_named_prim_count": 0,
+    "non_quad_region_named_prim_count": 11,
+    "simworld_attr_prim_count": 0,
+    "by_label": {},
+    "by_inferred_label_from_name": {
+      "arcade_street": 1,
+      "corridor_walkway": 1,
+      "covered_street": 1,
+      "entrance": 3,
+      "indoor_area": 2,
+      "open_street": 1,
+      "outdoor_area": 3,
+      "plaza": 1,
+      "stairs_area": 6
+    }
+  },
+  "regions": [],
+  "simworld_attrs": [],
+  "region_named_prims": [
+    {
+      "prim_path": "/root/region_corridor_walkway_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "corridor_walkway",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_corridor_walkway_001/Plane_062",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        40.4373,
+        -87.0469,
+        7.65
+      ],
+      "bbox_max": [
+        74.3972,
+        -83.1052,
+        8.2976
+      ]
+    },
+    {
+      "prim_path": "/root/region_indoor_area_002",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "indoor_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_indoor_area_002/Plane_044",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        92.9141,
+        -137.1331,
+        0.5
+      ],
+      "bbox_max": [
+        130.652,
+        -129.0967,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_stairs_area_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "stairs_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_stairs_area_001/Plane_018",
+      "point_count": 28,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        76.1531,
+        -30.6117,
+        -7.5135
+      ],
+      "bbox_max": [
+        91.4031,
+        -24.4638,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_stairs_area_006",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "stairs_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_stairs_area_006/Plane_004",
+      "point_count": 12,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        78.1235,
+        -88.8765,
+        0.5
+      ],
+      "bbox_max": [
+        92.9579,
+        -88.2532,
+        7.65
+      ]
+    },
+    {
+      "prim_path": "/root/region_stairs_area_005",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "stairs_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_stairs_area_005/Plane_045",
+      "point_count": 12,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        118.212,
+        -77.9055,
+        0.5
+      ],
+      "bbox_max": [
+        118.8354,
+        -61.7606,
+        7.65
+      ]
+    },
+    {
+      "prim_path": "/root/region_entrance_002",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "entrance",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_entrance_002/Plane_036",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        104.1414,
+        -139.2938,
+        0.5
+      ],
+      "bbox_max": [
+        106.3047,
+        -137.1331,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_outdoor_area_002",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "outdoor_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_outdoor_area_002/Plane_046",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        104.1414,
+        -140.624,
+        0.5
+      ],
+      "bbox_max": [
+        106.3047,
+        -139.2938,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_open_street_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "open_street",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_open_street_001/Plane_017",
+      "point_count": 12,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        68.9198,
+        -144.9069,
+        0.5
+      ],
+      "bbox_max": [
+        148.6117,
+        -29.2023,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_entrance_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "entrance",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_entrance_001/Plane_037",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        95.0824,
+        -139.2938,
+        0.5
+      ],
+      "bbox_max": [
+        97.2458,
+        -137.1331,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_covered_street_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "covered_street",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_covered_street_001/Plane_028",
+      "point_count": 28,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        73.4493,
+        -94.3362,
+        0.5
+      ],
+      "bbox_max": [
+        141.6227,
+        -56.3375,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_outdoor_area_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "outdoor_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_outdoor_area_001/Plane_048",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        95.0824,
+        -140.624,
+        0.5
+      ],
+      "bbox_max": [
+        97.2458,
+        -139.2938,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_plaza_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "plaza",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_plaza_001/Plane_016",
+      "point_count": 20,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        73.4493,
+        -50.7834,
+        0.5
+      ],
+      "bbox_max": [
+        146.0168,
+        -24.2172,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_outdoor_area_003",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "outdoor_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_outdoor_area_003/Plane_051",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        119.0924,
+        -140.624,
+        0.5
+      ],
+      "bbox_max": [
+        121.2557,
+        -139.2938,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_stairs_area_003",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "stairs_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_stairs_area_003/Plane_034",
+      "point_count": 28,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        133.2491,
+        -41.8652,
+        -6.3412
+      ],
+      "bbox_max": [
+        148.4991,
+        -38.3587,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_stairs_area_002",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "stairs_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_stairs_area_002/Plane_027",
+      "point_count": 12,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        130.0639,
+        -27.8469,
+        -7.525
+      ],
+      "bbox_max": [
+        145.3141,
+        -24.2172,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_entrance_003",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "entrance",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_entrance_003/Plane_038",
+      "point_count": 4,
+      "non_quad_mesh": false,
+      "bbox_min": [
+        119.0924,
+        -139.2938,
+        0.5
+      ],
+      "bbox_max": [
+        121.2557,
+        -137.1331,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_indoor_area_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "indoor_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_indoor_area_001/Plane_055",
+      "point_count": 28,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        74.3972,
+        -89.8765,
+        7.65
+      ],
+      "bbox_max": [
+        127.1772,
+        -77.9055,
+        7.65
+      ]
+    },
+    {
+      "prim_path": "/root/region_arcade_street_001",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "arcade_street",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_arcade_street_001/Plane_035",
+      "point_count": 8,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        73.4493,
+        -140.624,
+        0.5
+      ],
+      "bbox_max": [
+        144.1263,
+        -50.7834,
+        0.5
+      ]
+    },
+    {
+      "prim_path": "/root/region_stairs_area_004",
+      "type": "Xform",
+      "attrs": {},
+      "inferred_label_from_name": "stairs_area",
+      "supported_inferred_label": true,
+      "mesh_path": "/root/region_stairs_area_004/Plane_042",
+      "point_count": 12,
+      "non_quad_mesh": true,
+      "bbox_min": [
+        127.1772,
+        -88.7955,
+        0.5
+      ],
+      "bbox_max": [
+        141.6227,
+        -88.1722,
+        7.65
+      ]
+    }
+  ]
+}

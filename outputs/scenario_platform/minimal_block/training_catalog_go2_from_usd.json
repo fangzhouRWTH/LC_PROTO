@@ -1,0 +1,3622 @@
+{
+  "schema_version": "simworld.training_catalog.v0",
+  "robot_type": "GO2",
+  "block_id": "Block_Test_Minimal",
+  "source_scene_usd": "/home/sstormw-crc/LeapsCora/LC_PROTO/outputs/scenario_platform/minimal_block/minimal_training_block.usd",
+  "generator": {
+    "name": "scripts/generate_training_catalog_from_usd.py",
+    "version": "0.2.0",
+    "assumptions": [
+      "Only simworld:region_label is required.",
+      "Atomic endpoints are inferred from region bbox edges or height extremes.",
+      "Multi-region paths are enumerated from inferred same-level or vertical-connector adjacency.",
+      "This V0 catalog is a navigation-task inventory, not a navmesh pathfinder."
+    ],
+    "parameters": {
+      "max_graph_regions": 6,
+      "xy_adjacency_tolerance_m": 0.25,
+      "flat_z_tolerance_m": 0.35
+    },
+    "warnings": [
+      "Skipped indoor_outdoor_transition outdoor_area_01->indoor_area_01: no connected region path."
+    ]
+  },
+  "summary": {
+    "total": 56,
+    "region_count": 8,
+    "by_task_family": {
+      "composite_navigation": 42,
+      "plaza_traversal": 4,
+      "stairs_traversal": 2,
+      "street_traversal": 8
+    },
+    "by_task_subtype": {
+      "arcade_street": 2,
+      "arcade_street_to_covered_street": 1,
+      "arcade_street_to_plaza": 1,
+      "arcade_street_to_plaza_to_open_street": 1,
+      "arcade_street_to_plaza_to_stairs_area": 1,
+      "arcade_street_to_plaza_to_stairs_area_to_corridor_walkway": 1,
+      "arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area": 1,
+      "corridor_walkway": 2,
+      "corridor_walkway_to_indoor_area": 1,
+      "corridor_walkway_to_stairs_area": 1,
+      "corridor_walkway_to_stairs_area_to_plaza": 1,
+      "corridor_walkway_to_stairs_area_to_plaza_to_arcade_street": 1,
+      "corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_to_covered_street": 1,
+      "corridor_walkway_to_stairs_area_to_plaza_to_open_street": 1,
+      "covered_street": 2,
+      "covered_street_to_arcade_street": 1,
+      "covered_street_to_arcade_street_to_plaza": 1,
+      "covered_street_to_arcade_street_to_plaza_to_open_street": 1,
+      "covered_street_to_arcade_street_to_plaza_to_stairs_area": 1,
+      "covered_street_to_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway": 1,
+      "covered_street_to_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area": 1,
+      "downstairs": 1,
+      "indoor_area_to_corridor_walkway": 1,
+      "indoor_area_to_corridor_walkway_to_stairs_area": 1,
+      "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza": 1,
+      "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street": 1,
+      "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_to_covered_street": 1,
+      "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_open_street": 1,
+      "open_street": 2,
+      "open_street_to_plaza": 1,
+      "open_street_to_plaza_to_arcade_street": 1,
+      "open_street_to_plaza_to_arcade_street_to_covered_street": 1,
+      "open_street_to_plaza_to_stairs_area": 1,
+      "open_street_to_plaza_to_stairs_area_to_corridor_walkway": 1,
+      "open_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area": 1,
+      "plaza_crossing": 4,
+      "plaza_to_arcade_street": 1,
+      "plaza_to_arcade_street_to_covered_street": 1,
+      "plaza_to_open_street": 1,
+      "plaza_to_stairs_area": 1,
+      "plaza_to_stairs_area_to_corridor_walkway": 1,
+      "plaza_to_stairs_area_to_corridor_walkway_to_indoor_area": 1,
+      "stairs_area_to_corridor_walkway": 1,
+      "stairs_area_to_corridor_walkway_to_indoor_area": 1,
+      "stairs_area_to_plaza": 1,
+      "stairs_area_to_plaza_to_arcade_street": 1,
+      "stairs_area_to_plaza_to_arcade_street_to_covered_street": 1,
+      "stairs_area_to_plaza_to_open_street": 1,
+      "upstairs": 1
+    },
+    "by_difficulty": {
+      "easy": 16,
+      "hard": 16,
+      "medium": 24
+    },
+    "by_region_label": {
+      "arcade_street": 1,
+      "corridor_walkway": 1,
+      "covered_street": 1,
+      "indoor_area": 1,
+      "open_street": 1,
+      "outdoor_area": 1,
+      "plaza": 1,
+      "stairs_area": 1
+    }
+  },
+  "connectivity": {
+    "edge_count": 6,
+    "isolated_regions": [
+      "outdoor_area_01"
+    ],
+    "edges": [
+      {
+        "from": "arcade_street_01",
+        "to": "covered_street_01",
+        "reason": "same_level_adjacency",
+        "connection_point": [
+          0.0,
+          -6.0,
+          0.0
+        ]
+      },
+      {
+        "from": "arcade_street_01",
+        "to": "plaza_01",
+        "reason": "same_level_adjacency",
+        "connection_point": [
+          18.0,
+          -5.0,
+          0.0
+        ]
+      },
+      {
+        "from": "corridor_walkway_01",
+        "to": "indoor_area_01",
+        "reason": "same_level_adjacency",
+        "connection_point": [
+          48.0,
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "from": "corridor_walkway_01",
+        "to": "stairs_area_01",
+        "reason": "vertical_connector:stairs_area",
+        "connection_point": [
+          36.0,
+          2.0,
+          2.0
+        ]
+      },
+      {
+        "from": "open_street_01",
+        "to": "plaza_01",
+        "reason": "same_level_adjacency",
+        "connection_point": [
+          18.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "from": "plaza_01",
+        "to": "stairs_area_01",
+        "reason": "vertical_connector:stairs_area",
+        "connection_point": [
+          30.0,
+          2.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "regions": [
+    {
+      "region_id": "arcade_street_01",
+      "label": "arcade_street",
+      "prim_path": "/root/region_arcade_street",
+      "mesh_path": "/root/region_arcade_street/region_arcade_street_mesh",
+      "bbox_min": [
+        0.0,
+        -8.0,
+        0.0
+      ],
+      "bbox_max": [
+        18.0,
+        -4.0,
+        0.0
+      ],
+      "centroid": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "dimensions": [
+        18.0,
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "corridor_walkway_01",
+      "label": "corridor_walkway",
+      "prim_path": "/root/region_corridor_walkway",
+      "mesh_path": "/root/region_corridor_walkway/region_corridor_walkway_mesh",
+      "bbox_min": [
+        36.0,
+        0.5,
+        2.0
+      ],
+      "bbox_max": [
+        48.0,
+        3.5,
+        2.0
+      ],
+      "centroid": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "dimensions": [
+        12.0,
+        3.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "covered_street_01",
+      "label": "covered_street",
+      "prim_path": "/root/region_covered_street",
+      "mesh_path": "/root/region_covered_street/region_covered_street_mesh",
+      "bbox_min": [
+        -18.0,
+        -8.0,
+        0.0
+      ],
+      "bbox_max": [
+        0.0,
+        -4.0,
+        0.0
+      ],
+      "centroid": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "dimensions": [
+        18.0,
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "indoor_area_01",
+      "label": "indoor_area",
+      "prim_path": "/root/region_indoor_area",
+      "mesh_path": "/root/region_indoor_area/region_indoor_area_mesh",
+      "bbox_min": [
+        48.0,
+        0.0,
+        2.0
+      ],
+      "bbox_max": [
+        58.0,
+        7.0,
+        2.0
+      ],
+      "centroid": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "dimensions": [
+        10.0,
+        7.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "open_street_01",
+      "label": "open_street",
+      "prim_path": "/root/region_open_street",
+      "mesh_path": "/root/region_open_street/region_open_street_mesh",
+      "bbox_min": [
+        -18.0,
+        -2.0,
+        0.0
+      ],
+      "bbox_max": [
+        18.0,
+        2.0,
+        0.0
+      ],
+      "centroid": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        36.0,
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "outdoor_area_01",
+      "label": "outdoor_area",
+      "prim_path": "/root/region_outdoor_area",
+      "mesh_path": "/root/region_outdoor_area/region_outdoor_area_mesh",
+      "bbox_min": [
+        44.0,
+        -4.0,
+        0.0
+      ],
+      "bbox_max": [
+        50.0,
+        0.0,
+        0.0
+      ],
+      "centroid": [
+        47.0,
+        -2.0,
+        0.0
+      ],
+      "dimensions": [
+        6.0,
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "plaza_01",
+      "label": "plaza",
+      "prim_path": "/root/region_plaza",
+      "mesh_path": "/root/region_plaza/region_plaza_mesh",
+      "bbox_min": [
+        18.0,
+        -6.0,
+        0.0
+      ],
+      "bbox_max": [
+        30.0,
+        6.0,
+        0.0
+      ],
+      "centroid": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "dimensions": [
+        12.0,
+        12.0,
+        0.0
+      ]
+    },
+    {
+      "region_id": "stairs_area_01",
+      "label": "stairs_area",
+      "prim_path": "/root/region_stairs_area",
+      "mesh_path": "/root/region_stairs_area/region_stairs_area_mesh",
+      "bbox_min": [
+        30.0,
+        0.2,
+        0.0
+      ],
+      "bbox_max": [
+        36.0,
+        3.8,
+        2.0
+      ],
+      "centroid": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "dimensions": [
+        6.0,
+        3.6,
+        2.0
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "path_id": "go2_street_traversal_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "arcade_street",
+      "difficulty": "medium",
+      "start": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        18.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.0,
+      "source_regions": [
+        "arcade_street_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "arcade_street",
+        "direction_forward"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_arcade_street_002",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "arcade_street",
+      "difficulty": "medium",
+      "start": [
+        18.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          18.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.0,
+      "source_regions": [
+        "arcade_street_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "arcade_street",
+        "direction_reverse"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "corridor_walkway",
+      "difficulty": "medium",
+      "start": [
+        36.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        48.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 12.0,
+      "source_regions": [
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "corridor_walkway",
+        "direction_forward"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_corridor_walkway_002",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "corridor_walkway",
+      "difficulty": "medium",
+      "start": [
+        48.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        36.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 12.0,
+      "source_regions": [
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "corridor_walkway",
+        "direction_reverse"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "covered_street",
+      "difficulty": "easy",
+      "start": [
+        -18.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          -18.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.0,
+      "source_regions": [
+        "covered_street_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "covered_street",
+        "direction_forward"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_covered_street_002",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "covered_street",
+      "difficulty": "easy",
+      "start": [
+        0.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        -18.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -18.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.0,
+      "source_regions": [
+        "covered_street_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "covered_street",
+        "direction_reverse"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "open_street",
+      "difficulty": "easy",
+      "start": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        18.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          -18.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 36.0,
+      "source_regions": [
+        "open_street_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "open_street",
+        "direction_forward"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_street_traversal_open_street_002",
+      "robot_type": "GO2",
+      "task_family": "street_traversal",
+      "task_subtype": "open_street",
+      "difficulty": "easy",
+      "start": [
+        18.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        -18.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          -18.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 36.0,
+      "source_regions": [
+        "open_street_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "open_street",
+        "direction_reverse"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_plaza_traversal_plaza_crossing_001",
+      "robot_type": "GO2",
+      "task_family": "plaza_traversal",
+      "task_subtype": "plaza_crossing",
+      "difficulty": "easy",
+      "start": [
+        18.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 12.0,
+      "source_regions": [
+        "plaza_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "plaza",
+        "axis_x",
+        "direction_forward"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_plaza_traversal_plaza_crossing_002",
+      "robot_type": "GO2",
+      "task_family": "plaza_traversal",
+      "task_subtype": "plaza_crossing",
+      "difficulty": "easy",
+      "start": [
+        30.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        18.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          30.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 12.0,
+      "source_regions": [
+        "plaza_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "plaza",
+        "axis_x",
+        "direction_reverse"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_plaza_traversal_plaza_crossing_003",
+      "robot_type": "GO2",
+      "task_family": "plaza_traversal",
+      "task_subtype": "plaza_crossing",
+      "difficulty": "easy",
+      "start": [
+        24.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        24.0,
+        6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          -6.0,
+          0.0
+        ],
+        [
+          24.0,
+          6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 12.0,
+      "source_regions": [
+        "plaza_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "plaza",
+        "axis_y",
+        "direction_forward"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_plaza_traversal_plaza_crossing_004",
+      "robot_type": "GO2",
+      "task_family": "plaza_traversal",
+      "task_subtype": "plaza_crossing",
+      "difficulty": "easy",
+      "start": [
+        24.0,
+        6.0,
+        0.0
+      ],
+      "goal": [
+        24.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          6.0,
+          0.0
+        ],
+        [
+          24.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 12.0,
+      "source_regions": [
+        "plaza_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "plaza",
+        "axis_y",
+        "direction_reverse"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only"
+      }
+    },
+    {
+      "path_id": "go2_stairs_traversal_upstairs_001",
+      "robot_type": "GO2",
+      "task_family": "stairs_traversal",
+      "task_subtype": "upstairs",
+      "difficulty": "medium",
+      "start": [
+        30.0,
+        2.0,
+        0.0
+      ],
+      "goal": [
+        36.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 6.3246,
+      "source_regions": [
+        "stairs_area_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "stairs_area",
+        "upstairs"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "requires_slope_or_steps": true
+      }
+    },
+    {
+      "path_id": "go2_stairs_traversal_downstairs_001",
+      "robot_type": "GO2",
+      "task_family": "stairs_traversal",
+      "task_subtype": "downstairs",
+      "difficulty": "medium",
+      "start": [
+        36.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        30.0,
+        2.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 6.3246,
+      "source_regions": [
+        "stairs_area_01"
+      ],
+      "tags": [
+        "atomic",
+        "region_only",
+        "stairs_area",
+        "downstairs"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "requires_slope_or_steps": true
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_arcade_street_to_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "arcade_street_to_covered_street",
+      "difficulty": "easy",
+      "start": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.0,
+      "source_regions": [
+        "arcade_street_01",
+        "covered_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "arcade_street",
+        "covered_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_arcade_street_to_plaza_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "arcade_street_to_plaza",
+      "difficulty": "easy",
+      "start": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 16.8656,
+      "source_regions": [
+        "arcade_street_01",
+        "plaza_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "arcade_street",
+        "plaza"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_corridor_walkway_to_indoor_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "corridor_walkway_to_indoor_area",
+      "difficulty": "easy",
+      "start": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "waypoints": [
+        [
+          42.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          53.0,
+          3.5,
+          2.0
+        ]
+      ],
+      "expected_length_m": 11.2202,
+      "source_regions": [
+        "corridor_walkway_01",
+        "indoor_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "corridor_walkway",
+        "indoor_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_corridor_walkway_to_stairs_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "corridor_walkway_to_stairs_area",
+      "difficulty": "medium",
+      "start": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "waypoints": [
+        [
+          42.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          33.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "expected_length_m": 9.1623,
+      "source_regions": [
+        "corridor_walkway_01",
+        "stairs_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "corridor_walkway",
+        "stairs_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_covered_street_to_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "covered_street_to_arcade_street",
+      "difficulty": "easy",
+      "start": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.0,
+      "source_regions": [
+        "covered_street_01",
+        "arcade_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "covered_street",
+        "arcade_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_indoor_area_to_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "indoor_area_to_corridor_walkway",
+      "difficulty": "easy",
+      "start": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "goal": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          53.0,
+          3.5,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          42.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 11.2202,
+      "source_regions": [
+        "indoor_area_01",
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "indoor_area",
+        "corridor_walkway"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_open_street_to_plaza_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "open_street_to_plaza",
+      "difficulty": "easy",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 24.0,
+      "source_regions": [
+        "open_street_01",
+        "plaza_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "open_street",
+        "plaza"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_plaza_to_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "plaza_to_arcade_street",
+      "difficulty": "easy",
+      "start": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 16.8656,
+      "source_regions": [
+        "plaza_01",
+        "arcade_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "plaza",
+        "arcade_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_plaza_to_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "plaza_to_open_street",
+      "difficulty": "easy",
+      "start": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 24.0,
+      "source_regions": [
+        "plaza_01",
+        "open_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "plaza",
+        "open_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_plaza_to_stairs_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "plaza_to_stairs_area",
+      "difficulty": "medium",
+      "start": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          33.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "expected_length_m": 9.4868,
+      "source_regions": [
+        "plaza_01",
+        "stairs_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "plaza",
+        "stairs_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_stairs_area_to_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "stairs_area_to_corridor_walkway",
+      "difficulty": "medium",
+      "start": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "goal": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          33.0,
+          2.0,
+          1.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          42.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 9.1623,
+      "source_regions": [
+        "stairs_area_01",
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "stairs_area",
+        "corridor_walkway"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_stairs_area_to_plaza_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "stairs_area_to_plaza",
+      "difficulty": "medium",
+      "start": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "goal": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          33.0,
+          2.0,
+          1.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 9.4868,
+      "source_regions": [
+        "stairs_area_01",
+        "plaza_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "stairs_area",
+        "plaza"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_arcade_street_to_plaza_to_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "arcade_street_to_plaza_to_open_street",
+      "difficulty": "medium",
+      "start": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 32.0554,
+      "source_regions": [
+        "arcade_street_01",
+        "plaza_01",
+        "open_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "arcade_street",
+        "plaza",
+        "open_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_arcade_street_to_plaza_to_stairs_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "arcade_street_to_plaza_to_stairs_area",
+      "difficulty": "medium",
+      "start": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "waypoints": [
+        [
+          9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          33.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "expected_length_m": 26.1101,
+      "source_regions": [
+        "arcade_street_01",
+        "plaza_01",
+        "stairs_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "arcade_street",
+        "plaza",
+        "stairs_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_corridor_walkway_to_stairs_area_to_plaza_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "corridor_walkway_to_stairs_area_to_plaza",
+      "difficulty": "medium",
+      "start": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          42.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 18.6491,
+      "source_regions": [
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_covered_street_to_arcade_street_to_plaza_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "covered_street_to_arcade_street_to_plaza",
+      "difficulty": "medium",
+      "start": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 34.838,
+      "source_regions": [
+        "covered_street_01",
+        "arcade_street_01",
+        "plaza_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "covered_street",
+        "arcade_street",
+        "plaza"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_indoor_area_to_corridor_walkway_to_stairs_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "indoor_area_to_corridor_walkway_to_stairs_area",
+      "difficulty": "medium",
+      "start": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "goal": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "waypoints": [
+        [
+          53.0,
+          3.5,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          33.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "expected_length_m": 20.3824,
+      "source_regions": [
+        "indoor_area_01",
+        "corridor_walkway_01",
+        "stairs_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "indoor_area",
+        "corridor_walkway",
+        "stairs_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_open_street_to_plaza_to_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "open_street_to_plaza_to_arcade_street",
+      "difficulty": "medium",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 32.0554,
+      "source_regions": [
+        "open_street_01",
+        "plaza_01",
+        "arcade_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "open_street",
+        "plaza",
+        "arcade_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_open_street_to_plaza_to_stairs_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "open_street_to_plaza_to_stairs_area",
+      "difficulty": "medium",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          33.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "expected_length_m": 33.3278,
+      "source_regions": [
+        "open_street_01",
+        "plaza_01",
+        "stairs_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "open_street",
+        "plaza",
+        "stairs_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_plaza_to_arcade_street_to_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "plaza_to_arcade_street_to_covered_street",
+      "difficulty": "medium",
+      "start": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 34.838,
+      "source_regions": [
+        "plaza_01",
+        "arcade_street_01",
+        "covered_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "plaza",
+        "arcade_street",
+        "covered_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_plaza_to_stairs_area_to_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "plaza_to_stairs_area_to_corridor_walkway",
+      "difficulty": "medium",
+      "start": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          42.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 18.6491,
+      "source_regions": [
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_stairs_area_to_corridor_walkway_to_indoor_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "stairs_area_to_corridor_walkway_to_indoor_area",
+      "difficulty": "medium",
+      "start": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "goal": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "waypoints": [
+        [
+          33.0,
+          2.0,
+          1.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          53.0,
+          3.5,
+          2.0
+        ]
+      ],
+      "expected_length_m": 20.3824,
+      "source_regions": [
+        "stairs_area_01",
+        "corridor_walkway_01",
+        "indoor_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "stairs_area",
+        "corridor_walkway",
+        "indoor_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_stairs_area_to_plaza_to_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "stairs_area_to_plaza_to_arcade_street",
+      "difficulty": "medium",
+      "start": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "goal": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          33.0,
+          2.0,
+          1.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 26.1101,
+      "source_regions": [
+        "stairs_area_01",
+        "plaza_01",
+        "arcade_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "stairs_area",
+        "plaza",
+        "arcade_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_stairs_area_to_plaza_to_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "stairs_area_to_plaza_to_open_street",
+      "difficulty": "medium",
+      "start": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          33.0,
+          2.0,
+          1.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 33.3278,
+      "source_regions": [
+        "stairs_area_01",
+        "plaza_01",
+        "open_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "stairs_area",
+        "plaza",
+        "open_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "arcade_street_to_plaza_to_stairs_area_to_corridor_walkway",
+      "difficulty": "hard",
+      "start": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          42.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 35.2724,
+      "source_regions": [
+        "arcade_street_01",
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "arcade_street",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "corridor_walkway_to_stairs_area_to_plaza_to_arcade_street",
+      "difficulty": "hard",
+      "start": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          42.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 35.2724,
+      "source_regions": [
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01",
+        "arcade_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza",
+        "arcade_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_corridor_walkway_to_stairs_area_to_plaza_to_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "corridor_walkway_to_stairs_area_to_plaza_to_open_street",
+      "difficulty": "hard",
+      "start": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          42.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 42.4901,
+      "source_regions": [
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01",
+        "open_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza",
+        "open_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_covered_street_to_arcade_street_to_plaza_to_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "covered_street_to_arcade_street_to_plaza_to_open_street",
+      "difficulty": "medium",
+      "start": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 50.0278,
+      "source_regions": [
+        "covered_street_01",
+        "arcade_street_01",
+        "plaza_01",
+        "open_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "covered_street",
+        "arcade_street",
+        "plaza",
+        "open_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_covered_street_to_arcade_street_to_plaza_to_stairs_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "covered_street_to_arcade_street_to_plaza_to_stairs_area",
+      "difficulty": "hard",
+      "start": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          33.0,
+          2.0,
+          1.0
+        ]
+      ],
+      "expected_length_m": 44.0825,
+      "source_regions": [
+        "covered_street_01",
+        "arcade_street_01",
+        "plaza_01",
+        "stairs_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "covered_street",
+        "arcade_street",
+        "plaza",
+        "stairs_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza",
+      "difficulty": "hard",
+      "start": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "goal": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          53.0,
+          3.5,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          24.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 29.8693,
+      "source_regions": [
+        "indoor_area_01",
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "indoor_area",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_open_street_to_plaza_to_arcade_street_to_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "open_street_to_plaza_to_arcade_street_to_covered_street",
+      "difficulty": "medium",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 50.0278,
+      "source_regions": [
+        "open_street_01",
+        "plaza_01",
+        "arcade_street_01",
+        "covered_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "open_street",
+        "plaza",
+        "arcade_street",
+        "covered_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_open_street_to_plaza_to_stairs_area_to_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "open_street_to_plaza_to_stairs_area_to_corridor_walkway",
+      "difficulty": "hard",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          42.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 42.4901,
+      "source_regions": [
+        "open_street_01",
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "open_street",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "plaza_to_stairs_area_to_corridor_walkway_to_indoor_area",
+      "difficulty": "hard",
+      "start": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "waypoints": [
+        [
+          24.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          53.0,
+          3.5,
+          2.0
+        ]
+      ],
+      "expected_length_m": 29.8693,
+      "source_regions": [
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01",
+        "indoor_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway",
+        "indoor_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_stairs_area_to_plaza_to_arcade_street_to_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "stairs_area_to_plaza_to_arcade_street_to_covered_street",
+      "difficulty": "hard",
+      "start": [
+        33.0,
+        2.0,
+        1.0
+      ],
+      "goal": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          33.0,
+          2.0,
+          1.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 44.0825,
+      "source_regions": [
+        "stairs_area_01",
+        "plaza_01",
+        "arcade_street_01",
+        "covered_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "stairs_area",
+        "plaza",
+        "arcade_street",
+        "covered_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area",
+      "difficulty": "hard",
+      "start": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "waypoints": [
+        [
+          9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          53.0,
+          3.5,
+          2.0
+        ]
+      ],
+      "expected_length_m": 46.4925,
+      "source_regions": [
+        "arcade_street_01",
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01",
+        "indoor_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "arcade_street",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway",
+        "indoor_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_to_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_to_covered_street",
+      "difficulty": "hard",
+      "start": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "goal": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          42.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 53.2448,
+      "source_regions": [
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01",
+        "arcade_street_01",
+        "covered_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza",
+        "arcade_street",
+        "covered_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_covered_street_to_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "covered_street_to_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway",
+      "difficulty": "hard",
+      "start": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        42.0,
+        2.0,
+        2.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          42.0,
+          2.0,
+          2.0
+        ]
+      ],
+      "expected_length_m": 53.2448,
+      "source_regions": [
+        "covered_street_01",
+        "arcade_street_01",
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "covered_street",
+        "arcade_street",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street",
+      "difficulty": "hard",
+      "start": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "goal": [
+        9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          53.0,
+          3.5,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 46.4925,
+      "source_regions": [
+        "indoor_area_01",
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01",
+        "arcade_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "indoor_area",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza",
+        "arcade_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_open_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_open_street",
+      "difficulty": "hard",
+      "start": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "goal": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          53.0,
+          3.5,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 53.7102,
+      "source_regions": [
+        "indoor_area_01",
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01",
+        "open_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "indoor_area",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza",
+        "open_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_open_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "open_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area",
+      "difficulty": "hard",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "goal": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "waypoints": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          18.0,
+          0.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          53.0,
+          3.5,
+          2.0
+        ]
+      ],
+      "expected_length_m": 53.7102,
+      "source_regions": [
+        "open_street_01",
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01",
+        "indoor_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "open_street",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway",
+        "indoor_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_covered_street_to_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "covered_street_to_arcade_street_to_plaza_to_stairs_area_to_corridor_walkway_to_indoor_area",
+      "difficulty": "hard",
+      "start": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "goal": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "waypoints": [
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          53.0,
+          3.5,
+          2.0
+        ]
+      ],
+      "expected_length_m": 64.4649,
+      "source_regions": [
+        "covered_street_01",
+        "arcade_street_01",
+        "plaza_01",
+        "stairs_area_01",
+        "corridor_walkway_01",
+        "indoor_area_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "covered_street",
+        "arcade_street",
+        "plaza",
+        "stairs_area",
+        "corridor_walkway",
+        "indoor_area"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency"
+        ]
+      }
+    },
+    {
+      "path_id": "go2_composite_navigation_indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_to_covered_street_001",
+      "robot_type": "GO2",
+      "task_family": "composite_navigation",
+      "task_subtype": "indoor_area_to_corridor_walkway_to_stairs_area_to_plaza_to_arcade_street_to_covered_street",
+      "difficulty": "hard",
+      "start": [
+        53.0,
+        3.5,
+        2.0
+      ],
+      "goal": [
+        -9.0,
+        -6.0,
+        0.0
+      ],
+      "waypoints": [
+        [
+          53.0,
+          3.5,
+          2.0
+        ],
+        [
+          48.0,
+          2.0,
+          2.0
+        ],
+        [
+          36.0,
+          2.0,
+          2.0
+        ],
+        [
+          30.0,
+          2.0,
+          0.0
+        ],
+        [
+          18.0,
+          -5.0,
+          0.0
+        ],
+        [
+          0.0,
+          -6.0,
+          0.0
+        ],
+        [
+          -9.0,
+          -6.0,
+          0.0
+        ]
+      ],
+      "expected_length_m": 64.4649,
+      "source_regions": [
+        "indoor_area_01",
+        "corridor_walkway_01",
+        "stairs_area_01",
+        "plaza_01",
+        "arcade_street_01",
+        "covered_street_01"
+      ],
+      "tags": [
+        "graph_exhaustive",
+        "region_only",
+        "indoor_area",
+        "corridor_walkway",
+        "stairs_area",
+        "plaza",
+        "arcade_street",
+        "covered_street"
+      ],
+      "constraints": {
+        "authoring_mode": "region_only",
+        "connectivity_checked": true,
+        "connection_reasons": [
+          "same_level_adjacency",
+          "vertical_connector:stairs_area",
+          "vertical_connector:stairs_area",
+          "same_level_adjacency",
+          "same_level_adjacency"
+        ]
+      }
+    }
+  ]
+}
