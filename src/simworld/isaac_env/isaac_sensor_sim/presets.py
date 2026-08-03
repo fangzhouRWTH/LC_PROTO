@@ -7,6 +7,7 @@ from .mount import SensorMountSpec, join_prim_path
 from .sensors import (
     ChaseViewportCameraSensor,
     MountedIsaacDepthCameraSensor,
+    MountedIsaacMultimodalCameraSensor,
     MountedIsaacNormalCameraSensor,
     MountedPseudoDepthCameraSensor,
     MountedPseudoNormalCameraSensor,
@@ -21,6 +22,7 @@ SPOT_DEPTH_SENSOR_ID = "spot_depth_view"
 NORMAL_SENSOR_ID = "normal_view"
 ISAAC_DEPTH_SENSOR_ID = "isaac_depth_view"
 ISAAC_NORMAL_SENSOR_ID = "isaac_normal_view"
+MULTIMODAL_SENSOR_ID = "multimodal_view"
 FOLLOW_CAMERA_DISTANCE_M = 1.0
 FOLLOW_CAMERA_TARGET_HEIGHT_M = 0.05
 FOLLOW_CAMERA_PITCH_DEG = 20.0
@@ -43,6 +45,14 @@ _PROFILE_ALIASES = {
     "isaac_cameras": "spot_isaac_camera_suite",
     "spot-isaac-camera-suite": "spot_isaac_camera_suite",
     "spot_isaac_camera_suite": "spot_isaac_camera_suite",
+    "multimodal": "multimodal_demo",
+    "multimodal-demo": "multimodal_demo",
+    "multimodal_demo": "multimodal_demo",
+    "sensor-demo": "multimodal_demo",
+    "pointcloud": "multimodal_demo",
+    "pointcloud-demo": "multimodal_demo",
+    "pointcloud_demo": "multimodal_demo",
+    "point-cloud": "multimodal_demo",
     "none": "none",
     "off": "none",
     "follow": "follow_camera",
@@ -104,6 +114,13 @@ def available_sensor_profiles() -> tuple[str, ...]:
         "spot-isaac-camera-suite",
         "isaac",
         "isaac-cameras",
+        "multimodal",
+        "multimodal-demo",
+        "multimodal_demo",
+        "sensor-demo",
+        "pointcloud",
+        "pointcloud-demo",
+        "pointcloud_demo",
         "follow_camera",
         "follow-camera",
         "chase_camera",
@@ -174,6 +191,12 @@ def create_sensor_rig(
                 "The spot_isaac_camera_suite sensor profile currently requires robot_type='spot'."
             )
         return _create_spot_isaac_camera_suite_rig(
+            robot_root_prim_path,
+            active_sensor_id=active_sensor_id,
+        )
+
+    if normalized == "multimodal_demo":
+        return _create_multimodal_demo_rig(
             robot_root_prim_path,
             active_sensor_id=active_sensor_id,
         )
@@ -391,6 +414,37 @@ def _create_spot_isaac_normal_camera_sensor(
     )
 
 
+def _create_multimodal_demo_camera_sensor(
+    robot_root_prim_path: str,
+) -> MountedIsaacMultimodalCameraSensor:
+    is_scene_camera = robot_root_prim_path.rstrip("/") == "/World"
+    translation = (-7.0, 0.0, 3.5) if is_scene_camera else (0.46, 0.0, 0.03)
+    rotation = (70.0, 0.0, -90.0) if is_scene_camera else (90.0, 0.0, -90.0)
+    return MountedIsaacMultimodalCameraSensor(
+        sensor_id=MULTIMODAL_SENSOR_ID,
+        mount=SensorMountSpec(
+            parent_prim_path=robot_root_prim_path,
+            frame_id=(
+                "scene/multimodal_camera"
+                if is_scene_camera
+                else "robot/multimodal_camera"
+            ),
+            translation=translation,
+            rotation_rpy_deg=rotation,
+        ),
+        child_name="multimodal_demo_camera",
+        resolution=(960, 600),
+        focal_length=16.0,
+        horizontal_aperture=20.0,
+        vertical_aperture=12.5,
+        near_m=0.2,
+        far_m=25.0,
+        pointcloud_stride=8,
+        pointcloud_preview_max_points=30_000,
+        activate_viewport_on_start=False,
+    )
+
+
 def _resolve_active_sensor_id(
     active_sensor_id: str | None,
     default_sensor_id: str,
@@ -506,6 +560,22 @@ def _create_spot_isaac_normal_camera_rig(
     camera = _create_spot_isaac_normal_camera_sensor(robot_root_prim_path)
     return SensorRig.from_sensors(
         rig_id="spot_isaac_normal_camera_rig",
+        sensors=[camera],
+        active_sensor_id=_resolve_active_sensor_id(
+            active_sensor_id,
+            camera.sensor_id,
+        ),
+    )
+
+
+def _create_multimodal_demo_rig(
+    robot_root_prim_path: str,
+    *,
+    active_sensor_id: str | None = None,
+) -> SensorRig:
+    camera = _create_multimodal_demo_camera_sensor(robot_root_prim_path)
+    return SensorRig.from_sensors(
+        rig_id="multimodal_demo_rig",
         sensors=[camera],
         active_sensor_id=_resolve_active_sensor_id(
             active_sensor_id,

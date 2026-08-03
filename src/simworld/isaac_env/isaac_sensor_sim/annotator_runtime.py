@@ -9,6 +9,7 @@ class ReplicatorAnnotatorRuntime:
     camera_prim_path: str
     resolution: tuple[int, int]
     annotator_names: tuple[str, ...]
+    annotator_init_params: dict[str, dict[str, Any]] = field(default_factory=dict)
     render_product: Any = field(default=None, init=False)
     annotators: dict[str, Any] = field(default_factory=dict, init=False)
     render_product_path: str | None = field(default=None, init=False)
@@ -26,7 +27,14 @@ class ReplicatorAnnotatorRuntime:
             self.render_product_path = _render_product_path(self.render_product)
 
             for name in self.annotator_names:
-                annotator = rep.AnnotatorRegistry.get_annotator(name)
+                init_params = dict(self.annotator_init_params.get(name, {}))
+                if init_params:
+                    annotator = rep.AnnotatorRegistry.get_annotator(
+                        name,
+                        init_params=init_params,
+                    )
+                else:
+                    annotator = rep.AnnotatorRegistry.get_annotator(name)
                 try:
                     annotator.attach([self.render_product])
                 except Exception:

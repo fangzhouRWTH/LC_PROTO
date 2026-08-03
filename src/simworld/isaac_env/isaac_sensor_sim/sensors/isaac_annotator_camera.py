@@ -16,6 +16,7 @@ from .viewport_camera import MountedViewportCameraSensor
 @dataclass
 class MountedIsaacAnnotatorCameraSensor(MountedViewportCameraSensor):
     annotator_names: tuple[str, ...] = field(default_factory=tuple)
+    annotator_init_params: dict[str, dict[str, Any]] = field(default_factory=dict)
     create_render_product: bool = True
     route_viewport_to_render_product: bool = False
     annotator_init_delay_updates: int = 3
@@ -116,6 +117,7 @@ class MountedIsaacAnnotatorCameraSensor(MountedViewportCameraSensor):
             camera_prim_path=self.camera_prim_path,
             resolution=self.resolution,
             annotator_names=self.annotator_names,
+            annotator_init_params=self.annotator_init_params,
         )
         self._annotator_runtime.initialize()
 

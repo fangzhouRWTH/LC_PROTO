@@ -1,6 +1,12 @@
-assets/
+assets/*
+!assets/sensor_test/
+assets/sensor_test/*
+!assets/sensor_test/multimodal_sensor_test.usda
 doc/weekly_reports/
 __pycache__/
+
+/outputs/sensor_test/
+/outputs/pointcloud_test/
 
 *.py[cod]
 .venv/
