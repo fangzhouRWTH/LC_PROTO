@@ -10,6 +10,7 @@ from .labels import (
 from .manager import SensorRig
 from .mount import SensorMountSpec
 from .presets import available_sensor_profiles, create_sensor_rig
+from .recording import SensorFrameSequenceWriter
 from .sensors import (
     ChaseViewportCameraSensor,
     MountedIsaacAnnotatorCameraSensor,
@@ -43,6 +44,7 @@ __all__ = [
     "PseudoSensor",
     "RasterLabelBundle",
     "SensorFrame",
+    "SensorFrameSequenceWriter",
     "SensorMountSpec",
     "SensorRig",
     "SensorDataSource",

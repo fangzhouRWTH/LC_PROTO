@@ -9,6 +9,7 @@ from .isaac_agents.backends.visuals import DynamicVisualConfig
 from .isaac_sensor_sim import (
     SensorDebugFrameWriter,
     SensorDiagnosticsPrinter,
+    SensorFrameSequenceWriter,
     available_sensor_profiles as _available_sensor_profiles,
     create_sensor_rig,
 )
@@ -16,6 +17,8 @@ from engine import dynamic
 from engine import camera_path
 
 from .isaac_camera.path_camera_controller import PathCameraController
+from .camera_shot_timeline import CameraShotTimeline
+from .robot_command_timeline import RobotCommandTimeline
 
 from .isaac_vfx.particle import (
     CameraView,
@@ -45,6 +48,8 @@ DEFAULT_SCENE_USD = (
 )
 DEFAULT_ROBOT_TYPE = "spot"
 DEFAULT_ROBOT_NAME = "spot_demo"
+DEFAULT_ROBOT_COMMAND_TIMELINE_JSON = None
+DEFAULT_CAMERA_SHOT_TIMELINE_JSON = None
 DEFAULT_CALLBACK_NAME = "simworld_callback"
 DEFAULT_WARMUP_FRAMES = 30
 DEFAULT_CAMERA_PRIM_PATH = "/OmniverseKit_Persp"
@@ -95,6 +100,11 @@ DEFAULT_SENSOR_DIAGNOSTICS = False
 DEFAULT_SENSOR_DIAGNOSTICS_INTERVAL_S = 1.0
 DEFAULT_SENSOR_DEBUG_OUTPUT_DIR = None
 DEFAULT_SENSOR_DEBUG_INTERVAL_S = 1.0
+DEFAULT_SENSOR_RECORD_OUTPUT_DIR = None
+DEFAULT_SENSOR_RECORD_FPS = 25.0
+DEFAULT_SENSOR_RECORD_MAX_FRAMES = 0
+DEFAULT_SENSOR_RECORD_START_TIME_S = 0.0
+DEFAULT_SENSOR_RECORD_LIDAR = False
 DEFAULT_LAYOUT_BACKEND = "legacy"
 DEFAULT_REGION_INPUT_JSON = None
 DEFAULT_PLACEMENT_PLAN_JSON = None
@@ -117,6 +127,8 @@ class SimulationConfig:
     usd_path: pathlib.Path = DEFAULT_SCENE_USD
     robot_type: str = DEFAULT_ROBOT_TYPE
     robot_name: str = DEFAULT_ROBOT_NAME
+    robot_command_timeline_json: pathlib.Path | None = DEFAULT_ROBOT_COMMAND_TIMELINE_JSON
+    camera_shot_timeline_json: pathlib.Path | None = DEFAULT_CAMERA_SHOT_TIMELINE_JSON
     callback_name: str = DEFAULT_CALLBACK_NAME
     warmup_frames: int = DEFAULT_WARMUP_FRAMES
     camera_prim_path: str = DEFAULT_CAMERA_PRIM_PATH
@@ -164,6 +176,11 @@ class SimulationConfig:
     sensor_diagnostics_interval_s: float = DEFAULT_SENSOR_DIAGNOSTICS_INTERVAL_S
     sensor_debug_output_dir: pathlib.Path | None = DEFAULT_SENSOR_DEBUG_OUTPUT_DIR
     sensor_debug_interval_s: float = DEFAULT_SENSOR_DEBUG_INTERVAL_S
+    sensor_record_output_dir: pathlib.Path | None = DEFAULT_SENSOR_RECORD_OUTPUT_DIR
+    sensor_record_fps: float = DEFAULT_SENSOR_RECORD_FPS
+    sensor_record_max_frames: int = DEFAULT_SENSOR_RECORD_MAX_FRAMES
+    sensor_record_start_time_s: float = DEFAULT_SENSOR_RECORD_START_TIME_S
+    sensor_record_lidar: bool = DEFAULT_SENSOR_RECORD_LIDAR
     layout_backend: str = DEFAULT_LAYOUT_BACKEND
     region_input_json: pathlib.Path | None = DEFAULT_REGION_INPUT_JSON
     placement_plan_json: pathlib.Path | None = DEFAULT_PLACEMENT_PLAN_JSON
@@ -377,6 +394,7 @@ def run(config: SimulationConfig | None = None):
 
     context = iscctx.init_isaac_context()
     ctrl = None
+    sensor_sequence_writer = None
 
     try:
         context.initialize_expansion()
@@ -385,6 +403,32 @@ def run(config: SimulationConfig | None = None):
             "base_command": np.zeros(4, dtype=np.float32),
             "sim_time": 0.0,
         }
+        robot_command_timeline = None
+        if config.robot_command_timeline_json is not None:
+            if uses_raw_keyboard_command(config.robot_type):
+                raise ValueError(
+                    "Robot command timelines currently support 3-axis ground robot commands only."
+                )
+            robot_command_timeline = RobotCommandTimeline.from_json_file(
+                config.robot_command_timeline_json
+            )
+            print(
+                "[INFO] Robot command timeline loaded: "
+                f"path={config.robot_command_timeline_json} "
+                f"segments={len(robot_command_timeline.segments)} "
+                f"duration_s={robot_command_timeline.duration_s:g}"
+            )
+        camera_shot_timeline = None
+        if config.camera_shot_timeline_json is not None:
+            camera_shot_timeline = CameraShotTimeline.from_json_file(
+                config.camera_shot_timeline_json
+            )
+            print(
+                "[INFO] Camera shot timeline loaded: "
+                f"path={config.camera_shot_timeline_json} "
+                f"keyframes={len(camera_shot_timeline.keyframes)} "
+                f"duration_s={camera_shot_timeline.duration_s:g}"
+            )
         ctrl = controller.create_keyboard_controller(config.robot_type)
         _preload_dynamic_agent_backend_runtime(context, config)
 
@@ -447,6 +491,7 @@ def run(config: SimulationConfig | None = None):
         use_path_camera = (
             config.enable_path_cameras
             and not config.chase_camera
+            and camera_shot_timeline is None
             and bool(sim_scene.camera_path_plan.paths)
         )
         if use_path_camera:
@@ -485,11 +530,17 @@ def run(config: SimulationConfig | None = None):
             robot.spawn(position=spawn_position)
             print("[INFO] Robot spawn complete; creating sensor rig...")
 
+        sensor_mount_prim_path = getattr(
+            robot,
+            "sensor_mount_prim_path",
+            robot.root_prim_path,
+        )
         sensor_rig = create_sensor_rig(
             _effective_sensor_profile(config),
             robot_type=config.robot_type,
-            robot_root_prim_path=robot.root_prim_path,
+            robot_root_prim_path=sensor_mount_prim_path,
             active_sensor_id=config.active_sensor_id,
+            background_lidar=bool(config.sensor_record_lidar),
         )
         active_camera_prim_path = config.camera_prim_path
         if path_camera_controller is not None:
@@ -512,6 +563,17 @@ def run(config: SimulationConfig | None = None):
                 f"{sensor_rig.rig_id} sensors={sensor_rig.sensor_ids()} "
                 f"active={sensor_rig.active_sensor_id}"
             )
+        if camera_shot_timeline is not None:
+            camera_prim = sim_scene.stage.GetPrimAtPath(active_camera_prim_path)
+            if camera_prim.IsValid():
+                camera_shot_timeline.apply(
+                    timestamp_s=0.0,
+                    camera_prim_path=active_camera_prim_path,
+                )
+                print(
+                    "[INFO] Camera shot timeline targets: "
+                    f"{active_camera_prim_path}"
+                )
         sensor_diagnostics = SensorDiagnosticsPrinter(
             enabled=config.sensor_diagnostics,
             interval_s=float(config.sensor_diagnostics_interval_s),
@@ -520,6 +582,22 @@ def run(config: SimulationConfig | None = None):
             output_dir=config.sensor_debug_output_dir,
             interval_s=float(config.sensor_debug_interval_s),
         )
+        sensor_sequence_writer = SensorFrameSequenceWriter(
+            output_dir=config.sensor_record_output_dir,
+            fps=float(config.sensor_record_fps),
+            max_frames=int(config.sensor_record_max_frames),
+            start_time_s=float(config.sensor_record_start_time_s),
+            write_lidar=bool(config.sensor_record_lidar),
+        )
+        if sensor_sequence_writer.enabled:
+            print(
+                "[INFO] Sensor sequence recording enabled: "
+                f"output={sensor_sequence_writer.output_dir} "
+                f"fps={sensor_sequence_writer.fps:g} "
+                f"start_time_s={sensor_sequence_writer.start_time_s:g} "
+                f"max_frames={sensor_sequence_writer.max_frames or 'unlimited'} "
+                f"lidar={sensor_sequence_writer.write_lidar}"
+            )
 
         particle_effects = []
         if _is_rain_weather(weather_lighting.config.name):
@@ -630,7 +708,12 @@ def run(config: SimulationConfig | None = None):
                     f"world_playing={sim_world.is_playing()}"
                 )
 
-            if uses_raw_keyboard_command(config.robot_type):
+            if robot_command_timeline is not None:
+                state["base_command"] = np.asarray(
+                    robot_command_timeline.command_at(state["sim_time"]),
+                    dtype=np.float32,
+                )
+            elif uses_raw_keyboard_command(config.robot_type):
                 state["base_command"] = np.asarray(
                     ctrl.get_command(),
                     dtype=np.float32,
@@ -662,6 +745,14 @@ def run(config: SimulationConfig | None = None):
                     path_camera_controller.step(DEFAULT_VFX_DT)
                 path_camera_was_simulating = is_simulating
 
+            if camera_shot_timeline is not None:
+                camera_prim = stage.GetPrimAtPath(active_camera_prim_path)
+                if camera_prim.IsValid():
+                    camera_shot_timeline.apply(
+                        timestamp_s=state["sim_time"],
+                        camera_prim_path=active_camera_prim_path,
+                    )
+
             if sensor_rig is not None:
                 sensor_rig.ensure_initialized()
                 sensor_frames = sensor_rig.update(state["sim_time"], DEFAULT_VFX_DT)
@@ -675,6 +766,12 @@ def run(config: SimulationConfig | None = None):
                     frames=sensor_frames,
                     active_sensor_id=sensor_rig.active_sensor_id,
                 )
+                wrote_sequence_frame = sensor_sequence_writer.maybe_write(
+                    timestamp=state["sim_time"],
+                    frames=sensor_frames,
+                )
+                if wrote_sequence_frame and sensor_sequence_writer.frame_count == 1:
+                    print("[INFO] Sensor sequence wrote its first synchronized frame.")
                 sensor_camera_path = sensor_rig.active_viewport_camera_prim_path
                 if sensor_camera_path is not None:
                     active_camera_prim_path = sensor_camera_path
@@ -724,7 +821,26 @@ def run(config: SimulationConfig | None = None):
             elif is_simulating:
                 sim_world.step(render=True)
 
+            if sensor_sequence_writer.complete:
+                print(
+                    "[INFO] Sensor sequence recording complete: "
+                    f"frames={sensor_sequence_writer.frame_count} "
+                    f"output={sensor_sequence_writer.output_dir}"
+                )
+                break
+            if (
+                robot_command_timeline is not None
+                and robot_command_timeline.complete(state["sim_time"])
+            ):
+                print(
+                    "[INFO] Robot command timeline complete: "
+                    f"duration_s={robot_command_timeline.duration_s:g}"
+                )
+                break
+
     finally:
+        if sensor_sequence_writer is not None:
+            sensor_sequence_writer.close()
         if ctrl is not None:
             ctrl.shutdown()
 

@@ -105,11 +105,13 @@ class PointCloudSensorTest(unittest.TestCase):
             robot_root_prim_path="/World",
         )
         self.assertEqual(rig.rig_id, "multimodal_demo_rig")
-        self.assertEqual(rig.sensor_ids(), ("multimodal_view",))
+        self.assertEqual(rig.sensor_ids(), ("multimodal_view", "lidar_view"))
         sensor = rig.get_sensor("multimodal_view")
         self.assertIn("pointcloud", sensor.annotator_names)
         self.assertIn("rgb", sensor.annotator_names)
         self.assertEqual(sensor.resolution, (960, 600))
+        self.assertFalse(rig.get_sensor("lidar_view").background_capture)
+        self.assertFalse(rig.get_sensor("lidar_view").capture_rgb)
 
     def test_pointcloud_demo_script_exists(self):
         repo_root = Path(__file__).resolve().parents[1]

@@ -40,6 +40,8 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
     rgb_clipping_range: tuple[float, float] = (0.05, 1000.0)
     preview_max_points: int = 60_000
     annotator_init_delay_updates: int = 3
+    background_capture: bool = False
+    capture_rgb: bool = True
     sensor_type: str = "mounted_isaac_rtx_lidar"
     data_source: SensorDataSource | str = SensorDataSource.ISAAC_RTX
     _initialized: bool = field(default=False, init=False)
@@ -105,7 +107,8 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
             self._creation_attempted = True
             _enable_rtx_lidar_extensions()
             lidar_prim = self._ensure_lidar_prim(stage, context)
-            self._ensure_rgb_camera(stage, context)
+            if self.capture_rgb:
+                self._ensure_rgb_camera(stage, context)
         except Exception as exc:
             self._warning = str(exc)
             print(
@@ -129,7 +132,7 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
         print(
             "[INFO] Mounted RTX LiDAR ready: "
             f"{self.lidar_prim_path} config={self.config_file_name} "
-            f"rgb={self.rgb_camera_prim_path}"
+            f"rgb={self.rgb_camera_prim_path if self.capture_rgb else 'disabled'}"
         )
 
         if self._pending_activation:
@@ -153,7 +156,7 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
         if not self.ensure_target_ready():
             return None
 
-        if self._is_active:
+        if self._is_active or self.background_capture:
             self._active_update_count += 1
             self._ensure_annotator_runtimes()
 
@@ -166,7 +169,7 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
         payload = lidar_pointcloud_payload(lidar_raw, world_pose=world_pose)
 
         rgb_raw = None
-        if self._rgb_runtime is not None and self._rgb_runtime.initialized:
+        if self.capture_rgb and self._rgb_runtime is not None and self._rgb_runtime.initialized:
             rgb_raw = self._rgb_runtime.get_data().get("rgb")
         payload.update(
             {
@@ -210,16 +213,23 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
                 "data_source": _data_source_value(self.data_source),
                 "visual_output": "native_rtx_lidar_pointcloud",
                 "visualization_mode": "co_located_rgb_and_lidar",
-                "modalities": ("rgb", "native_lidar_xyz"),
+                "modalities": (
+                    ("rgb", "native_lidar_xyz")
+                    if self.capture_rgb
+                    else ("native_lidar_xyz",)
+                ),
                 "annotator_names": (
-                    LIDAR_POINTCLOUD_ANNOTATOR,
-                    "rgb",
+                    (LIDAR_POINTCLOUD_ANNOTATOR, "rgb")
+                    if self.capture_rgb
+                    else (LIDAR_POINTCLOUD_ANNOTATOR,)
                 ),
                 "annotator_runtime_ready": bool(
                     lidar_runtime
                     and lidar_runtime.initialized
-                    and rgb_runtime
-                    and rgb_runtime.initialized
+                    and (
+                        not self.capture_rgb
+                        or (rgb_runtime and rgb_runtime.initialized)
+                    )
                 ),
                 "annotator_warning": "; ".join(warnings) if warnings else None,
                 "render_product_path": (
@@ -249,10 +259,14 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
         else:
             import omni.kit.commands
 
+            command_path, command_parent = rtx_sensor_command_location(
+                self.mount.parent_prim_path,
+                self.child_name,
+            )
             success, lidar_prim = omni.kit.commands.execute(
                 "IsaacSensorCreateRtxLidar",
-                path=self.lidar_prim_path,
-                parent=None,
+                path=command_path,
+                parent=command_parent,
                 config=self.config_file_name,
                 force_camera_prim=True,
             )
@@ -321,13 +335,14 @@ class MountedIsaacRtxLidarSensor(BaseSensor):
             attach_render_product_path=True,
         )
         self._lidar_runtime.initialize()
-        self._rgb_runtime = ReplicatorAnnotatorRuntime(
-            camera_prim_path=self.rgb_camera_prim_path,
-            resolution=self.rgb_resolution,
-            annotator_names=("rgb",),
-            render_product_name=f"{self.rgb_camera_child_name}_render_product",
-        )
-        self._rgb_runtime.initialize()
+        if self.capture_rgb:
+            self._rgb_runtime = ReplicatorAnnotatorRuntime(
+                camera_prim_path=self.rgb_camera_prim_path,
+                resolution=self.rgb_resolution,
+                annotator_names=("rgb",),
+                render_product_name=f"{self.rgb_camera_child_name}_render_product",
+            )
+            self._rgb_runtime.initialize()
 
 
 def lidar_pointcloud_payload(
@@ -388,6 +403,19 @@ def lidar_pointcloud_payload(
         "pointcloud_accumulated": False,
         "statistics": lidar_statistics(ranges),
     }
+
+
+def rtx_sensor_command_location(
+    parent_prim_path: str,
+    child_name: str,
+) -> tuple[str, str]:
+    """Return command arguments that stay absolute under a stage default prim."""
+
+    parent = str(parent_prim_path).rstrip("/") or "/"
+    child = str(child_name).strip("/")
+    if not child:
+        raise ValueError("RTX sensor child name must not be empty.")
+    return f"/{child}", parent
 
 
 def _is_native_rtx_lidar_prim(prim: Any, config_name: str) -> bool:

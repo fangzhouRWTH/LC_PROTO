@@ -20,6 +20,7 @@ from isaac_env.isaac_sensor_sim.sensors.multimodal_camera import (
     camera_intrinsics_pixels,
     depth_to_pointcloud,
 )
+from isaac_env.isaac_sensor_sim.sensors.lidar import MountedIsaacRtxLidarSensor
 
 
 class MultimodalSensorTest(unittest.TestCase):
@@ -225,11 +226,17 @@ class MultimodalSensorTest(unittest.TestCase):
             robot_root_prim_path="/World",
         )
         self.assertEqual(rig.rig_id, "multimodal_demo_rig")
-        self.assertEqual(rig.sensor_ids(), ("multimodal_view",))
+        self.assertEqual(rig.sensor_ids(), ("multimodal_view", "lidar_view"))
         camera = rig.get_sensor("multimodal_view")
+        lidar = rig.get_sensor("lidar_view")
         self.assertEqual(camera.mount.parent_prim_path, "/World")
         self.assertEqual(camera.mount.translation, (-7.0, 0.0, 3.5))
         self.assertEqual(camera.pointcloud_stride, 8)
+        self.assertIsInstance(lidar, MountedIsaacRtxLidarSensor)
+        self.assertFalse(lidar.background_capture)
+        self.assertFalse(lidar.capture_rgb)
+        self.assertEqual(lidar.mount.translation, camera.mount.translation)
+        self.assertEqual(rig.active_sensor_id, "multimodal_view")
         self.assertEqual(
             camera.annotator_names,
             (
@@ -247,7 +254,29 @@ class MultimodalSensorTest(unittest.TestCase):
             robot_root_prim_path="/World",
         )
         self.assertEqual(pointcloud_alias_rig.rig_id, "multimodal_demo_rig")
-        self.assertEqual(pointcloud_alias_rig.sensor_ids(), ("multimodal_view",))
+        self.assertEqual(
+            pointcloud_alias_rig.sensor_ids(),
+            ("multimodal_view", "lidar_view"),
+        )
+
+        recording_rig = create_sensor_rig(
+            "multimodal",
+            robot_type="none",
+            robot_root_prim_path="/World",
+            background_lidar=True,
+        )
+        self.assertTrue(recording_rig.get_sensor("lidar_view").background_capture)
+        self.assertFalse(recording_rig.get_sensor("lidar_view").capture_rgb)
+
+        go2_rig = create_sensor_rig(
+            "multimodal",
+            robot_type="go2",
+            robot_root_prim_path="/World/Go2_demo/base",
+        )
+        go2_camera = go2_rig.get_sensor("multimodal_view")
+        go2_lidar = go2_rig.get_sensor("lidar_view")
+        self.assertEqual(go2_camera.mount.translation, (0.42, 0.0, 0.48))
+        self.assertEqual(go2_lidar.mount.translation, go2_camera.mount.translation)
 
     def test_sensor_check_scene_contains_demo_semantics(self):
         repo_root = Path(__file__).resolve().parents[1]

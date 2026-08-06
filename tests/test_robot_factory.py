@@ -212,6 +212,10 @@ class RobotFactoryTest(unittest.TestCase):
         self.assertFalse(robot.initialized)
         self.assertTrue(robot.need_reinit)
         self.assertEqual(robot.root_prim_path, "/World/Go2_demo")
+        self.assertEqual(
+            robot.sensor_mount_prim_path,
+            "/World/Go2_demo/base",
+        )
         self.assertAlmostEqual(float(robot.command_cache[0]), 0.5)
         self.assertAlmostEqual(float(robot.command_cache[1]), -0.1)
         self.assertAlmostEqual(float(robot.command_cache[2]), 0.2)

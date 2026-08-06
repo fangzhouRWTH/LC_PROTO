@@ -35,6 +35,18 @@ def parse_args():
     )
     parser.add_argument("--robot-name", default=simulation.DEFAULT_ROBOT_NAME)
     parser.add_argument(
+        "--robot-command-timeline-json",
+        type=pathlib.Path,
+        default=simulation.DEFAULT_ROBOT_COMMAND_TIMELINE_JSON,
+        help="Optional timed [forward, lateral, yaw] command sequence JSON.",
+    )
+    parser.add_argument(
+        "--camera-shot-timeline-json",
+        type=pathlib.Path,
+        default=simulation.DEFAULT_CAMERA_SHOT_TIMELINE_JSON,
+        help="Optional demo camera keyframes JSON with time, eye, and target.",
+    )
+    parser.add_argument(
         "--warmup-frames",
         type=int,
         default=simulation.DEFAULT_WARMUP_FRAMES,
@@ -313,6 +325,38 @@ def parse_args():
         help="Seconds between active sensor PNG preview writes.",
     )
     parser.add_argument(
+        "--sensor-record-output-dir",
+        type=pathlib.Path,
+        default=simulation.DEFAULT_SENSOR_RECORD_OUTPUT_DIR,
+        help="Optional directory for synchronized RGB/depth/normal PNG sequences.",
+    )
+    parser.add_argument(
+        "--sensor-record-fps",
+        type=float,
+        default=simulation.DEFAULT_SENSOR_RECORD_FPS,
+        help="Target FPS for synchronized sensor sequence output.",
+    )
+    parser.add_argument(
+        "--sensor-record-max-frames",
+        type=int,
+        default=simulation.DEFAULT_SENSOR_RECORD_MAX_FRAMES,
+        help="Stop the demo after this many synchronized frames; zero is unlimited.",
+    )
+    parser.add_argument(
+        "--sensor-record-start-time-s",
+        type=float,
+        default=simulation.DEFAULT_SENSOR_RECORD_START_TIME_S,
+        help="Simulation time to begin synchronized capture, for settling or pre-roll.",
+    )
+    parser.add_argument(
+        "--sensor-record-lidar",
+        nargs="?",
+        const=True,
+        type=parse_bool,
+        default=simulation.DEFAULT_SENSOR_RECORD_LIDAR,
+        help="Also record synchronized native RTX LiDAR returns as compressed NPZ.",
+    )
+    parser.add_argument(
         "--layout-backend",
         default=simulation.DEFAULT_LAYOUT_BACKEND,
         choices=simulation.available_layout_backends_list(),
@@ -401,6 +445,8 @@ if __name__ == "__main__":
             usd_path=args.scene_usd,
             robot_type=args.robot_type,
             robot_name=args.robot_name,
+            robot_command_timeline_json=args.robot_command_timeline_json,
+            camera_shot_timeline_json=args.camera_shot_timeline_json,
             warmup_frames=args.warmup_frames,
             camera_prim_path=args.camera_prim_path,
             chase_camera=args.chase_camera,
@@ -446,6 +492,11 @@ if __name__ == "__main__":
             sensor_diagnostics_interval_s=args.sensor_diagnostics_interval_s,
             sensor_debug_output_dir=args.sensor_debug_output_dir,
             sensor_debug_interval_s=args.sensor_debug_interval_s,
+            sensor_record_output_dir=args.sensor_record_output_dir,
+            sensor_record_fps=args.sensor_record_fps,
+            sensor_record_max_frames=args.sensor_record_max_frames,
+            sensor_record_start_time_s=args.sensor_record_start_time_s,
+            sensor_record_lidar=args.sensor_record_lidar,
             layout_backend=args.layout_backend,
             region_input_json=args.region_input_json,
             placement_plan_json=args.placement_plan_json,

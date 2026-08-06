@@ -2,6 +2,7 @@ import math
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -10,16 +11,55 @@ from isaac_env.isaac_sensor_sim.diagnostics import (
     _write_pointcloud_ply,
 )
 from isaac_env.isaac_sensor_sim.frame import Pose3D
+from isaac_env.isaac_sensor_sim.mount import SensorMountSpec
 from isaac_env.isaac_sensor_sim.presets import create_sensor_rig
 from isaac_env.isaac_sensor_sim.sensors.lidar import (
     MountedIsaacRtxLidarSensor,
     lidar_iso_to_camera_optical,
     lidar_pointcloud_payload,
+    rtx_sensor_command_location,
     transform_lidar_points_to_world,
 )
 
 
 class LidarSensorTest(unittest.TestCase):
+    def test_rtx_command_uses_explicit_parent_instead_of_stage_default_prim(self):
+        self.assertEqual(
+            rtx_sensor_command_location("/World", "lidar_demo_sensor"),
+            ("/lidar_demo_sensor", "/World"),
+        )
+        self.assertEqual(
+            rtx_sensor_command_location("/World/Go2/base/", "/rtx_lidar/"),
+            ("/rtx_lidar", "/World/Go2/base"),
+        )
+
+    def test_background_capture_initializes_returns_without_stealing_active_view(self):
+        sensor = MountedIsaacRtxLidarSensor(
+            sensor_id="lidar_view",
+            mount=SensorMountSpec(
+                parent_prim_path="/World/Robot",
+                frame_id="robot/rtx_lidar",
+            ),
+            background_capture=True,
+            annotator_init_delay_updates=0,
+        )
+        sensor._initialized = True
+        pose = Pose3D(
+            position=(1.0, 2.0, 3.0),
+            orientation_wxyz=(1.0, 0.0, 0.0, 0.0),
+        )
+
+        with patch(
+            "isaac_env.isaac_sensor_sim.sensors.lidar.get_world_pose",
+            return_value=pose,
+        ), patch.object(sensor, "_ensure_annotator_runtimes") as ensure_runtimes:
+            frame = sensor.update(timestamp=1.25, dt=1.0 / 60.0)
+
+        ensure_runtimes.assert_called_once_with()
+        self.assertFalse(sensor._is_active)
+        self.assertEqual(frame.sensor_id, "lidar_view")
+        self.assertEqual(frame.timestamp, 1.25)
+
     def test_native_extractor_payload_preserves_lidar_xyz(self):
         raw = {
             "data": np.asarray(
