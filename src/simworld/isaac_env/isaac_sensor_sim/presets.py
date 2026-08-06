@@ -9,6 +9,7 @@ from .sensors import (
     MountedIsaacDepthCameraSensor,
     MountedIsaacMultimodalCameraSensor,
     MountedIsaacNormalCameraSensor,
+    MountedIsaacRtxLidarSensor,
     MountedPseudoDepthCameraSensor,
     MountedPseudoNormalCameraSensor,
     MountedViewportCameraSensor,
@@ -23,6 +24,7 @@ NORMAL_SENSOR_ID = "normal_view"
 ISAAC_DEPTH_SENSOR_ID = "isaac_depth_view"
 ISAAC_NORMAL_SENSOR_ID = "isaac_normal_view"
 MULTIMODAL_SENSOR_ID = "multimodal_view"
+LIDAR_SENSOR_ID = "lidar_view"
 FOLLOW_CAMERA_DISTANCE_M = 1.0
 FOLLOW_CAMERA_TARGET_HEIGHT_M = 0.05
 FOLLOW_CAMERA_PITCH_DEG = 20.0
@@ -53,6 +55,11 @@ _PROFILE_ALIASES = {
     "pointcloud-demo": "multimodal_demo",
     "pointcloud_demo": "multimodal_demo",
     "point-cloud": "multimodal_demo",
+    "lidar": "lidar_demo",
+    "lidar-demo": "lidar_demo",
+    "lidar_demo": "lidar_demo",
+    "rtx-lidar": "lidar_demo",
+    "rtx_lidar": "lidar_demo",
     "none": "none",
     "off": "none",
     "follow": "follow_camera",
@@ -121,6 +128,11 @@ def available_sensor_profiles() -> tuple[str, ...]:
         "pointcloud",
         "pointcloud-demo",
         "pointcloud_demo",
+        "lidar",
+        "lidar-demo",
+        "lidar_demo",
+        "rtx-lidar",
+        "rtx_lidar",
         "follow_camera",
         "follow-camera",
         "chase_camera",
@@ -197,6 +209,12 @@ def create_sensor_rig(
 
     if normalized == "multimodal_demo":
         return _create_multimodal_demo_rig(
+            robot_root_prim_path,
+            active_sensor_id=active_sensor_id,
+        )
+
+    if normalized == "lidar_demo":
+        return _create_lidar_demo_rig(
             robot_root_prim_path,
             active_sensor_id=active_sensor_id,
         )
@@ -445,6 +463,31 @@ def _create_multimodal_demo_camera_sensor(
     )
 
 
+def _create_lidar_demo_sensor(
+    robot_root_prim_path: str,
+) -> MountedIsaacRtxLidarSensor:
+    is_scene_sensor = robot_root_prim_path.rstrip("/") == "/World"
+    return MountedIsaacRtxLidarSensor(
+        sensor_id=LIDAR_SENSOR_ID,
+        mount=SensorMountSpec(
+            parent_prim_path=robot_root_prim_path,
+            frame_id=(
+                "scene/rtx_lidar" if is_scene_sensor else "robot/rtx_lidar"
+            ),
+            translation=(
+                (-6.0, 0.0, 1.8) if is_scene_sensor else (0.46, 0.0, 0.15)
+            ),
+            # RTX LiDAR follows ISO 8855: local +X forward, +Y left, +Z up.
+            rotation_rpy_deg=(0.0, 0.0, 0.0),
+        ),
+        child_name="lidar_demo_sensor",
+        rgb_camera_child_name="lidar_demo_rgb_camera",
+        config_file_name="Hesai_XT32_SD10",
+        rgb_resolution=(960, 600),
+        preview_max_points=60_000,
+    )
+
+
 def _resolve_active_sensor_id(
     active_sensor_id: str | None,
     default_sensor_id: str,
@@ -580,6 +623,22 @@ def _create_multimodal_demo_rig(
         active_sensor_id=_resolve_active_sensor_id(
             active_sensor_id,
             camera.sensor_id,
+        ),
+    )
+
+
+def _create_lidar_demo_rig(
+    robot_root_prim_path: str,
+    *,
+    active_sensor_id: str | None = None,
+) -> SensorRig:
+    lidar = _create_lidar_demo_sensor(robot_root_prim_path)
+    return SensorRig.from_sensors(
+        rig_id="lidar_demo_rig",
+        sensors=[lidar],
+        active_sensor_id=_resolve_active_sensor_id(
+            active_sensor_id,
+            lidar.sensor_id,
         ),
     )
 

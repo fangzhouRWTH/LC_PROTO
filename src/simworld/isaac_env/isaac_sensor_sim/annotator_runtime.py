@@ -10,6 +10,9 @@ class ReplicatorAnnotatorRuntime:
     resolution: tuple[int, int]
     annotator_names: tuple[str, ...]
     annotator_init_params: dict[str, dict[str, Any]] = field(default_factory=dict)
+    render_vars: tuple[str, ...] = field(default_factory=tuple)
+    render_product_name: str | None = None
+    attach_render_product_path: bool = False
     render_product: Any = field(default=None, init=False)
     annotators: dict[str, Any] = field(default_factory=dict, init=False)
     render_product_path: str | None = field(default=None, init=False)
@@ -20,9 +23,15 @@ class ReplicatorAnnotatorRuntime:
         try:
             import omni.replicator.core as rep
 
+            render_product_kwargs: dict[str, Any] = {}
+            if self.render_vars:
+                render_product_kwargs["render_vars"] = list(self.render_vars)
+            if self.render_product_name:
+                render_product_kwargs["name"] = self.render_product_name
             self.render_product = rep.create.render_product(
                 self.camera_prim_path,
                 resolution=tuple(int(v) for v in self.resolution),
+                **render_product_kwargs,
             )
             self.render_product_path = _render_product_path(self.render_product)
 
@@ -35,10 +44,15 @@ class ReplicatorAnnotatorRuntime:
                     )
                 else:
                     annotator = rep.AnnotatorRegistry.get_annotator(name)
+                attach_target = self.render_product
+                if self.attach_render_product_path:
+                    attach_target = (
+                        self.render_product_path or self.render_product
+                    )
                 try:
-                    annotator.attach([self.render_product])
+                    annotator.attach([attach_target])
                 except Exception:
-                    annotator.attach(self.render_product)
+                    annotator.attach(attach_target)
                 self.annotators[name] = annotator
 
             self.initialized = True

@@ -90,7 +90,31 @@ class SensorDebugFrameWriter:
                 _write_png(rgb_output_path, rgb_preview)
                 print(f"[SENSOR] wrote RGB preview: {rgb_output_path}")
             pointcloud_preview = None
-            if data.get("pointcloud_xyz_world") is not None:
+            is_native_lidar = data.get("lidar_xyz_sensor") is not None
+            if is_native_lidar:
+                pointcloud_preview = _pointcloud_camera_preview_u8(
+                    data.get("lidar_xyz_camera_optical"),
+                    data.get("pointcloud_rgb_u8"),
+                    intrinsics_value=data.get("camera_intrinsics_px"),
+                    resolution_value=data.get("resolution"),
+                    max_points=data.get("pointcloud_preview_max_points"),
+                    point_size=2,
+                    brighten=True,
+                )
+                lidar_output_path = output_path.with_name(
+                    f"{output_path.stem}_lidar_sensor.ply"
+                )
+                point_count = _write_pointcloud_ply(
+                    lidar_output_path,
+                    data.get("lidar_xyz_sensor"),
+                    data.get("pointcloud_rgb_u8"),
+                )
+                if point_count:
+                    print(
+                        "[SENSOR] wrote native LiDAR XYZ point cloud: "
+                        f"{lidar_output_path} ({point_count} points)"
+                    )
+            elif data.get("pointcloud_xyz_world") is not None:
                 pointcloud_preview = _pointcloud_world_camera_preview_u8(
                     data.get("pointcloud_xyz_world"),
                     data.get("pointcloud_rgb_u8_world"),
@@ -205,6 +229,10 @@ def _compact_value(value: Any) -> str:
 
 def _frame_preview_image_u8(frame: SensorFrame) -> np.ndarray | None:
     data = frame.data or {}
+    lidar_preview = _lidar_preview_grid_u8(data)
+    if lidar_preview is not None:
+        return lidar_preview
+
     multimodal_preview = _multimodal_preview_grid_u8(
         data,
         world_pose=frame.world_pose,
@@ -244,6 +272,75 @@ def _as_rgb_u8(value: Any) -> np.ndarray | None:
     if image.dtype != np.uint8:
         image = np.clip(image, 0, 255).astype(np.uint8)
     return np.ascontiguousarray(image)
+
+
+def _lidar_preview_grid_u8(data: dict[str, Any]) -> np.ndarray | None:
+    if data.get("lidar_xyz_sensor") is None:
+        return None
+
+    panel_size = (640, 360)
+    rgb = _as_rgb_u8(data.get("rgb_u8"))
+    camera_pointcloud = _pointcloud_camera_preview_u8(
+        data.get("lidar_xyz_camera_optical"),
+        data.get("pointcloud_rgb_u8"),
+        intrinsics_value=data.get("camera_intrinsics_px"),
+        resolution_value=data.get("resolution"),
+        max_points=data.get("pointcloud_preview_max_points"),
+        point_size=2,
+        brighten=True,
+    )
+    oblique = pointcloud_oblique_preview_u8(
+        data,
+        color_mode="rgb",
+        size=panel_size,
+    )
+    info = _lidar_info_panel_u8(data, size=panel_size)
+    panels = (
+        _captioned_panel_u8(rgb, "Co-located RGB", panel_size),
+        _captioned_panel_u8(
+            camera_pointcloud,
+            "Native LiDAR XYZ - RGB camera view",
+            panel_size,
+        ),
+        _captioned_panel_u8(
+            oblique,
+            "Native LiDAR XYZ - oblique 3D view",
+            panel_size,
+        ),
+        _captioned_panel_u8(info, "LiDAR frame information", panel_size),
+    )
+    row_1 = np.concatenate(panels[0:2], axis=1)
+    row_2 = np.concatenate(panels[2:4], axis=1)
+    return np.ascontiguousarray(np.concatenate((row_1, row_2), axis=0))
+
+
+def _lidar_info_panel_u8(
+    data: dict[str, Any],
+    *,
+    size: tuple[int, int],
+) -> np.ndarray:
+    from PIL import Image, ImageDraw
+
+    width, height = size
+    image = Image.new("RGB", (width, height), color=(20, 24, 31))
+    draw = ImageDraw.Draw(image)
+    stats_value = data.get("statistics")
+    stats = stats_value if isinstance(stats_value, dict) else {}
+    lines = [
+        f"Status: {data.get('lidar_status')}",
+        f"Product config: {data.get('lidar_config')}",
+        f"Point count: {stats.get('point_count', 0):,}",
+        f"Range: {_format_range(stats.get('min_range_m'), stats.get('max_range_m'))}",
+        "Extractor: PointCloudNoAccumulator",
+        "Frame: ISO +X forward, +Y left, +Z up",
+        "Each point is an RTX LiDAR ray return.",
+        "RGB is inspection-only; XYZ is not depth-derived.",
+    ]
+    y = 24
+    for line in lines:
+        draw.text((24, y), line, fill=(225, 230, 238))
+        y += 35
+    return np.asarray(image, dtype=np.uint8)
 
 
 def _multimodal_preview_grid_u8(
@@ -609,3 +706,80 @@ def _write_png(path: pathlib.Path, image: np.ndarray) -> None:
     from PIL import Image
 
     Image.fromarray(image).save(path)
+
+
+def _write_pointcloud_ply(
+    path: pathlib.Path,
+    points_value: Any,
+    colors_value: Any,
+) -> int:
+    """Write finite sensor-frame XYZ returns as binary little-endian PLY."""
+
+    try:
+        points = np.asarray(points_value, dtype=np.float32)
+    except Exception:
+        return 0
+    if points.ndim != 2 or points.shape[1] < 3 or len(points) == 0:
+        return 0
+
+    points = points[:, :3]
+    valid = np.all(np.isfinite(points), axis=1)
+    points = np.ascontiguousarray(points[valid])
+    if len(points) == 0:
+        return 0
+
+    try:
+        colors = np.asarray(colors_value)
+    except Exception:
+        colors = np.empty((0, 3), dtype=np.uint8)
+    colors_match_points = (
+        colors.ndim == 2
+        and colors.shape[0] == len(valid)
+        and colors.shape[1] >= 3
+    )
+    if colors_match_points:
+        colors = np.ascontiguousarray(colors[valid, :3])
+        if colors.dtype != np.uint8:
+            colors = np.clip(colors, 0.0, 255.0).astype(np.uint8)
+    else:
+        colors = np.tile(
+            np.asarray([[55, 210, 255]], dtype=np.uint8),
+            (len(points), 1),
+        )
+
+    vertices = np.empty(
+        len(points),
+        dtype=[
+            ("x", "<f4"),
+            ("y", "<f4"),
+            ("z", "<f4"),
+            ("red", "u1"),
+            ("green", "u1"),
+            ("blue", "u1"),
+        ],
+    )
+    vertices["x"], vertices["y"], vertices["z"] = points.T
+    vertices["red"], vertices["green"], vertices["blue"] = colors.T
+
+    header = "\n".join(
+        (
+            "ply",
+            "format binary_little_endian 1.0",
+            "comment frame iso8855_x_forward_y_left_z_up",
+            "comment source IsaacExtractRTXSensorPointCloudNoAccumulator",
+            f"element vertex {len(vertices)}",
+            "property float x",
+            "property float y",
+            "property float z",
+            "property uchar red",
+            "property uchar green",
+            "property uchar blue",
+            "end_header",
+            "",
+        )
+    ).encode("ascii")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("wb") as stream:
+        stream.write(header)
+        vertices.tofile(stream)
+    return len(vertices)

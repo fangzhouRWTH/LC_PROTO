@@ -95,6 +95,7 @@ SENSOR_DIAGNOSTICS="${SENSOR_DIAGNOSTICS:-}"
 SENSOR_DIAGNOSTICS_INTERVAL_S="${SENSOR_DIAGNOSTICS_INTERVAL_S:-}"
 SENSOR_DEBUG_OUTPUT_DIR="${SENSOR_DEBUG_OUTPUT_DIR:-}"
 SENSOR_DEBUG_INTERVAL_S="${SENSOR_DEBUG_INTERVAL_S:-}"
+ENABLE_MOTION_BVH="${ENABLE_MOTION_BVH:-false}"
 LAYOUT_SEED="${LAYOUT_SEED:-}"
 
 KIT_LOG_LEVEL="${KIT_LOG_LEVEL:-error}"
@@ -179,4 +180,14 @@ build_kit_log_args() {
       "--/exts/isaacsim.replicator.agent/asset_settings/use_isaac_sim_asset_root=true"
     )
   fi
+
+  case "${ENABLE_MOTION_BVH,,}" in
+    1|true|yes|on)
+      kit_log_args+=(
+        "--/renderer/raytracingMotion/enabled=true"
+        "--/renderer/raytracingMotion/enableHydraEngineMasking=true"
+        "--/renderer/raytracingMotion/enabledForHydraEngines=0,1,2,3,4"
+      )
+      ;;
+  esac
 }
