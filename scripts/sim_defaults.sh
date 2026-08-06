@@ -49,6 +49,8 @@ fi
 SCENE_USD="${SCENE_USD:-}"
 ROBOT_TYPE="${ROBOT_TYPE:-}"
 ROBOT_NAME="${ROBOT_NAME:-}"
+ROBOT_COMMAND_TIMELINE_JSON="${ROBOT_COMMAND_TIMELINE_JSON:-}"
+CAMERA_SHOT_TIMELINE_JSON="${CAMERA_SHOT_TIMELINE_JSON:-}"
 WARMUP_FRAMES="${WARMUP_FRAMES:-}"
 CAMERA_PRIM_PATH="${CAMERA_PRIM_PATH:-}"
 CHASE_CAMERA="${CHASE_CAMERA:-}"
@@ -95,6 +97,12 @@ SENSOR_DIAGNOSTICS="${SENSOR_DIAGNOSTICS:-}"
 SENSOR_DIAGNOSTICS_INTERVAL_S="${SENSOR_DIAGNOSTICS_INTERVAL_S:-}"
 SENSOR_DEBUG_OUTPUT_DIR="${SENSOR_DEBUG_OUTPUT_DIR:-}"
 SENSOR_DEBUG_INTERVAL_S="${SENSOR_DEBUG_INTERVAL_S:-}"
+SENSOR_RECORD_OUTPUT_DIR="${SENSOR_RECORD_OUTPUT_DIR:-}"
+SENSOR_RECORD_FPS="${SENSOR_RECORD_FPS:-}"
+SENSOR_RECORD_MAX_FRAMES="${SENSOR_RECORD_MAX_FRAMES:-}"
+SENSOR_RECORD_START_TIME_S="${SENSOR_RECORD_START_TIME_S:-}"
+SENSOR_RECORD_LIDAR="${SENSOR_RECORD_LIDAR:-}"
+ENABLE_MOTION_BVH="${ENABLE_MOTION_BVH:-false}"
 LAYOUT_SEED="${LAYOUT_SEED:-}"
 
 KIT_LOG_LEVEL="${KIT_LOG_LEVEL:-error}"
@@ -116,6 +124,8 @@ build_sim_args() {
   append_sim_arg_if_set "--scene-usd" "${SCENE_USD}"
   append_sim_arg_if_set "--robot-type" "${ROBOT_TYPE}"
   append_sim_arg_if_set "--robot-name" "${ROBOT_NAME}"
+  append_sim_arg_if_set "--robot-command-timeline-json" "${ROBOT_COMMAND_TIMELINE_JSON}"
+  append_sim_arg_if_set "--camera-shot-timeline-json" "${CAMERA_SHOT_TIMELINE_JSON}"
   append_sim_arg_if_set "--warmup-frames" "${WARMUP_FRAMES}"
   append_sim_arg_if_set "--camera-prim-path" "${CAMERA_PRIM_PATH}"
   append_sim_arg_if_set "--chase-camera" "${CHASE_CAMERA}"
@@ -162,6 +172,11 @@ build_sim_args() {
   append_sim_arg_if_set "--sensor-diagnostics-interval-s" "${SENSOR_DIAGNOSTICS_INTERVAL_S}"
   append_sim_arg_if_set "--sensor-debug-output-dir" "${SENSOR_DEBUG_OUTPUT_DIR}"
   append_sim_arg_if_set "--sensor-debug-interval-s" "${SENSOR_DEBUG_INTERVAL_S}"
+  append_sim_arg_if_set "--sensor-record-output-dir" "${SENSOR_RECORD_OUTPUT_DIR}"
+  append_sim_arg_if_set "--sensor-record-fps" "${SENSOR_RECORD_FPS}"
+  append_sim_arg_if_set "--sensor-record-max-frames" "${SENSOR_RECORD_MAX_FRAMES}"
+  append_sim_arg_if_set "--sensor-record-start-time-s" "${SENSOR_RECORD_START_TIME_S}"
+  append_sim_arg_if_set "--sensor-record-lidar" "${SENSOR_RECORD_LIDAR}"
   append_sim_arg_if_set "--layout-seed" "${LAYOUT_SEED}"
 }
 
@@ -179,4 +194,14 @@ build_kit_log_args() {
       "--/exts/isaacsim.replicator.agent/asset_settings/use_isaac_sim_asset_root=true"
     )
   fi
+
+  case "${ENABLE_MOTION_BVH,,}" in
+    1|true|yes|on)
+      kit_log_args+=(
+        "--/renderer/raytracingMotion/enabled=true"
+        "--/renderer/raytracingMotion/enableHydraEngineMasking=true"
+        "--/renderer/raytracingMotion/enabledForHydraEngines=0,1,2,3,4"
+      )
+      ;;
+  esac
 }

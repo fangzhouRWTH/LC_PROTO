@@ -1,0 +1,21 @@
+{
+  "schema": "simworld.robot_command_timeline.v1",
+  "stop_at_end": true,
+  "segments": [
+    {
+      "label": "stabilize",
+      "duration_s": 1.0,
+      "command": [0.0, 0.0, 0.0]
+    },
+    {
+      "label": "walk_forward",
+      "duration_s": 4.0,
+      "command": [0.45, 0.0, 0.0]
+    },
+    {
+      "label": "settle",
+      "duration_s": 1.0,
+      "command": [0.0, 0.0, 0.0]
+    }
+  ]
+}

@@ -92,7 +92,7 @@ isaac_annotator
   Data is read from an Isaac/Replicator annotator attached to a render product.
 
 isaac_rtx
-  Reserved for RTX LiDAR/Radar style sensors.
+  Data is read from native RTX LiDAR/Radar ray-sensor plugins.
 ```
 
 ## Sensor Rigs And Viewport Switching
@@ -280,6 +280,17 @@ spot_isaac_camera_suite / isaac
   Sensors: follow_view, spot_front_view, isaac_depth_view, isaac_normal_view
   Active sensor: follow_view
 
+multimodal_demo / multimodal / sensor-demo
+  Sensors: multimodal_view
+  Active sensor: multimodal_view
+
+pointcloud_demo / pointcloud / point-cloud
+  Alias of multimodal_demo; native point cloud shares its camera/render product
+
+lidar_demo / lidar / rtx-lidar
+  Sensors: lidar_view
+  Active sensor: lidar_view
+
 none / off
   No sensor rig. The simulation falls back to the configured camera prim path.
 ```
@@ -293,7 +304,52 @@ scripts/run_sim.sh --sensor-profile spot_depth_camera --active-sensor spot_depth
 scripts/run_sim.sh --sensor-profile pseudo_normal --active-sensor normal_view
 scripts/run_sim.sh --sensor-profile spot_isaac_depth_camera --active-sensor isaac_depth_view
 scripts/run_sim.sh --sensor-profile normal --active-sensor isaac_normal_view
+scripts/run_multimodal_sensor_demo.sh
+scripts/run_pointcloud_sensor_demo.sh
+scripts/run_lidar_sensor_demo.sh
 ```
+
+## Multimodal Sensor Check Scene
+
+`MountedIsaacMultimodalCameraSensor` attaches `rgb`,
+`distance_to_image_plane`, `normals`, and colorized
+`semantic_segmentation`, plus Isaac's native `pointcloud` annotator, to one
+camera and render product. It projects a pixel-aligned camera-frame point cloud
+from image-plane depth while also retaining the native world-space point cloud,
+RGB colors, normals, semantic IDs, and instance IDs.
+
+Run `scripts/run_multimodal_sensor_demo.sh` to open the small labeled scene at
+`assets/sensor_test/multimodal_sensor_test.usda`. Debug frames are written to
+`outputs/sensor_test/multimodal_view/` as a six-panel PNG containing RGB,
+colorized depth, normals, semantic segmentation, a camera-view colored point
+cloud, and frame statistics. Separate full-resolution RGB and native point-cloud
+camera-view images use the exact same pose and intrinsics. RGB- and
+depth-colored oblique native point-cloud previews are also written beside the
+grid. The scene uses broad `class`
+labels for ground, road, building, vehicle, pedestrian, vegetation, and
+obstacle. `scripts/run_pointcloud_sensor_demo.sh` uses the same unified sensor;
+it does not create a second camera.
+
+## Native RTX LiDAR Check Scene
+
+`MountedIsaacRtxLidarSensor` loads the real `Hesai_XT32_SD10` product
+configuration directly into Isaac's native `lidar_core` RTX plugin. On the
+current Isaac 5.1 installation it uses Isaac's compatibility sensor carrier
+(`Camera` prim), because the separate Hesai `OmniLidar` product USD asset is
+not installed locally. This is only the USD carrier: XYZ returns still come
+from `IsaacExtractRTXSensorPointCloudNoAccumulator`. Each point is an RTX laser
+ray hit, not a depth image converted into a point cloud. Frames retain
+sensor-frame ISO XYZ, world XYZ, range, product configuration, and extractor
+metadata. Output batches contain the current render frame's returns and are not
+accumulated into a complete revolution.
+
+Run `scripts/run_lidar_sensor_demo.sh` to reuse the labeled scene at
+`assets/sensor_test/multimodal_sensor_test.usda`. The script enables renderer
+Motion BVH and writes outputs under `outputs/lidar_test/lidar_view/`: a
+co-located RGB image, native LiDAR points projected into the RGB camera view,
+an oblique 3D view of the same XYZ returns, and a binary little-endian PLY file
+containing the original sensor-frame XYZ points. RGB is inspection-only and is
+not used to generate the LiDAR point cloud.
 
 ## External Label Inputs
 

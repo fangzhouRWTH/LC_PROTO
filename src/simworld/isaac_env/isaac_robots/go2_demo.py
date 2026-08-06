@@ -37,6 +37,11 @@ class Go2Demo:
         self.name = name
         self.go2_prim_path = "/World/Go2_" + name
         self.root_prim_path = self.go2_prim_path
+        # The outer prim is only the spawn transform. Sensors must be parented
+        # to the rigid base link so they follow the locomotion articulation.
+        # The referenced USD's default prim is composed directly onto the
+        # spawn prim, so its rigid base link resolves as <spawn>/base.
+        self.sensor_mount_prim_path = f"{self.go2_prim_path}/base"
         self.initialized = False
         self.need_reinit = True
         self.command_cache = (
